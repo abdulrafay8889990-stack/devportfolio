@@ -1,0 +1,56 @@
+{
+  "roles": [
+    {
+      "company": "FortDice",
+      "role": "Web Developer",
+      "start": "Mar 2026",
+      "end": "Present",
+      "current": true,
+      "location": "Karachi, Pakistan",
+      "bullets": [
+        "Build and maintain responsive, high-performance web applications while collaborating with creative and technical teams.",
+        "Develop frontend interfaces and backend functionality with an emphasis on scalability, maintainability, and reliable user experiences.",
+        "Translate business and project requirements into functional web solutions and provide ongoing development and technical support.",
+        "Work across modern web technologies, APIs, databases, e-commerce platforms, and responsive interfaces to deliver end-to-end digital solutions."
+      ],
+      "focus": [
+        "Web Applications",
+        "Frontend",
+        "Backend",
+        "APIs",
+        "Databases",
+        "E-Commerce",
+        "Responsive UI"
+      ]
+    },
+    {
+      "company": "TriTechTitan",
+      "role": "Web Developer",
+      "start": "Nov 2025",
+      "end": "Feb 2026",
+      "current": false,
+      "location": "Karachi, Pakistan",
+      "bullets": [
+        "Contributed to development of responsive web solutions and improvements to user-facing interfaces.",
+        "Collaborated with the technical team to implement and refine web functionality while maintaining code quality.",
+        "Supported cross-device and cross-browser usability and performance across web projects."
+      ],
+      "focus": [
+        "Responsive Web",
+        "User Interfaces",
+        "Code Quality",
+        "Cross-Browser"
+      ]
+    }
+  ],
+  "technical": [
+    {
+      "title": "Full-Stack Web Applications",
+      "body": "Build end-to-end applications using JavaScript/TypeScript, React/AngularJS, Node.js/Express, MongoDB/SQL, REST APIs, authentication, responsive interfaces, and database-backed business logic."
+    },
+    {
+      "title": "E-Commerce & CMS Solutions",
+      "body": "Develop, maintain, and customize Shopify and WordPress solutions, including responsive storefront experiences, integrations, and business-focused website functionality."
+    }
+  ]
+}

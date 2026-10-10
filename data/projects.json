@@ -1,0 +1,197 @@
+{
+  "projects": [
+    {
+      "slug": "threadwear",
+      "name": "ThreadWear",
+      "type": "Apparel storefront",
+      "category": "E-Commerce",
+      "liveUrl": "https://threadswear.netlify.app/",
+      "tone": "light",
+      "featured": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/threadwear/desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": {
+          "src": "/projects/threadwear/mobile",
+          "width": 780,
+          "height": 1688
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
+    },
+    {
+      "slug": "jenny-store",
+      "name": "Jenny Store System",
+      "type": "Store management dashboard",
+      "category": "Web App",
+      "liveUrl": "https://jenny.free.nf/",
+      "tone": "dark",
+      "featured": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/jenny-store/desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": {
+          "src": "/projects/jenny-store/mobile",
+          "width": 780,
+          "height": 1688
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
+    },
+    {
+      "slug": "anmol-tech",
+      "name": "Anmol Tech",
+      "type": "Electronics e-commerce store",
+      "category": "E-Commerce",
+      "liveUrl": "https://anmoltech.pk/",
+      "tone": "editorial",
+      "featured": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/anmol-tech/desktop",
+          "width": 1251,
+          "height": 743
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
+    },
+    {
+      "slug": "chic-lighting",
+      "name": "Chic Lighting",
+      "type": "Lighting store website",
+      "category": "E-Commerce",
+      "liveUrl": "https://chic-lighting1.netlify.app/",
+      "tone": "light",
+      "featured": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/chic-lighting/desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": {
+          "src": "/projects/chic-lighting/mobile",
+          "width": 780,
+          "height": 1688
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
+    },
+    {
+      "slug": "gfx-portfolio",
+      "name": "GFX Designer Portfolio",
+      "type": "Personal portfolio for a thumbnail designer",
+      "category": "Portfolio",
+      "liveUrl": "https://gfx-x-developer.github.io/saeed-portfolio/",
+      "tone": "dark",
+      "featured": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/gfx-portfolio/desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": {
+          "src": "/projects/gfx-portfolio/mobile",
+          "width": 780,
+          "height": 1688
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
+    },
+    {
+      "slug": "furniture-store",
+      "name": "Furniture Store",
+      "type": "Furniture storefront",
+      "category": "E-Commerce",
+      "liveUrl": "https://furnitures1.netlify.app/",
+      "tone": "editorial",
+      "featured": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/furniture-store/desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": {
+          "src": "/projects/furniture-store/mobile",
+          "width": 780,
+          "height": 1688
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+// Pure helpers over site content — safe for both server and client components.
+import type { Profile, Project, Skill, SkillGroup } from "./schema";
+
+// Canonical URL: NEXT_PUBLIC_SITE_URL if set, else the URL Vercel / Netlify provide at build time.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || vercelUrl || process.env.URL || "http://localhost:3000").replace(/\/$/, "");
+
+export function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+}
+
+/** Socials with a URL, in dashboard order. */
+export function activeSocials(profile: Profile) {
+  return profile.socials.filter((s) => s.url);
+}
+
+export function photoSources(profile: Profile) {
+  const src = profile.photo.src;
+  return { avif: `${src}.avif`, webp: `${src}.webp`, jpg: `${src}.jpg` };
+}
+
+export function featuredProjects(projects: Project[]) {
+  const featured = projects.filter((p) => p.featured);
+  return (featured.length ? featured : projects).slice(0, 4);
+}
+
+export function nextProject(projects: Project[], slug: string) {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
+}
+
+export function projectCategoriesIn(projects: Project[]) {
+  return Array.from(new Set(projects.map((p) => p.category)));
+}
+
+export function hostname(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
+/** Deduplicated skills flagged for the marquee, in group order. */
+export function marqueeSkills(groups: SkillGroup[]): Skill[] {
+  const seen = new Set<string>();
+  const out: Skill[] = [];
+  for (const g of groups)
+    for (const s of g.skills) {
+      const key = s.name.toLowerCase().replace(/\s*\(.*\)/, "");
+      if (!s.marquee || seen.has(key)) continue;
+      seen.add(key);
+      out.push(s);
+    }
+  return out;
+}

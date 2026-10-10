@@ -1,0 +1,42 @@
+{
+  "name": "Abdul Rafay",
+  "role": "Full-Stack Web Developer",
+  "location": "Karachi, Pakistan",
+  "email": "rafy123459@gmail.com",
+  "phone": "+92 317 8711043",
+  "showPhone": true,
+  "availability": "Open to conversations about web development roles and projects.",
+  "summary": "Full-Stack Web Developer with 1+ year of professional experience building and maintaining responsive, scalable web applications. Hands-on experience across the MERN/MEAN ecosystem, ASP.NET/.NET, AngularJS, JavaScript/TypeScript, SQL, MySQL, and MongoDB. Experienced in REST API integration, e-commerce development, responsive UI engineering, database-backed applications, and cross-functional development. Strong focus on clean code, maintainability, performance, and translating business requirements into reliable software solutions.",
+  "resumePdf": "/resume/Abdul-Rafay-Resume.pdf",
+  "photo": {
+    "src": "/images/profile",
+    "width": 867,
+    "height": 737
+  },
+  "socials": [
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/abdulrafaydeveloper",
+      "url": "https://www.linkedin.com/in/abdulrafaydeveloper"
+    },
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "handle": "",
+      "url": ""
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "handle": "@rafay_codex",
+      "url": "https://www.instagram.com/rafay_codex"
+    },
+    {
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "handle": "Message on WhatsApp",
+      "url": "https://wa.me/message/XY4OWSXOFG2JE1"
+    }
+  ]
+}

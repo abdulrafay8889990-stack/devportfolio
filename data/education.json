@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "school": "Aptech Pakistan",
+      "credential": "Advanced Diploma in Software Engineering (ADSE)",
+      "field": "Software Engineering / Computer Science",
+      "start": "Aug 2024",
+      "end": "Jul 2027"
+    },
+    {
+      "school": "GDC Ghazi Goth Karachi",
+      "credential": "Intermediate — ICS (Computer Science)",
+      "field": "Computer Science",
+      "start": "Aug 2025",
+      "end": "May 2027"
+    }
+  ],
+  "strengths": [
+    "Full-Stack Development",
+    "Software Engineering",
+    "REST API Development",
+    "Database Management",
+    "Responsive Web Development",
+    "E-Commerce Development",
+    "Git Version Control",
+    "Debugging & Problem Solving",
+    "Cross-Functional Collaboration"
+  ]
+}

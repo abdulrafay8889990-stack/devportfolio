@@ -1,0 +1,59 @@
+import { Suspense } from "react";
+import { PageHero } from "@/components/layout/PageHero";
+import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
+import { CTASection } from "@/components/home/CTASection";
+import { Skeleton } from "@/components/ui/States";
+import { JsonLd } from "@/components/JsonLd";
+import { getContent } from "@/lib/content";
+import {breadcrumbJsonLd, SITE_URL} from "@/lib/seo";
+import { metaFor } from "@/lib/page-meta";
+
+export function generateMetadata() {
+  return metaFor(
+    "Work",
+    "Selected web projects by Abdul Rafay — e-commerce storefronts, a store management dashboard and portfolio sites, each with live previews and screenshots of the deployed site.",
+    "/projects",
+  );
+}
+
+function GridSkeleton() {
+  return (
+    <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-6" aria-hidden>
+      <Skeleton className="h-[460px] lg:col-span-4" />
+      <Skeleton className="h-[460px] lg:col-span-2" />
+      <Skeleton className="h-[460px] lg:col-span-2" />
+      <Skeleton className="h-[460px] lg:col-span-4" />
+    </div>
+  );
+}
+
+export default async function ProjectsPage() {
+  const { projects } = await getContent();
+  return (
+    <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: "Work", path: "/projects" }]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/projects/${p.slug}`, name: p.name })),
+          },
+        ]}
+      />
+      <PageHero
+        eyebrow="Work"
+        lines={["Work that moved", <span key="b" className="text-gradient">from idea to interface.</span>]}
+        intro={`${projects.length} projects — storefronts, dashboards and portfolio sites, with screenshots captured from the deployed builds.`}
+      />
+      <section aria-label="Projects" className="relative z-10 bg-offwhite py-16 lg:py-24">
+        <div className="container-x">
+          <Suspense fallback={<GridSkeleton />}>
+            <ProjectExplorer />
+          </Suspense>
+        </div>
+      </section>
+      <CTASection title={["Need something", "like this built?"]} />
+    </>
+  );
+}

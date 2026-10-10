@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Route handlers / ISR read content from data/*.json at runtime.
+[functions]
+  included_files = ["data/**"]

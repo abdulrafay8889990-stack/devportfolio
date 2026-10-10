@@ -1,0 +1,232 @@
+{
+  "groups": [
+    {
+      "id": "languages",
+      "title": "Languages",
+      "blurb": "The foundations every layer is written in.",
+      "skills": [
+        {
+          "name": "JavaScript (ES6+)",
+          "mono": "JS",
+          "icon": "javascript",
+          "marquee": true
+        },
+        {
+          "name": "TypeScript",
+          "mono": "TS",
+          "icon": "typescript",
+          "marquee": true
+        },
+        {
+          "name": "C#",
+          "mono": "C#",
+          "icon": "",
+          "marquee": true
+        },
+        {
+          "name": "SQL",
+          "mono": "SQL",
+          "icon": "",
+          "marquee": true
+        },
+        {
+          "name": "HTML5",
+          "mono": "H5",
+          "icon": "html5",
+          "marquee": false
+        },
+        {
+          "name": "CSS3",
+          "mono": "CSS",
+          "icon": "css",
+          "marquee": false
+        },
+        {
+          "name": "JSON",
+          "mono": "{}",
+          "icon": "",
+          "marquee": false
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "blurb": "Interfaces, components and motion.",
+      "skills": [
+        {
+          "name": "React.js",
+          "mono": "Re",
+          "icon": "react",
+          "marquee": true
+        },
+        {
+          "name": "AngularJS",
+          "mono": "Ng",
+          "icon": "",
+          "marquee": true
+        },
+        {
+          "name": "Tailwind CSS",
+          "mono": "Tw",
+          "icon": "tailwindcss",
+          "marquee": true
+        },
+        {
+          "name": "Bootstrap",
+          "mono": "Bs",
+          "icon": "bootstrap",
+          "marquee": true
+        },
+        {
+          "name": "jQuery",
+          "mono": "jQ",
+          "icon": "jquery",
+          "marquee": true
+        },
+        {
+          "name": "GSAP",
+          "mono": "GS",
+          "icon": "gsap",
+          "marquee": true
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "blurb": "Servers, business logic and APIs.",
+      "skills": [
+        {
+          "name": "Node.js",
+          "mono": "No",
+          "icon": "nodedotjs",
+          "marquee": true
+        },
+        {
+          "name": "Express.js",
+          "mono": "Ex",
+          "icon": "express",
+          "marquee": true
+        },
+        {
+          "name": "PHP",
+          "mono": "PHP",
+          "icon": "php",
+          "marquee": true
+        },
+        {
+          "name": "ASP.NET",
+          "mono": "ASP",
+          "icon": "",
+          "marquee": true
+        },
+        {
+          "name": ".NET Framework",
+          "mono": ".N",
+          "icon": "dotnet",
+          "marquee": true
+        },
+        {
+          "name": "REST APIs",
+          "mono": "API",
+          "icon": "",
+          "marquee": false
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "blurb": "Where application data lives.",
+      "skills": [
+        {
+          "name": "MongoDB",
+          "mono": "Mo",
+          "icon": "mongodb",
+          "marquee": true
+        },
+        {
+          "name": "MySQL",
+          "mono": "My",
+          "icon": "mysql",
+          "marquee": true
+        },
+        {
+          "name": "SQL",
+          "mono": "SQL",
+          "icon": "",
+          "marquee": false
+        },
+        {
+          "name": "Firebase",
+          "mono": "Fb",
+          "icon": "firebase",
+          "marquee": true
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "title": "E-Commerce / CMS",
+      "blurb": "Storefronts and content platforms.",
+      "skills": [
+        {
+          "name": "Shopify",
+          "mono": "Sh",
+          "icon": "shopify",
+          "marquee": true
+        },
+        {
+          "name": "WordPress",
+          "mono": "WP",
+          "icon": "wordpress",
+          "marquee": true
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Developer Tools",
+      "blurb": "How the work is versioned and shipped.",
+      "skills": [
+        {
+          "name": "Git",
+          "mono": "Git",
+          "icon": "git",
+          "marquee": true
+        },
+        {
+          "name": "GitHub",
+          "mono": "GH",
+          "icon": "github",
+          "marquee": true
+        },
+        {
+          "name": "npm",
+          "mono": "npm",
+          "icon": "npm",
+          "marquee": false
+        },
+        {
+          "name": "API Integration",
+          "mono": "API",
+          "icon": "",
+          "marquee": false
+        },
+        {
+          "name": "Responsive Design",
+          "mono": "RWD",
+          "icon": "",
+          "marquee": false
+        },
+        {
+          "name": "Cross-Browser Development",
+          "mono": "XB",
+          "icon": "",
+          "marquee": false
+        }
+      ]
+    }
+  ]
+}
