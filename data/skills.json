@@ -46,6 +46,12 @@
           "mono": "{}",
           "icon": "",
           "marquee": false
+        },
+        {
+          "name": "Dart",
+          "mono": "Da",
+          "icon": "dart",
+          "marquee": false
         }
       ]
     },
@@ -89,6 +95,18 @@
           "mono": "GS",
           "icon": "gsap",
           "marquee": true
+        },
+        {
+          "name": "React Native",
+          "mono": "RN",
+          "icon": "react",
+          "marquee": false
+        },
+        {
+          "name": "Flutter",
+          "mono": "Fl",
+          "icon": "flutter",
+          "marquee": false
         }
       ]
     },
@@ -223,6 +241,12 @@
         {
           "name": "Cross-Browser Development",
           "mono": "XB",
+          "icon": "",
+          "marquee": false
+        },
+        {
+          "name": "Debugging",
+          "mono": "Bug",
           "icon": "",
           "marquee": false
         }

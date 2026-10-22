@@ -38,13 +38,13 @@ export function PageHero({
   });
 
   return (
-    <section ref={root} className="on-dark relative overflow-hidden bg-ink text-white">
+    <section ref={root} className="page-hero-dark on-dark relative overflow-hidden bg-ink text-white">
       <div aria-hidden className="absolute inset-0 bg-gradient-hero" />
-      <div aria-hidden className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_70%_30%,black_10%,transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 grid-lines-dark [mask-image:radial-gradient(ellipse_at_70%_30%,black_10%,transparent_70%)]" />
       <div
         data-ph-glow
         aria-hidden
-        className="absolute -top-[20%] right-[-10%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.4),transparent_65%)]"
+        className="absolute -top-[20%] right-[-10%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.15),transparent_65%)]"
       />
       <div data-ph-inner className="container-x relative pt-40 pb-20 lg:pt-52 lg:pb-28">
         <div data-ph-fade data-intro className="mb-8">
@@ -52,7 +52,7 @@ export function PageHero({
         </div>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <MaskHeading as="h1" lines={lines} trigger="load" delay={0.15} className="text-hero font-semibold" />
+            <MaskHeading as="h1" lines={lines} trigger="load" delay={0.15} className="text-hero font-semibold text-white" />
           </div>
           {intro ? (
             <div data-ph-fade data-intro className="text-lg leading-relaxed text-white/65 lg:col-span-4">

@@ -24,22 +24,22 @@ export function SceneFallback({ visible }: { visible: boolean }) {
       className={`absolute inset-0 grid place-items-center transition-opacity duration-700 ${visible ? "opacity-100" : "opacity-0"}`}
     >
       <div className="relative aspect-square w-[62%]">
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(86,40,104,0.5),transparent_65%)]" />
+        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(0,51,255,0.2),transparent_65%)]" />
         <svg viewBox="0 0 200 160" className="relative h-full w-full">
           <defs>
             <linearGradient id="fb-chrome" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#4a3a55" />
-              <stop offset="0.5" stopColor="#140e19" />
-              <stop offset="1" stopColor="#2a1139" />
+              <stop offset="0" stopColor="#47365d" />
+              <stop offset="0.5" stopColor="#10002b" />
+              <stop offset="1" stopColor="#0600AB" />
             </linearGradient>
             <linearGradient id="fb-glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ad8fc1" />
-              <stop offset="1" stopColor="#562868" />
+              <stop offset="0" stopColor="#F7CEF8" />
+              <stop offset="1" stopColor="#0033FF" />
             </linearGradient>
           </defs>
           <path d="M70 34 L28 80 L70 126" fill="none" stroke="url(#fb-chrome)" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M130 34 L172 80 L130 126" fill="none" stroke="url(#fb-glass)" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
-          <path d="M112 18 L88 142" stroke="#e2d5e8" strokeWidth="16" strokeLinecap="round" opacity="0.85" />
+          <path d="M112 18 L88 142" stroke="#977DFF" strokeWidth="16" strokeLinecap="round" opacity="0.9" />
         </svg>
       </div>
     </div>

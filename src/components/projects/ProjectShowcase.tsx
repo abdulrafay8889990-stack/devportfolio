@@ -23,7 +23,7 @@ function Meta({ project, index, tone }: { project: Project; index: number; tone:
       {project.stack?.length ? (
         <ul data-project-text className="mt-6 flex flex-wrap gap-2">
           {project.stack.map((t) => (
-            <li key={t} className={`rounded-full border px-3 py-1 text-xs ${dark ? "border-white/15 text-white/75" : "border-[rgba(42,17,57,0.12)] text-ink"}`}>
+            <li key={t} className={`rounded-full border px-3 py-1 text-xs ${dark ? "border-white/15 text-white/75" : "border-[rgba(42,17,57,0.14)] text-ink"}`}>
               {t}
             </li>
           ))}
@@ -77,9 +77,9 @@ function Media({ project, tone, priority = false }: { project: Project; tone: "l
 export function ProjectShowcase({ project, index }: { project: Project; index: number }) {
   if (project.tone === "dark") {
     return (
-      <article data-project className="on-dark relative overflow-hidden rounded-[32px] bg-[radial-gradient(120%_120%_at_20%_10%,#562868_0%,#2a1139_45%,#15101a_100%)] p-6 sm:p-10 lg:p-14">
-        <div aria-hidden className="absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.45),transparent_70%)]" />
-        <div aria-hidden className="absolute inset-0 grid-lines opacity-50" />
+      <article data-project className="on-dark relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-3 p-6 text-white shadow-[0_34px_80px_-44px_rgba(42,17,57,0.65)] sm:p-10 lg:p-14">
+        <div aria-hidden className="absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(230,251,246,0.22),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-0 grid-lines opacity-20" />
         <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <Media project={project} tone="dark" />
@@ -144,7 +144,7 @@ export function ProjectShowcase({ project, index }: { project: Project; index: n
   }
 
   return (
-    <article data-project className="relative overflow-hidden rounded-[32px] border border-[rgba(42,17,57,0.06)] bg-mist p-6 sm:p-10 lg:p-14">
+    <article data-project className="relative overflow-hidden rounded-[32px] border border-purple-500/18 bg-white p-6 shadow-[0_30px_70px_-48px_rgba(42,17,57,0.28)] sm:p-10 lg:p-14">
       <div aria-hidden className="absolute inset-0 grid-lines-light" />
       <div className={`relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14`}>
         <div className={`lg:col-span-5 ${index % 2 ? "lg:order-2" : ""}`}>

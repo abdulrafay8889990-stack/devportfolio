@@ -1,6 +1,6 @@
 # Deploy to Vercel — https://rafay-tech.vercel.app
 
-Yeh folder deploy ke liye bilkul ready hai. The frontend, backend (contact form + dashboard API), content (`data/`), images and resume are all included, along with `.env.production`.
+Yeh folder deploy ke liye ready hai. The frontend, backend (contact form + dashboard API), content (`data/`), images and resume are all included. Security ke liye is package mein koi `.env` file ya secret included nahi hai.
 
 > Vercel doesn't accept ZIP uploads directly. Unzip this folder and deploy it with the **Vercel CLI** (Option A), or push it to GitHub and import it (Option B).
 
@@ -26,8 +26,8 @@ npm install -g vercel
 vercel login
 vercel link          # choose your account → "Link to existing project?" Yes → rafay-tech
 
-# 3) Push all env values from .env.production to Vercel (Production + Preview)
-npm run vercel:env
+# 3) Vercel dashboard mein Environment Variables add karein
+#    .env.example ko reference ke liye use karein.
 
 # 4) Deploy to production
 vercel --prod
@@ -39,14 +39,14 @@ When it's done, the site is live at **https://rafay-tech.vercel.app** and the da
 
 ## Option B — GitHub + Vercel (auto-deploy on every push)
 
-1. Create a **private** GitHub repo and push this folder to it. `.env.production` is not pushed because it's in `.gitignore`.
+1. Create a **private** GitHub repo and push this folder to it. No `.env` file is included in this package.
 2. In Vercel, open **rafay-tech → Settings → Git** and connect the repo. For a new project, use **Add New → Project → Import**.
-3. In **Settings → Environment Variables**, copy each line from `.env.production`. Alternatively, run `vercel link` and then `npm run vercel:env` from this folder.
+3. In **Settings → Environment Variables**, `.env.example` mein listed variables ko apni real values ke saath add karein. Placeholder values ko production mein use na karein.
 4. Go to **Deployments → Redeploy**.
 
 ---
 
-## Environment variables (`.env.production`)
+## Environment variables (`.env.example`)
 
 | Variable | Kya hai | Zaroori? |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ When it's done, the site is live at **https://rafay-tech.vercel.app** and the da
 | `CONTACT_TO` | Where messages arrive | ✅ (already set) |
 | `GITHUB_TOKEN` `GITHUB_REPO` `GITHUB_BRANCH` | Lets the **live** dashboard save. Each save is committed to GitHub and Vercel redeploys in about 1–2 minutes | For editing on the live site |
 
-To change values later, edit `.env.production` and run `npm run vercel:env`, then `vercel --prod`. You can also edit them in the Vercel dashboard and redeploy.
+Values Vercel dashboard mein set karein, phir redeploy karein. ZIP mein secrets, passwords, SMTP credentials, ya GitHub tokens intentionally included nahi hain.
 
 ### Why GITHUB_TOKEN?
 
@@ -85,4 +85,4 @@ To set it up:
 
 - Upload limit: **4 MB** per image or PDF, a Vercel limit.
 - After changing the password in the dashboard, the new hash is saved to `.admin/credentials.json` in your repo, so keep the repo **private**.
-- **Keep this ZIP private.** It contains your dashboard password and secrets.
+- This ZIP has no secrets, but dashboard and contact-form credentials must remain private in Vercel Environment Variables.

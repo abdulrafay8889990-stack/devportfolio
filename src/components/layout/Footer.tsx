@@ -1,123 +1,73 @@
 "use client";
 
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { useEffect, useRef } from "react";
 import { navItems } from "@/lib/nav";
 import { useContent } from "@/components/ContentProvider";
 import { activeSocials } from "@/lib/content-utils";
 import { ARLogo } from "@/components/ui/ARMark";
 import { SocialIcon } from "@/components/ui/Icons";
-import { gsap } from "@/lib/motion/gsap";
-import { useGsapContext } from "@/lib/motion/hooks";
 import { TransitionLink } from "./TransitionLink";
 
-/**
- * Footer: an oversized, wide-tracked name wordmark rising out of drifting purple mist,
- * followed by link columns. The wordmark letters lift into place as the footer scrolls in.
- */
 export function Footer() {
   const { profile, experience } = useContent();
-  const root = useRef<HTMLElement>(null);
   const year = new Date().getFullYear();
-  const socials = activeSocials(profile).filter((s) => s.platform !== "website");
-  const website = profile.socials.find((s) => s.platform === "website" && s.url);
-  const current = experience.roles.find((r) => r.current);
-  const letters = profile.name.toUpperCase().split("");
-
-  // The drifting mist only animates while the footer is on screen.
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-offscreen", !e.isIntersecting), { rootMargin: "200px 0px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useGsapContext(root, ({ motion, mobile }) => {
-    const q = gsap.utils.selector(root.current);
-    if (!motion) return;
-    gsap.fromTo(
-      q("[data-fw-letter]"),
-      { yPercent: 70, opacity: 0 },
-      {
-        yPercent: 0,
-        opacity: 1,
-        stagger: 0.04,
-        ease: "none",
-        scrollTrigger: { trigger: q("[data-fw]")[0], start: "top 95%", end: mobile ? "top 55%" : "top 35%", scrub: 0.6 },
-      },
-    );
-    gsap.fromTo(
-      q("[data-fw-mist]"),
-      { yPercent: 18 },
-      { yPercent: -6, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true } },
-    );
-  });
+  const socials = activeSocials(profile).filter((social) => social.platform !== "website");
+  const current = experience.roles.find((role) => role.current);
 
   return (
-    <footer ref={root} className="on-dark relative overflow-hidden bg-ink text-white">
-      {/* Wordmark stage */}
-      <div data-fw className="relative isolate flex min-h-[clamp(240px,32vw,480px)] items-end justify-center overflow-hidden pb-[clamp(28px,4vw,64px)]">
-        <div data-fw-mist aria-hidden className="absolute inset-[-10%_-5%] -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_62%,rgba(173,143,193,0.55),transparent_72%)]" />
-          <div className="footer-mist absolute inset-0 opacity-90" />
-          <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink to-transparent" />
-        </div>
-        <p
-          aria-label={profile.name}
-          className="relative flex w-full justify-center px-3 text-center font-semibold whitespace-nowrap text-white select-none [text-shadow:0_10px_60px_rgba(42,17,57,0.55)]"
-          style={{ fontSize: "clamp(2.6rem, 10.2vw, 11rem)", letterSpacing: "0.06em", lineHeight: 1 }}
-        >
-          {letters.map((ch, i) => (
-            <span key={i} data-fw-letter aria-hidden className={`inline-block ${ch === " " ? "w-[0.35em]" : ""}`}>
-              {ch === " " ? " " : ch}
-            </span>
-          ))}
-        </p>
-      </div>
+    <footer className="on-dark relative overflow-hidden bg-[#0C0910] text-white">
+      <div aria-hidden className="absolute top-0 right-[-12rem] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.28),transparent_67%)]" />
+      <div aria-hidden className="absolute bottom-[-18rem] left-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(86,40,104,0.38),transparent_68%)]" />
 
-      {/* Columns */}
-      <div className="container-x relative pb-10">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 sm:gap-12 sm:pt-14 lg:grid-cols-12">
-          <div className="col-span-2 lg:col-span-4">
+      <div className="container-x relative py-16 sm:py-20 lg:py-24">
+        <div className="grid gap-9 border-b border-white/12 pb-14 lg:grid-cols-12 lg:items-end lg:pb-16">
+          <div className="lg:col-span-8">
+            <p className="label text-[#AD8FC1]">Have a project in mind?</p>
+            <h2 className="mt-6 max-w-[12ch] text-[clamp(2.7rem,6.5vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.06em]">
+              Let&apos;s build something useful.
+            </h2>
+          </div>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <TransitionLink
+              href="/contact"
+              className="group inline-flex min-h-14 items-center gap-4 rounded-full bg-[#AD8FC1] px-7 font-semibold text-[#2A1139] transition-transform duration-200 hover:-translate-y-1 hover:bg-white"
+            >
+              Start a conversation
+              <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </TransitionLink>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 sm:gap-x-12 lg:grid-cols-12 lg:py-16">
+          <div className="col-span-2 lg:col-span-5">
             <div className="flex items-center gap-3">
               <ARLogo />
               <span className="text-lg font-semibold tracking-[-0.02em]">{profile.name}</span>
             </div>
-            <p className="mt-5 max-w-sm leading-relaxed text-white/60">
-              {profile.role}
-              {current ? ` at ${current.company}` : ""}. Building responsive interfaces, reliable APIs and database-backed products.
+            <p className="mt-5 max-w-md leading-7 text-white/65">
+              {profile.role}{current ? ` at ${current.company}` : ""}. Building responsive interfaces, reliable APIs, and database-backed products.
             </p>
-            <div className="mt-6 space-y-2.5 text-sm text-white/60">
-              <a href={`mailto:${profile.email}`} className="flex items-center gap-2.5 transition-colors hover:text-white">
-                <Mail aria-hidden className="size-4 text-lavender-300" />
-                {profile.email}
+            <div className="mt-7 grid gap-3 text-sm text-white/68 sm:max-w-lg sm:grid-cols-2">
+              <a href={`mailto:${profile.email}`} className="flex min-w-0 items-center gap-2.5 transition-colors hover:text-white">
+                <Mail aria-hidden className="size-4 shrink-0 text-[#AD8FC1]" />
+                <span className="truncate">{profile.email}</span>
               </a>
               {profile.location ? (
-                <p className="flex items-center gap-2.5">
-                  <MapPin aria-hidden className="size-4 text-lavender-300" />
-                  {profile.location}
-                </p>
+                <p className="flex items-center gap-2.5"><MapPin aria-hidden className="size-4 shrink-0 text-[#AD8FC1]" />{profile.location}</p>
               ) : null}
               {profile.showPhone && profile.phone ? (
                 <a href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2.5 transition-colors hover:text-white">
-                  <Phone aria-hidden className="size-4 text-lavender-300" />
-                  {profile.phone}
+                  <Phone aria-hidden className="size-4 shrink-0 text-[#AD8FC1]" />{profile.phone}
                 </a>
               ) : null}
             </div>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-6">
+          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
             <p className="label mb-5 text-white/40">Pages</p>
             <ul className="space-y-3 text-sm">
               {navItems.map((item) => (
-                <li key={item.href}>
-                  <TransitionLink href={item.href} className="text-white/70 transition-colors hover:text-white">
-                    {item.label}
-                  </TransitionLink>
-                </li>
+                <li key={item.href}><TransitionLink href={item.href} className="text-white/68 transition-colors hover:text-[#AD8FC1]">{item.label}</TransitionLink></li>
               ))}
             </ul>
           </nav>
@@ -125,47 +75,21 @@ export function Footer() {
           <div className="lg:col-span-2">
             <p className="label mb-5 text-white/40">Explore</p>
             <ul className="space-y-3 text-sm">
-              <li>
-                <TransitionLink href="/resume" className="text-white/70 transition-colors hover:text-white">
-                  Resume
-                </TransitionLink>
-              </li>
-              <li>
-                <TransitionLink href="/projects" className="text-white/70 transition-colors hover:text-white">
-                  All projects
-                </TransitionLink>
-              </li>
-              {profile.resumePdf ? (
-                <li>
-                  <a href={profile.resumePdf} download className="text-white/70 transition-colors hover:text-white">
-                    Download CV (PDF)
-                  </a>
-                </li>
-              ) : null}
-              {website ? (
-                <li>
-                  <a href={website.url} target="_blank" rel="noopener noreferrer" className="text-white/70 transition-colors hover:text-white">
-                    {website.handle || "Website"}
-                  </a>
-                </li>
-              ) : null}
+              <li><TransitionLink href="/resume" className="text-white/68 transition-colors hover:text-[#AD8FC1]">Resume</TransitionLink></li>
+              <li><TransitionLink href="/projects" className="text-white/68 transition-colors hover:text-[#AD8FC1]">All projects</TransitionLink></li>
+              {profile.resumePdf ? <li><a href={profile.resumePdf} download className="text-white/68 transition-colors hover:text-[#AD8FC1]">Download CV</a></li> : null}
             </ul>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <p className="label mb-5 text-white/40">Connect</p>
-            <ul className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-1">
-              {socials.map((s) => (
-                <li key={s.url + s.label}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-3 text-white/70 [--icon-bg:#0c0910] transition-colors hover:text-white"
-                  >
-                    <SocialIcon platform={s.platform} className="size-4" />
-                    <span>{s.label}</span>
-                    <ArrowUpRight aria-hidden className="size-3.5 opacity-0 transition-opacity group-hover:opacity-60" />
+            <ul className="space-y-3 text-sm">
+              {socials.map((social) => (
+                <li key={social.url + social.label}>
+                  <a href={social.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 text-white/68 transition-colors hover:text-white">
+                    <SocialIcon platform={social.platform} className="size-4" />
+                    <span>{social.label}</span>
+                    <ArrowUpRight aria-hidden className="size-3.5 opacity-0 transition-opacity group-hover:opacity-70" />
                   </a>
                 </li>
               ))}
@@ -173,18 +97,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-7 text-sm text-white/55 sm:mt-14 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {profile.name}. All rights reserved.
-          </p>
-          <div className="flex gap-6">
-            <TransitionLink href="/contact" className="transition-colors hover:text-white">
-              Contact
-            </TransitionLink>
-            <TransitionLink href="/resume" className="transition-colors hover:text-white">
-              Resume
-            </TransitionLink>
-          </div>
+        <div className="flex flex-col gap-4 border-t border-white/12 pt-7 text-sm text-white/48 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} {profile.name}. All rights reserved.</p>
+          <p>Designed and developed in Karachi.</p>
         </div>
       </div>
     </footer>

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "assets:profile": "node scripts/process-profile.mjs",
     "assets:projects": "node scripts/capture-projects.mjs",
+    "assets:project-placeholders": "node scripts/generate-project-placeholders.mjs",
     "smoke": "node scripts/smoke.mjs",
     "perf:nav": "node scripts/navtime.mjs",
     "vercel:env": "node scripts/vercel-env.mjs"

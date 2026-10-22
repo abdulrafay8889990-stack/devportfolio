@@ -42,6 +42,7 @@ export function Navbar() {
   const close = useCallback(() => setOpen(false), []);
 
   const shrink = compact && direction === "down";
+  const darkTop = pathname === "/" && !compact;
 
   return (
     <>
@@ -49,14 +50,16 @@ export function Navbar() {
         <nav
           id="site-nav"
           aria-label="Primary"
-          className={`on-dark pointer-events-auto mx-auto flex items-center justify-between gap-4 rounded-[20px] border transition-[max-width,padding,background-color,box-shadow,border-color] duration-500 ease-[var(--ease-premium)] ${
+          className={`pointer-events-auto mx-auto flex items-center justify-between gap-4 rounded-[20px] border transition-[max-width,padding,background-color,box-shadow,border-color] duration-500 ease-[var(--ease-premium)] ${
             compact
-              ? "max-w-[1120px] border-white/[0.08] bg-[rgba(15,10,20,0.78)] shadow-[0_18px_50px_-20px_rgba(12,9,16,0.75)]"
-              : "max-w-[1320px] border-white/10 bg-[rgba(15,10,20,0.45)]"
+              ? "max-w-[1120px] border-purple-500/20 bg-white/94 shadow-[0_18px_50px_-24px_rgba(42,17,57,0.24)]"
+              : darkTop
+                ? "max-w-[1320px] border-white/12 bg-[#0C0910]/72 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.55)]"
+                : "max-w-[1320px] border-purple-500/10 bg-white/78"
           } ${shrink ? "py-2 pr-2 pl-3" : compact ? "py-2.5 pr-2.5 pl-3.5" : "py-3 pr-3 pl-4 lg:py-3.5"}`}
           style={{ backdropFilter: "blur(12px) saturate(140%)", WebkitBackdropFilter: "blur(12px) saturate(140%)" }}
         >
-          <TransitionLink href="/" className="flex items-center gap-3 rounded-xl text-white" aria-label={`${profile.name} — home`}>
+          <TransitionLink href="/" className={`flex items-center gap-3 rounded-xl ${darkTop ? "text-white" : "text-ink"}`} aria-label={`${profile.name} — home`}>
             <ARLogo className={`transition-transform duration-500 ${shrink ? "scale-90" : ""}`} />
             <span className="hidden text-[15px] font-semibold tracking-[-0.02em] sm:block">
               {profile.name}
@@ -72,14 +75,14 @@ export function Navbar() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={`relative block rounded-full px-4 py-2 text-[14px] transition-colors duration-200 ${
-                      active ? "text-white" : "text-white/60 hover:text-white"
+                      active ? "font-medium text-purple-500" : darkTop ? "text-white/65 hover:text-white" : "text-ink/65 hover:text-ink"
                     }`}
                   >
                     {item.label}
                     {active ? (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-purple-500 shadow-[0_0_12px_2px_rgba(145,83,156,0.8)]"
+                        className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     ) : null}
@@ -90,7 +93,7 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <LinkButton href="/resume" variant="light" size="sm" className="hidden sm:inline-flex" magnetic>
+            <LinkButton href="/resume" variant={darkTop ? "light" : "plum"} size="sm" className="hidden sm:inline-flex" magnetic>
               View Resume
             </LinkButton>
             <button
@@ -99,7 +102,7 @@ export function Navbar() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="grid size-10 place-items-center rounded-full border border-white/12 text-white transition-colors hover:bg-white/[0.06] lg:hidden"
+              className={`grid size-10 place-items-center rounded-full border transition-colors lg:hidden ${darkTop ? "border-white/18 text-white hover:border-purple-500/60 hover:bg-white/8" : "border-purple-500/20 text-ink hover:border-purple-500/45 hover:bg-mist"}`}
             >
               <span className="sr-only">Open menu</span>
               <span aria-hidden className="flex w-4 flex-col gap-[5px]">

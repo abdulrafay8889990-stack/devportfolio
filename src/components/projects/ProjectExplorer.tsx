@@ -14,47 +14,27 @@ import { TransitionLink } from "@/components/layout/TransitionLink";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function ProjectCard({ project, index, wide }: { project: Project; index: number; wide: boolean }) {
-  const dark = project.tone === "dark";
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className={`group relative flex h-full flex-col overflow-hidden rounded-[32px] border transition-[box-shadow,border-color] duration-300 hover:shadow-[0_40px_80px_-50px_rgba(42,17,57,0.6)] ${
-      dark ? "on-dark border-white/10 bg-[radial-gradient(120%_120%_at_10%_0%,#562868,#2a1139_50%,#15101a)] text-white" : "border-[rgba(42,17,57,0.08)] bg-mist text-ink"
-    }`}>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-purple-500/20 bg-white text-ink transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-purple-500/55 hover:shadow-[0_40px_80px_-50px_rgba(42,17,57,0.38)]">
+      <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-gradient-3 transition-transform duration-300 group-hover:scale-x-100" />
       <TransitionLink href={`/projects/${project.slug}`} data-cursor="VIEW" className="block p-4 pb-0 sm:p-6 sm:pb-0" aria-label={`View ${project.name} case study`}>
         <div className="transition-transform duration-500 ease-[var(--ease-premium)] group-hover:-translate-y-2.5">
-          <BrowserFrame url={project.liveUrl ? hostname(project.liveUrl) : undefined} tone={dark ? "dark" : "light"}>
-            {/* Narrow cards use the real mobile capture (portrait) so both columns share a height. */}
-            <div className={wide ? "aspect-[16/9]" : "aspect-[16/10] lg:aspect-square"}>
-              {!wide && project.images.mobile ? (
-                <>
-                  <ProjectPicture
-                    image={project.images.mobile}
-                    alt={`Screenshot of the ${project.name} website, mobile layout`}
-                    sizes="(min-width: 1024px) 33vw, 1px"
-                    className="hidden h-full w-full object-cover object-top lg:block"
-                  />
-                  <ProjectPicture
-                    image={project.images.desktop}
-                    alt={`Screenshot of the ${project.name} website`}
-                    sizes="(min-width: 1024px) 1px, 100vw"
-                    className="h-full w-full object-cover object-top lg:hidden"
-                  />
-                </>
-              ) : (
-                <ProjectPicture
-                  image={project.images.desktop}
-                  alt={`Screenshot of the ${project.name} website`}
-                  sizes={wide ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
-                  className="h-full w-full object-cover object-[0%_0%]"
-                />
-              )}
+          <BrowserFrame url={project.liveUrl ? hostname(project.liveUrl) : undefined} tone="light">
+            <div className="aspect-[16/9] overflow-hidden">
+              <ProjectPicture
+                image={project.images.desktop}
+                alt={`Screenshot of the ${project.name} website`}
+                sizes="(min-width: 1280px) 31vw, (min-width: 768px) 48vw, 100vw"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
           </BrowserFrame>
         </div>
       </TransitionLink>
-      <div className={`flex flex-1 flex-col justify-end gap-6 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8 ${wide ? "" : "lg:flex-col lg:items-start lg:justify-end"}`}>
+      <div className="flex flex-1 flex-col justify-end gap-6 p-6 sm:p-8">
         <div>
-          <p className={`label text-[11px] ${dark ? "text-white/50" : "text-muted-dark"}`}>
+          <p className="label text-[11px] text-muted-dark">
             {String(index + 1).padStart(2, "0")} · {project.category}
           </p>
           <h2 className="mt-3 text-[clamp(1.6rem,2.4vw,2.25rem)] leading-tight font-semibold tracking-[-0.035em]">
@@ -62,16 +42,14 @@ export function ProjectCard({ project, index, wide }: { project: Project; index:
               {project.name}
             </TransitionLink>
           </h2>
-          <p className={`mt-1.5 ${dark ? "text-white/60" : "text-muted-dark"}`}>{project.type}</p>
+          <p className="mt-1.5 text-muted-dark">{project.type}</p>
         </div>
         {project.liveUrl ? (
         <a
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-            dark ? "border-white/15 hover:bg-white/10" : "border-[rgba(42,17,57,0.15)] bg-white hover:border-plum-700/40"
-          }`}
+          className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-purple-500/35 bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-purple-500 hover:text-plum-700"
         >
           Live Preview
           <ArrowUpRight aria-hidden className="size-4" />
@@ -120,10 +98,10 @@ export function ProjectExplorer() {
                   aria-pressed={on}
                   onClick={() => setFilter(f)}
                   className={`relative rounded-full border px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
-                    on ? "border-transparent text-white" : "border-[rgba(42,17,57,0.14)] bg-white text-ink hover:border-plum-700/40"
+                    on ? "border-purple-500 bg-purple-500 text-white" : "border-purple-500/25 bg-white text-ink hover:border-purple-500/65"
                   }`}
                 >
-                  {on ? <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ duration: 0.4, ease }} /> : null}
+                  {on ? <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-purple-500" transition={{ duration: 0.4, ease }} /> : null}
                   <span className="relative">
                     {f} <span className={`ml-1 font-mono text-xs ${on ? "text-white/60" : "text-muted-dark"}`}>{count}</span>
                   </span>
@@ -148,13 +126,9 @@ export function ProjectExplorer() {
           />
         </div>
       ) : (
-        <motion.ul layout className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-6">
+        <motion.ul layout className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
-            {list.map((p, i) => {
-              // Editorial rhythm: wide, narrow / narrow, wide …
-              const pattern = i % 4;
-              const wide = pattern === 0 || pattern === 3;
-              return (
+            {list.map((p) => (
                 <motion.li
                   key={p.slug}
                   layout
@@ -162,12 +136,11 @@ export function ProjectExplorer() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.5, ease }}
-                  className={list.length === 1 ? "lg:col-span-6" : wide ? "lg:col-span-4" : "lg:col-span-2"}
+                  className="h-full"
                 >
-                  <ProjectCard project={p} index={projects.indexOf(p)} wide={wide || list.length === 1} />
+                  <ProjectCard project={p} index={projects.indexOf(p)} />
                 </motion.li>
-              );
-            })}
+            ))}
           </AnimatePresence>
         </motion.ul>
       )}

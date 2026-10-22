@@ -9,21 +9,23 @@
     },
     {
       "school": "GDC Ghazi Goth Karachi",
-      "credential": "Intermediate — ICS (Computer Science)",
+      "credential": "Intermediate (ICS), Computer Science",
       "field": "Computer Science",
       "start": "Aug 2025",
       "end": "May 2027"
+    },
+    {
+      "school": "Nobile Grammar School",
+      "credential": "Secondary School Certificate (SSC), Computer Science",
+      "field": "Computer Science",
+      "start": "Aug 2023",
+      "end": "May 2025"
     }
   ],
   "strengths": [
-    "Full-Stack Development",
-    "Software Engineering",
-    "REST API Development",
-    "Database Management",
-    "Responsive Web Development",
-    "E-Commerce Development",
-    "Git Version Control",
-    "Debugging & Problem Solving",
-    "Cross-Functional Collaboration"
+    "Full-Stack Web Development",
+    "Frontend Engineering",
+    "Backend and Data",
+    "CMS and E-Commerce"
   ]
 }

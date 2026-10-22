@@ -85,7 +85,7 @@ export function StoryLine({ children }: { children: ReactNode }) {
         <div aria-hidden className="pointer-events-none absolute top-0 left-[max(8px,calc((100vw-1360px)/2-24px))] z-20 hidden w-12 min-[1440px]:block" style={{ height: geo.h }}>
           <svg width="48" height={geo.h} viewBox={`0 0 48 ${geo.h}`} fill="none" className="absolute inset-0 overflow-visible">
             <path d={geo.d} stroke="#e2d5e8" strokeWidth="1.25" />
-            <path data-story-active d={geo.d} stroke="#91539c" strokeWidth="1.75" strokeLinecap="round" />
+            <path data-story-active d={geo.d} stroke="#91539C" strokeWidth="1.75" strokeLinecap="round" />
           </svg>
           {geo.nodes.map((n) => (
             <div key={n.label} data-story-dot className="group/dot absolute left-6 -translate-x-1/2 -translate-y-1/2" style={{ top: n.y }}>

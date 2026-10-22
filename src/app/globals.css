@@ -12,6 +12,7 @@
   --color-plum-700: #562868;
   --color-purple-500: #91539c;
   --color-lavender-300: #ad8fc1;
+  --color-accent: #91539c;
 
   --color-ink: #0c0910;
   --color-surface: #15101a;
@@ -22,12 +23,12 @@
   --color-haze: #e2d5e8;
   --color-grey: #e9e5ec;
   --color-muted: #a9a2ae;
-  --color-muted-dark: #6b6271;
+  --color-muted-dark: #655e69;
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --text-hero: clamp(2.75rem, 5.7vw, 5.75rem);
-  --text-hero--line-height: 0.98;
+  --text-hero: clamp(2.7rem, 5.2vw, 5.25rem);
+  --text-hero--line-height: 1.02;
   --text-hero--letter-spacing: -0.045em;
   --text-display: clamp(2.4rem, 5vw, 4.25rem);
   --text-display--line-height: 1.02;
@@ -57,6 +58,10 @@
 }
 
 :root {
+  --gradient-1: linear-gradient(180deg, #f8f6fa 0%, #ad8fc1 100%);
+  --gradient-2: linear-gradient(180deg, #ad8fc1 0%, #91539c 52%, #562868 100%);
+  --gradient-3: linear-gradient(180deg, #91539c 0%, #562868 50%, #2a1139 100%);
+  --gradient-4: linear-gradient(180deg, #562868 0%, #2a1139 52%, #0c0910 100%);
   --gradient-primary: linear-gradient(135deg, #2a1139 0%, #3f2b60 25%, #562868 50%, #91539c 75%, #ad8fc1 100%);
   --gradient-hero: radial-gradient(circle at 65% 40%, rgba(145, 83, 156, 0.3), rgba(63, 43, 96, 0.16) 35%, #0c0910 72%);
   --gradient-light: linear-gradient(180deg, #ffffff 0%, #f8f6fa 100%);
@@ -74,7 +79,8 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: var(--color-ink);
+    background: var(--color-offwhite);
+    overflow-x: clip;
   }
   body {
     background: var(--color-offwhite);
@@ -124,6 +130,18 @@
 @utility bg-gradient-primary {
   background-image: var(--gradient-primary);
 }
+@utility bg-gradient-1 {
+  background-image: var(--gradient-1);
+}
+@utility bg-gradient-2 {
+  background-image: var(--gradient-2);
+}
+@utility bg-gradient-3 {
+  background-image: var(--gradient-3);
+}
+@utility bg-gradient-4 {
+  background-image: var(--gradient-4);
+}
 @utility bg-gradient-hero {
   background-image: var(--gradient-hero);
 }
@@ -137,10 +155,16 @@
   border-color: var(--border-light);
 }
 @utility text-gradient {
-  background-image: linear-gradient(100deg, #ad8fc1 0%, #91539c 55%, #ad8fc1 100%);
+  background-image: linear-gradient(100deg, #ad8fc1 0%, #91539c 55%, #562868 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Inner-page heroes sit on the dark cinematic surface, so their gradient
+   words keep a luminous endpoint instead of fading into deep plum. */
+.page-hero-dark .text-gradient {
+  background-image: linear-gradient(100deg, #e2d5e8 0%, #ad8fc1 48%, #91539c 100%);
 }
 @utility glass-dark {
   background: rgba(21, 16, 26, 0.55);
@@ -167,8 +191,8 @@
   }
 }
 @utility grid-lines {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(173, 143, 193, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(173, 143, 193, 0.055) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 @utility grid-lines-light {
@@ -187,6 +211,22 @@
   }
 }
 
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+}
+
+@utility text-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(173, 143, 193, 0.78);
+}
+
+@utility grid-lines-dark {
+  background-image: linear-gradient(to right, rgba(173, 143, 193, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(173, 143, 193, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
 /* Footer mist: layered soft gradients drifting slowly (transform-only, no blur filters) */
 .footer-mist::before,
 .footer-mist::after {
@@ -194,19 +234,19 @@
   position: absolute;
   inset: -20% -30%;
   background:
-    radial-gradient(28% 22% at 22% 58%, rgba(226, 213, 232, 0.32), transparent 70%),
-    radial-gradient(34% 26% at 70% 46%, rgba(173, 143, 193, 0.38), transparent 72%),
-    radial-gradient(40% 30% at 48% 70%, rgba(145, 83, 156, 0.4), transparent 75%),
-    radial-gradient(26% 18% at 86% 64%, rgba(226, 213, 232, 0.22), transparent 70%),
-    radial-gradient(30% 20% at 8% 36%, rgba(86, 40, 104, 0.45), transparent 72%);
+    radial-gradient(28% 22% at 22% 58%, rgba(247, 206, 248, 0.28), transparent 70%),
+    radial-gradient(34% 26% at 70% 46%, rgba(151, 125, 255, 0.4), transparent 72%),
+    radial-gradient(40% 30% at 48% 70%, rgba(0, 51, 255, 0.38), transparent 75%),
+    radial-gradient(26% 18% at 86% 64%, rgba(242, 230, 238, 0.24), transparent 70%),
+    radial-gradient(30% 20% at 8% 36%, rgba(6, 0, 171, 0.42), transparent 72%);
   animation: mist-drift 26s ease-in-out infinite alternate;
   will-change: transform;
 }
 .footer-mist::after {
   background:
     radial-gradient(30% 20% at 60% 62%, rgba(255, 255, 255, 0.16), transparent 70%),
-    radial-gradient(36% 24% at 30% 44%, rgba(173, 143, 193, 0.3), transparent 72%),
-    radial-gradient(24% 16% at 78% 34%, rgba(145, 83, 156, 0.32), transparent 70%);
+    radial-gradient(36% 24% at 30% 44%, rgba(151, 125, 255, 0.3), transparent 72%),
+    radial-gradient(24% 16% at 78% 34%, rgba(0, 51, 255, 0.3), transparent 70%);
   animation-duration: 34s;
   animation-direction: alternate-reverse;
 }
@@ -311,6 +351,6 @@ html.lenis body {
 @media (min-width: 1024px) {
   html {
     scrollbar-width: thin;
-    scrollbar-color: #562868 #0c0910;
+    scrollbar-color: #91539c #f8f6fa;
   }
 }

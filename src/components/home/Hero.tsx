@@ -1,264 +1,114 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { siReact, siNodedotjs, siMongodb, siGsap } from "simple-icons";
-import { HeroVisual } from "@/components/three/HeroVisual";
-import type { HeroSceneState } from "@/components/three/HeroScene";
+import Image from "next/image";
+import { Braces, Code2, Database, Server } from "lucide-react";
+import { useRef } from "react";
 import { LinkButton } from "@/components/ui/Button";
-import { TransitionLink } from "@/components/layout/TransitionLink";
-import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
+import { gsap } from "@/lib/motion/gsap";
 import { useGsapContext } from "@/lib/motion/hooks";
-
-const floatingCards = [
-  { label: "Frontend", value: "React + TypeScript", icon: siReact.path, pos: "left-[2%] top-[14%]", depth: 14, spread: [-60, -30], mobile: true },
-  { label: "Backend", value: "Node + Express", icon: siNodedotjs.path, pos: "right-[0%] top-[30%]", depth: 9, spread: [70, -20], mobile: true },
-  { label: "Database", value: "MongoDB + MySQL", icon: siMongodb.path, pos: "left-[6%] bottom-[16%]", depth: 11, spread: [-70, 40], mobile: false },
-  { label: "Motion", value: "GSAP", icon: siGsap.path, pos: "right-[8%] bottom-[8%]", depth: 8, spread: [60, 50], mobile: false },
-];
-
-const capabilities = [
-  ["Full-Stack", "Web Development"],
-  ["Frontend &", "Backend Systems"],
-  ["REST API", "Integration"],
-  ["Responsive", "Interfaces"],
-];
-
-function FloatingCard({ label, value, icon, className = "" }: { label: string; value: string; icon: string; className?: string }) {
-  return (
-    <div className={`flex items-center gap-3 border border-white/10 bg-[rgba(21,16,26,0.86)] rounded-2xl py-2.5 pr-4 pl-2.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)] ${className}`}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-primary text-white">
-        <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
-          <path d={icon} />
-        </svg>
-      </span>
-      <span className="leading-tight">
-        <span className="label block text-[10px] text-white/50">{label}</span>
-        <span className="mt-1 block text-[14px] font-medium text-white">{value}</span>
-      </span>
-    </div>
-  );
-}
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const scene = useRef<HeroSceneState>({ intro: 0, ribbon: 0, scroll: 0, px: 0, py: 0 });
-  const [active, setActive] = useState(true);
 
-  useGsapContext(root, ({ desktop, tablet, mobile, reduce }) => {
-    const el = root.current!;
-    const q = gsap.utils.selector(el);
-    const s = scene.current;
-
-    if (reduce) {
-      s.intro = 1;
-      s.ribbon = 1;
-      gsap.set(q("[data-intro], [data-hero-visual], [data-hero-card]"), { autoAlpha: 1 });
-      gsap.set(q(".mask-line > span"), { yPercent: 0, y: 0 });
+  useGsapContext(root, ({ desktop, motion, reduce }) => {
+    const q = gsap.utils.selector(root.current);
+    if (!motion || reduce) {
+      gsap.set(q("[data-intro], [data-hero-title-line]"), { autoAlpha: 1, y: 0, scale: 1 });
       return;
     }
 
-    // ---- Load sequence (offset by the first-visit loader) ----
-    const loaderDelay = document.documentElement.classList.contains("ar-skip-loader") ? 0 : 0.7;
+    const loaderDelay = document.documentElement.classList.contains("ar-skip-loader") ? 0 : 0.55;
     const nav = document.getElementById("site-nav");
-    const fast = mobile ? 0.7 : 0.85; // compressed entrance (shorter still on phones)
-    const tl = gsap.timeline({ delay: loaderDelay, defaults: { ease: "premium" } });
-    tl.fromTo(q("[data-hero-bg]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 0)
-      .fromTo(q("[data-hero-ambient]"), { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 1.6 }, 0.15 * fast);
-    if (nav) tl.fromTo(nav, { y: -22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, clearProps: "transform" }, 0.3 * fast);
-    tl.fromTo(q("[data-hero-label]"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.5 * fast);
-    q("#hero-title .mask-line > span").forEach((line, i) => {
-      tl.fromTo(line, { yPercent: 110, y: 0 }, { yPercent: 0, duration: 0.95 }, [0.7, 0.88, 1.05][i] * fast);
+    const tl = gsap.timeline({ delay: loaderDelay, defaults: { ease: "power3.out" } });
+    if (nav) tl.fromTo(nav, { y: -18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, clearProps: "transform" }, 0);
+    tl.fromTo(q("[data-hero-label]"), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.1);
+    q("[data-hero-title-line]").forEach((line, index) => {
+      tl.fromTo(line, { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, duration: 0.82 }, 0.2 + index * 0.12);
     });
-    tl.fromTo(q("[data-hero-desc]"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 1.2 * fast)
-      .fromTo(q("[data-hero-cta]"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 1.35 * fast)
-      .fromTo(q("[data-hero-visual]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 1.5 * fast)
-      .to(s, { intro: 1, duration: 1.1 }, 1.55 * fast)
-      .to(s, { ribbon: 1, duration: 1.4, ease: "power2.inOut" }, 1.8 * fast)
-      .fromTo(q("[data-hero-card]"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1 }, 2.0 * fast)
-      .fromTo(q("[data-hero-caps]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 2.15 * fast);
+    tl.fromTo(q("[data-hero-copy]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.55 }, 0.55)
+      .fromTo(q("[data-hero-actions]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.68)
+      .fromTo(q("[data-hero-portrait]"), { autoAlpha: 0, y: 38, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.95 }, 0.48)
+      .fromTo(q("[data-hero-card]"), { autoAlpha: 0, y: 20, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.62, stagger: 0.09 }, 0.92)
+      .fromTo(q("[data-hero-orbit]"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.9 }, 0.8);
 
-    // ---- Pointer: 3D tilt, card depth parallax, cursor glow (desktop only) ----
     if (desktop) {
-      const glow = q("[data-hero-glow]")[0];
-      const glowX = gsap.quickTo(glow, "x", { duration: 1.1, ease: "power3.out" });
-      const glowY = gsap.quickTo(glow, "y", { duration: 1.1, ease: "power3.out" });
-      const cards = q("[data-hero-card-inner]").map((card) => ({
-        depth: Number(card.dataset.depth) || 10,
-        x: gsap.quickTo(card, "x", { duration: 0.9, ease: "power3.out" }),
-        y: gsap.quickTo(card, "y", { duration: 0.9, ease: "power3.out" }),
-      }));
-      const onMove = (e: PointerEvent) => {
-        const r = el.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-        const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-        s.px = nx;
-        s.py = ny;
-        glowX(nx * 120);
-        glowY(ny * 80);
-        cards.forEach((c) => {
-          c.x(-nx * c.depth);
-          c.y(-ny * c.depth);
-        });
-      };
-      el.addEventListener("pointermove", onMove);
-
-      // ---- Scroll: pinned hero; About slides over it from underneath ----
-      const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom top",
-          pin: true,
-          pinSpacing: false,
-          scrub: 0.6,
-          onUpdate: (self) => (s.scroll = self.progress),
-        },
-        defaults: { ease: "none" },
-      });
-      scrollTl
-        .to(q("[data-hero-copy]"), { y: -70 }, 0)
-        .fromTo(q("[data-hero-cta-scroll]"), { opacity: 1 }, { opacity: 0.7 }, 0)
-        .to(q("[data-hero-visual-wrap]"), { xPercent: -28, scale: 1.08 }, 0)
-        .to(q("[data-hero-lighten]"), { opacity: 1 }, 0.1);
-      q("[data-hero-card-spread]").forEach((card) => {
-        const [x, y] = (card.dataset.spread ?? "0,0").split(",").map(Number);
-        scrollTl.fromTo(card, { x: 0, y: 0 }, { x, y }, 0);
-      });
-
-      return () => el.removeEventListener("pointermove", onMove);
-    }
-
-    // Tablet / mobile: no pin, a short drift + fade only.
-    if (tablet || mobile) {
-      gsap.to(q("[data-hero-copy]"), {
-        y: -30,
+      gsap.to(q("[data-hero-portrait]"), {
+        y: -12,
         ease: "none",
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true, onUpdate: (self) => (s.scroll = self.progress) },
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
+      gsap.to(q("[data-hero-card='left']"), {
+        x: -20,
+        y: -10,
+        ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
+      gsap.to(q("[data-hero-card='right']"), {
+        x: 20,
+        y: -10,
+        ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
       });
     }
-  });
-
-  // Pause WebGL once the hero has fully scrolled away.
-  useGsapContext(root, () => {
-    const st = ScrollTrigger.create({
-      trigger: root.current,
-      start: "top top",
-      end: "bottom top",
-      onLeave: () => setActive(false),
-      onEnterBack: () => setActive(true),
-    });
-    return () => st.kill();
   });
 
   return (
-    <section
-      ref={root}
-      aria-labelledby="hero-title"
-      className="on-dark relative z-0 min-h-[100svh] overflow-hidden bg-ink text-white"
-    >
-      <div data-hero-bg className="absolute inset-0 bg-gradient-hero" aria-hidden />
-      <div
-        aria-hidden
-        className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_60%_40%,black_10%,transparent_70%)]"
-      />
-      <div
-        data-hero-ambient
-        data-intro
-        aria-hidden
-        className="absolute top-[12%] right-[-8%] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.45),rgba(86,40,104,0.15)_45%,transparent_70%)]"
-      />
-      <div
-        data-hero-glow
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 left-[62%] hidden h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(173,143,193,0.22),transparent_65%)] lg:block"
-      />
-      <div
-        data-hero-lighten
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(63,43,96,0.55)_0%,rgba(145,83,156,0.55)_55%,rgba(226,213,232,0.9)_100%)] opacity-0"
-      />
+    <section ref={root} aria-labelledby="hero-title" className="relative z-0 bg-[#0C0910] px-2 pt-2 pb-4 text-white sm:px-3 sm:pt-3">
+      <div className="on-dark relative min-h-[calc(100svh-1rem)] overflow-hidden rounded-[24px] border border-white/10 bg-[#0C0910] shadow-[0_18px_70px_-28px_rgba(86,40,104,0.65)] sm:min-h-[calc(100svh-1.5rem)] sm:rounded-[32px] lg:h-[calc(100svh-1.5rem)] lg:min-h-[760px] lg:max-h-[980px]">
+        <div data-intro aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_74%,rgba(145,83,156,0.34),transparent_32%),radial-gradient(circle_at_14%_18%,rgba(173,143,193,0.1),transparent_28%),linear-gradient(155deg,#0C0910_0%,#2A1139_58%,#0C0910_100%)]" />
+        <div aria-hidden className="absolute inset-0 grid-lines-dark opacity-50 [mask-image:linear-gradient(180deg,black,transparent_90%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-1 rounded-[20px] border border-[#AD8FC1]/12 sm:inset-2 sm:rounded-[25px]" />
 
-      <div className="container-x relative z-10 grid min-h-[100svh] grid-cols-1 content-center gap-10 pt-28 pb-10 lg:grid-cols-12 lg:gap-6 lg:pt-32 lg:pb-36">
-        <div data-hero-copy className="relative z-10 lg:col-span-7">
-          <p data-hero-label data-intro className="label mb-7 inline-flex items-center gap-2.5 text-lavender-300">
-            <span aria-hidden className="relative flex size-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-purple-500/60" />
-              <span className="relative size-2 rounded-full bg-purple-500" />
-            </span>
-            Full-Stack Web Developer
-          </p>
-          <h1 id="hero-title" data-mask className="text-hero font-semibold">
-            <span className="mask-line"><span>Building digital</span></span>
-            <span className="mask-line"><span>experiences that</span></span>
-            <span className="mask-line"><span className="text-gradient">feel alive.</span></span>
-          </h1>
-          <p data-hero-desc data-intro className="mt-7 max-w-[30rem] text-lg leading-relaxed text-white/65">
-            Full-Stack Developer focused on scalable applications, polished interfaces and reliable backend systems.
-          </p>
-          {/* Outer wrapper owns the scroll fade; inner owns the intro — never the same property on one node. */}
-          <div data-hero-cta-scroll className="mt-9">
-          <div data-hero-cta data-intro className="flex flex-wrap items-center gap-3">
-            <LinkButton href="/projects" variant="plum" size="lg">
-              Explore My Work
-            </LinkButton>
-            <LinkButton href="/about" variant="ghost-dark" size="lg" icon="none">
-              About Me
-            </LinkButton>
-            <TransitionLink
-              href="/resume"
-              className="ml-1 inline-flex items-center gap-2 px-2 py-2 text-sm text-white/55 underline decoration-white/20 underline-offset-[6px] transition-colors hover:text-white hover:decoration-white/60"
-            >
-              View Resume
-            </TransitionLink>
-          </div>
-          </div>
-        </div>
+        <div className="container-x relative z-10 flex min-h-[inherit] flex-col pt-28 sm:pt-32 lg:h-full lg:min-h-0 lg:pt-[9.5rem]">
+          <div className="mx-auto flex w-full max-w-[1020px] flex-col items-center text-center">
+            <p data-hero-label data-intro className="flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.2em] text-[#AD8FC1] uppercase sm:text-[0.78rem]">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#91539C] shadow-[0_0_0_6px_rgba(145,83,156,0.16)]" />
+              Full-Stack Developer · Creative Engineer
+            </p>
 
-        <div className="relative lg:col-span-5">
-          <div
-            data-hero-visual-wrap
-            className="relative mx-auto aspect-square w-full max-w-[560px] lg:absolute lg:top-1/2 lg:right-[-8%] lg:w-[150%] lg:max-w-[760px] lg:-translate-y-1/2"
-          >
-            <div data-hero-visual data-intro className="absolute inset-0">
-              <HeroVisual state={scene} active={active} />
+            <h1 id="hero-title" className="mt-5 max-w-[980px] font-serif text-[clamp(3.15rem,7.3vw,7.1rem)] leading-[0.84] tracking-[-0.062em] text-white">
+              <span className="block overflow-hidden pb-[0.08em]"><span data-hero-title-line className="block">Engineering ideas</span></span>
+              <span className="mt-[0.08em] block overflow-hidden pb-[0.12em]"><span data-hero-title-line className="block italic text-[#AD8FC1]">into digital products.</span></span>
+            </h1>
+
+            <p data-hero-copy data-intro className="relative z-30 mt-5 max-w-[38rem] text-[0.95rem] leading-7 text-white/66 sm:text-base">
+              I turn ideas into scalable digital experiences with thoughtful interfaces, dependable backends, and clean architecture.
+            </p>
+
+            <div data-hero-actions data-intro className="relative z-30 mt-5 flex w-full flex-col justify-center gap-3 px-4 min-[430px]:w-auto min-[430px]:flex-row min-[430px]:px-0">
+              <LinkButton href="/contact" variant="light" size="md" className="w-full min-[430px]:w-auto">Let&apos;s Work Together</LinkButton>
+              <LinkButton href="/projects" variant="ghost-dark" size="md" className="w-full min-[430px]:w-auto">Explore My Projects</LinkButton>
             </div>
-            {floatingCards.map((c) => (
-              <div
-                key={c.label}
-                data-hero-card
-                data-intro
-                className={`absolute hidden lg:block ${c.pos}`}
-              >
-                <div data-hero-card-spread data-spread={c.spread.join(",")}>
-                  <div data-hero-card-inner data-depth={c.depth}>
-                    <FloatingCard label={c.label} value={c.value} icon={c.icon} />
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
-          {/* Mobile / tablet: two in-flow cards under the visual */}
-          <div className="mt-4 grid grid-cols-2 gap-3 lg:hidden">
-            {floatingCards
-              .filter((c) => c.mobile)
-              .map((c) => (
-                <div key={c.label} data-hero-card data-intro>
-                  <FloatingCard label={c.label} value={c.value} icon={c.icon} className="h-full" />
-                </div>
-              ))}
+
+          <div className="pointer-events-none relative mx-auto mt-7 h-[430px] w-full max-w-[1120px] select-none sm:h-[480px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[43%] lg:max-w-[1180px]">
+            <div aria-hidden className="absolute inset-x-[18%] bottom-0 mx-auto h-[92%] rounded-[50%] bg-[radial-gradient(circle,rgba(145,83,156,0.42),rgba(86,40,104,0.13)_48%,transparent_72%)] blur-2xl" />
+            <div data-hero-orbit aria-hidden className="absolute bottom-[-10%] left-1/2 h-[112%] w-[min(82vw,670px)] -translate-x-1/2 rounded-[50%] border border-[#AD8FC1]/16" />
+            <div data-hero-orbit aria-hidden className="absolute bottom-[-22%] left-1/2 h-[116%] w-[min(96vw,820px)] -translate-x-1/2 rounded-[50%] border border-dashed border-[#91539C]/13" />
+
+            <div data-hero-card="left" data-intro className="absolute top-[8%] left-[2%] z-20 hidden -rotate-2 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:left-[5%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Code2 aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">Frontend</strong><small className="mt-0.5 block text-xs text-[#655E69]">React + TypeScript</small></span>
+            </div>
+            <div data-hero-card="right" data-intro className="absolute top-[5%] right-[2%] z-20 hidden rotate-2 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:right-[5%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Server aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">Backend</strong><small className="mt-0.5 block text-xs text-[#655E69]">Node.js + .NET</small></span>
+            </div>
+            <div data-hero-card="left" data-intro className="absolute bottom-[12%] left-[7%] z-20 hidden rotate-1 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:left-[12%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Braces aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">REST APIs</strong><small className="mt-0.5 block text-xs text-[#655E69]">Reliable integrations</small></span>
+            </div>
+            <div data-hero-card="right" data-intro className="absolute right-[7%] bottom-[12%] z-20 hidden -rotate-1 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:right-[12%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Database aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">Data</strong><small className="mt-0.5 block text-xs text-[#655E69]">MongoDB + MySQL</small></span>
+            </div>
+
+            <div data-hero-portrait data-intro className="absolute inset-x-0 bottom-0 z-10 mx-auto w-[min(92vw,500px)] sm:w-[480px] lg:-bottom-10 lg:w-[470px] xl:-bottom-[110px]">
+              <Image src="/images/profile-editorial.webp" alt="Abdul Rafay, Full-Stack Developer" width={1145} height={1374} priority className="h-auto max-h-[420px] w-full object-contain object-bottom drop-shadow-[0_26px_38px_rgba(0,0,0,0.38)] sm:max-h-[465px] lg:max-h-[390px] min-[1440px]:max-h-[430px]" sizes="(min-width: 1440px) 470px, (min-width: 1024px) 440px, (min-width: 640px) 480px, 92vw" />
+            </div>
+
           </div>
         </div>
-      </div>
-
-      <div data-hero-caps data-intro className="relative z-10 lg:absolute lg:inset-x-0 lg:bottom-8">
-        <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-6 pb-12 sm:grid-cols-4 lg:pb-0">
-          {capabilities.map(([a, b]) => (
-            <li key={a} className="border-l border-white/12 pl-4">
-              <span className="block text-[15px] font-medium text-white">{a}</span>
-              <span className="block text-[15px] text-white/50">{b}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

@@ -2,7 +2,7 @@
   "roles": [
     {
       "company": "FortDice",
-      "role": "Web Developer",
+      "role": "Web Developer Intern",
       "start": "Mar 2026",
       "end": "Present",
       "current": true,
@@ -31,9 +31,9 @@
       "current": false,
       "location": "Karachi, Pakistan",
       "bullets": [
-        "Contributed to development of responsive web solutions and improvements to user-facing interfaces.",
-        "Collaborated with the technical team to implement and refine web functionality while maintaining code quality.",
-        "Supported cross-device and cross-browser usability and performance across web projects."
+        "Contributed to responsive web pages and user-facing interfaces as part of the development team.",
+        "Implemented frontend improvements and collaborated with teammates to deliver clean, maintainable code aligned with project requirements.",
+        "Tested and refined layouts across screen sizes and browsers to support consistent usability and presentation."
       ],
       "focus": [
         "Responsive Web",
@@ -46,11 +46,19 @@
   "technical": [
     {
       "title": "Full-Stack Web Applications",
-      "body": "Build end-to-end applications using JavaScript/TypeScript, React/AngularJS, Node.js/Express, MongoDB/SQL, REST APIs, authentication, responsive interfaces, and database-backed business logic."
+      "body": "Understanding of end-to-end web application workflows across frontend interfaces, server-side technologies, databases, and API integration."
     },
     {
-      "title": "E-Commerce & CMS Solutions",
-      "body": "Develop, maintain, and customize Shopify and WordPress solutions, including responsive storefront experiences, integrations, and business-focused website functionality."
+      "title": "Frontend Engineering",
+      "body": "Responsive, interactive UI development using JavaScript, TypeScript, AngularJS, React, CSS frameworks, and animation tools."
+    },
+    {
+      "title": "Backend and Data",
+      "body": "Database-driven application development using ASP.NET/.NET, SQL, MySQL, MongoDB, and API-connected services."
+    },
+    {
+      "title": "CMS and E-Commerce",
+      "body": "Website development, customization, and maintenance using Shopify and WordPress."
     }
   ]
 }

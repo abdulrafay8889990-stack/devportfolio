@@ -13,7 +13,7 @@ import { useGsapContext, useParallax, useReveal, useScrollProgress } from "@/lib
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} data-reveal className="scroll-mt-32 border-t border-[rgba(42,17,57,0.1)] py-12 first:border-t-0 first:pt-0">
+    <section id={id} aria-labelledby={`${id}-h`} data-reveal className="scroll-mt-32 border-t border-[rgba(42,17,57,0.12)] py-12 first:border-t-0 first:pt-0">
       <h2 id={`${id}-h`} className="label text-plum-700">
         {title}
       </h2>
@@ -88,7 +88,8 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
 
       {/* Hero */}
       <section className="on-dark relative z-10 bg-ink pb-0 text-white">
-        <div aria-hidden className="absolute inset-0 bg-gradient-hero" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(145,83,156,0.3),transparent_34%),linear-gradient(155deg,#0C0910_0%,#2A1139_58%,#0C0910_100%)]" />
+        <div aria-hidden className="absolute inset-0 grid-lines-dark opacity-40 [mask-image:linear-gradient(180deg,black,transparent_90%)]" />
         <div className="container-x relative pt-36 lg:pt-44">
           <div data-cs-fade data-intro>
             <TransitionLink href="/projects" className="inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white">
@@ -231,7 +232,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       >
         <div aria-hidden className="absolute inset-0 opacity-30 transition-opacity duration-500 group-hover:opacity-45">
           <ProjectPicture image={next.images.desktop} alt="" sizes="100vw" className="h-full w-full object-cover object-top blur-[2px] grayscale" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0c0910_20%,rgba(42,17,57,0.7))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0C0910_20%,rgba(42,17,57,0.76))]" />
         </div>
         <div className="container-x relative flex flex-col gap-6 py-24 sm:flex-row sm:items-end sm:justify-between lg:py-32">
           <div>

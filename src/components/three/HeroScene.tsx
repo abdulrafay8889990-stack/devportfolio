@@ -32,11 +32,10 @@ function useRibbonTexture() {
     canvas.height = 112;
     const ctx = canvas.getContext("2d")!;
     const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
-    grad.addColorStop(0, "#3f2b60");
-    grad.addColorStop(0.3, "#562868");
-    grad.addColorStop(0.55, "#91539c");
-    grad.addColorStop(0.8, "#ad8fc1");
-    grad.addColorStop(1, "#3f2b60");
+    grad.addColorStop(0, "#977DFF");
+    grad.addColorStop(0.34, "#0033FF");
+    grad.addColorStop(0.68, "#000099");
+    grad.addColorStop(1, "#977DFF");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     // Soft inner light along the band
@@ -119,7 +118,7 @@ function Ribbon({ state, lite, reduce }: Omit<Props, "active" | "onReady">) {
           side={THREE.DoubleSide}
           metalness={0.25}
           roughness={0.35}
-          emissive={"#562868"}
+          emissive={"#0033FF"}
           emissiveIntensity={0.35}
           emissiveMap={texture}
           transparent
@@ -149,11 +148,11 @@ function Brackets({ state, lite, reduce }: Omit<Props, "active" | "onReady">) {
   const glass = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#6a3a86",
+        color: "#0033FF",
         metalness: 0.45,
         roughness: lite ? 0.22 : 0.14,
         envMapIntensity: 1.6,
-        emissive: new THREE.Color("#2a1139"),
+        emissive: new THREE.Color("#0600AB"),
         emissiveIntensity: 0.35,
       }),
     [lite],
@@ -161,17 +160,17 @@ function Brackets({ state, lite, reduce }: Omit<Props, "active" | "onReady">) {
   const lavender = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#cdb6df",
+        color: "#F7CEF8",
         metalness: 0.15,
         roughness: lite ? 0.2 : 0.12,
         envMapIntensity: 1.5,
-        emissive: new THREE.Color("#3f2b60"),
+        emissive: new THREE.Color("#977DFF"),
         emissiveIntensity: 0.25,
       }),
     [lite],
   );
   const node = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: "#ad8fc1", emissive: "#ad8fc1", emissiveIntensity: 1.1, roughness: 0.3 }),
+    () => new THREE.MeshStandardMaterial({ color: "#977DFF", emissive: "#0033FF", emissiveIntensity: 0.75, roughness: 0.3 }),
     [],
   );
 
@@ -243,12 +242,12 @@ export default function HeroScene({ state, lite, reduce, active, onReady }: Prop
       <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(lite ? 1.25 : 1.5)} flipflops={2} onFallback={() => setDpr(1)} />
       <ambientLight intensity={0.25} />
       <directionalLight position={[2, 4, 5]} intensity={1.2} color="#ffffff" />
-      <pointLight position={[-4, 1, -2]} intensity={14} color="#91539c" distance={12} />
+      <pointLight position={[-4, 1, -2]} intensity={12} color="#0033FF" distance={12} />
       <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 4, 4]} scale={[9, 2.5, 1]} />
         <Lightformer form="rect" intensity={1.6} position={[5, 1, 2]} rotation-y={-Math.PI / 2.4} scale={[4, 4, 1]} />
-        <Lightformer form="rect" intensity={2.4} color="#ad8fc1" position={[-5, 0.5, -1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
-        <Lightformer form="circle" intensity={2} color="#91539c" position={[0, -3, -4]} scale={4} />
+        <Lightformer form="rect" intensity={2.4} color="#F7CEF8" position={[-5, 0.5, -1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
+        <Lightformer form="circle" intensity={2} color="#0033FF" position={[0, -3, -4]} scale={4} />
       </Environment>
       <Brackets state={state} lite={lite} reduce={reduce} />
       <Ribbon state={state} lite={lite} reduce={reduce} />

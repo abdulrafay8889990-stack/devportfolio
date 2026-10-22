@@ -104,14 +104,21 @@ for (const name of browsersArg.split(",")) {
 
     // 5) Project filters update the grid and the URL.
     await page.goto(BASE + "/projects", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: /^E-Commerce/ }).click();
+    const commerceFilter = page.getByRole("button", { name: /^E-Commerce/ });
+    const commerceLabel = await commerceFilter.innerText();
+    const expectedCards = Number(commerceLabel.match(/(\d+)\s*$/)?.[1] ?? 0);
+    await commerceFilter.click();
     // Exit animations run before removed cards leave the DOM — poll until the grid settles.
     let cards = -1;
-    for (let i = 0; i < 20 && cards !== 4; i++) {
+    for (let i = 0; i < 20 && cards !== expectedCards; i++) {
       await page.waitForTimeout(300);
       cards = await page.locator("main ul > li article").count();
     }
-    check(page.url().includes("filter=E-Commerce") && cards === 4, "filter E-Commerce → 4 cards, URL synced", `filter: url=${page.url()} cards=${cards}`);
+    check(
+      page.url().includes("filter=E-Commerce") && cards === expectedCards,
+      `filter E-Commerce has ${expectedCards} cards and URL synced`,
+      `filter: url=${page.url()} cards=${cards}`,
+    );
 
     // 6) Contact form: validation errors, then submission round trip.
     await page.goto(BASE + "/contact", { waitUntil: "networkidle" });
@@ -124,7 +131,10 @@ for (const name of browsersArg.split(",")) {
     await page.getByLabel("Project type").selectOption("Web application");
     await page.getByLabel("Message").fill("Automated smoke test message.");
     await page.getByRole("button", { name: /send message/i }).click();
-    await page.waitForTimeout(2500);
+    await Promise.race([
+      page.getByText("Message received.").waitFor({ state: "visible", timeout: 12000 }).catch(() => null),
+      page.getByText("The message couldnâ€™t be sent.").waitFor({ state: "visible", timeout: 12000 }).catch(() => null),
+    ]);
     const ok = await page.getByText("Message received.").count();
     const err = await page.getByText("The message couldn’t be sent.").count();
     if (ok) pass("contact form → success state");

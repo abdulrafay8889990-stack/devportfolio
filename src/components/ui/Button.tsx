@@ -19,11 +19,11 @@ const sizes = {
 } as const;
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-white shadow-[0_10px_30px_-12px_rgba(42,17,57,0.6)] hover:bg-plum-900",
-  plum: "bg-plum-700 text-white shadow-[0_14px_36px_-14px_rgba(86,40,104,0.9)] hover:bg-[#62307a]",
+  primary: "bg-gradient-primary text-white shadow-[0_14px_34px_-16px_rgba(42,17,57,0.68)] hover:shadow-[0_18px_38px_-16px_rgba(145,83,156,0.54)]",
+  plum: "bg-gradient-primary text-white shadow-[0_14px_34px_-16px_rgba(42,17,57,0.68)] hover:shadow-[0_18px_38px_-16px_rgba(145,83,156,0.54)]",
   light: "bg-white text-ink shadow-[0_10px_30px_-14px_rgba(0,0,0,0.5)] hover:bg-offwhite",
   "ghost-dark": "border border-white/15 text-white hover:border-white/30 hover:bg-white/[0.06]",
-  "ghost-light": "border border-[rgba(42,17,57,0.16)] text-ink hover:border-plum-700/40 hover:bg-white",
+  "ghost-light": "border border-purple-500/45 bg-white text-ink hover:border-purple-500 hover:bg-mist",
 };
 
 type Common = {

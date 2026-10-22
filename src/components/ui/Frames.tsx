@@ -56,7 +56,7 @@ export function BrowserFrame({
         dark ? "border-white/10 bg-[#1b1421] shadow-[0_40px_80px_-40px_rgba(145,83,156,0.55)]" : "border-[rgba(42,17,57,0.1)] bg-white shadow-[0_40px_80px_-48px_rgba(42,17,57,0.45)]"
       } ${className}`}
     >
-      <div className={`flex items-center gap-3 border-b px-4 py-3 ${dark ? "border-white/10" : "border-[rgba(42,17,57,0.08)]"}`}>
+      <div className={`flex items-center gap-3 border-b px-4 py-3 ${dark ? "border-white/10" : "border-[rgba(42,17,57,0.1)]"}`}>
         <div className="flex gap-1.5" aria-hidden>
           <span className={`size-2.5 rounded-full ${dark ? "bg-white/20" : "bg-[#e2d5e8]"}`} />
           <span className={`size-2.5 rounded-full ${dark ? "bg-white/15" : "bg-[#e9e5ec]"}`} />

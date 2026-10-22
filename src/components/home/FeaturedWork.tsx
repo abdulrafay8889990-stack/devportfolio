@@ -16,7 +16,7 @@ export function FeaturedWork() {
   useProjectReveal(root);
 
   return (
-    <section ref={root} id="work" aria-labelledby="work-title" className="relative z-10 overflow-hidden bg-offwhite pb-24 lg:pb-36">
+    <section ref={root} id="work" aria-labelledby="work-title" className="relative z-10 overflow-hidden bg-offwhite pb-20 sm:pb-24 lg:pb-32">
       <ScrollBand text="Selected work" className="pt-16 lg:pt-24" />
       <div className="container-x -mt-10 lg:-mt-20">
         <div data-story-node="DEVELOP">
@@ -28,7 +28,7 @@ export function FeaturedWork() {
             intro="A selection of applications, platforms and digital experiences."
           />
         </div>
-        <div className="mt-16 flex flex-col gap-8 lg:mt-24 lg:gap-12">
+        <div className="mt-14 flex flex-col gap-7 lg:mt-20 lg:gap-10">
           {featuredProjects(projects).map((p, i) => (
             <ProjectShowcase key={p.slug} project={p} index={i} />
           ))}

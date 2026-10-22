@@ -23,8 +23,8 @@ export default function AboutPage() {
         lines={["I build software", "from both sides", <span key="c" className="text-gradient">of the stack.</span>]}
         intro="Full-Stack Web Developer based in Karachi, building responsive, scalable web applications — from interface to API to database."
       />
-      <StackMerge />
       <AboutContent />
+      <StackMerge />
       <CTASection title={["Let’s work", "on something real."]} />
     </>
   );

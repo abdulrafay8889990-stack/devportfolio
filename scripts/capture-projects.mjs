@@ -2,20 +2,20 @@
 // If a site blocks headless capture, its existing screenshot in public/projects is kept.
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const OUT = fileURLToPath(new URL("../public/projects/", import.meta.url));
-
-const projects = [
-  { slug: "gfx-portfolio", url: "https://gfx-x-developer.github.io/saeed-portfolio/" },
-  { slug: "threadwear", url: "https://threadswear.netlify.app/" },
-  { slug: "chic-lighting", url: "https://chic-lighting1.netlify.app/" },
-  { slug: "anmol-tech", url: "https://anmoltech.pk/" },
-  { slug: "jenny-store", url: "https://jenny.free.nf/" },
-  { slug: "furniture-store", url: "https://furnitures1.netlify.app/" },
-];
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const data = JSON.parse(await readFile(path.join(ROOT, "data", "projects.json"), "utf8"));
+const projects = data.projects
+  .filter((project) => project.liveUrl)
+  .map((project) => ({
+    slug: project.slug,
+    url: project.liveUrl,
+    mobile: Boolean(project.images.mobile),
+  }));
 
 const only = process.argv.slice(2);
 
@@ -37,10 +37,11 @@ for (const p of projects) {
   await mkdir(dir, { recursive: true });
   let ok = false;
   try {
-    for (const [name, viewport, isMobile, width] of [
+    const captures = [
       ["desktop", { width: 1440, height: 900 }, false, 1600],
-      ["mobile", { width: 390, height: 844 }, true, 780],
-    ]) {
+      ...(p.mobile ? [["mobile", { width: 390, height: 844 }, true, 780]] : []),
+    ];
+    for (const [name, viewport, isMobile, width] of captures) {
       const ctx = await browser.newContext({ viewport, deviceScaleFactor: isMobile ? 2 : 1, isMobile, hasTouch: isMobile });
       const page = await ctx.newPage();
       await page.goto(p.url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => {});

@@ -14,12 +14,12 @@ const CapabilityCanvas = dynamic(() => import("@/components/three/CapabilityObje
 type Surface = { bg: string; dark: boolean };
 const surfaces: Surface[] = [
   { bg: "bg-white", dark: false },
-  { bg: "bg-[#18131d]", dark: true },
   { bg: "bg-mist", dark: false },
-  { bg: "bg-plum-700", dark: true },
+  { bg: "bg-mist", dark: false },
+  { bg: "bg-white", dark: false },
   { bg: "bg-haze", dark: false },
-  { bg: "bg-[radial-gradient(120%_100%_at_0%_0%,#3f2b60,#18131d)]", dark: true },
-  { bg: "bg-lavender-300", dark: false },
+  { bg: "bg-mist", dark: false },
+  { bg: "bg-haze", dark: false },
   { bg: "bg-white", dark: false },
 ];
 
@@ -45,7 +45,7 @@ function CapabilityCard({ c, s, index, use3D, reduce }: { c: (typeof capabilitie
       className={`group relative flex min-h-[340px] flex-col overflow-hidden rounded-[28px] border p-6 transition-[translate,box-shadow,border-color] duration-300 ease-[var(--ease-premium)] hover:-translate-y-[5px] sm:p-7 ${s.bg} ${
         s.dark
           ? "on-dark border-white/10 text-white hover:border-white/25 hover:shadow-[0_30px_60px_-30px_rgba(86,40,104,0.8)]"
-          : "border-[rgba(42,17,57,0.08)] text-ink hover:border-[rgba(42,17,57,0.2)] hover:shadow-[0_30px_60px_-35px_rgba(42,17,57,0.45)]"
+          : "border-[rgba(42,17,57,0.1)] text-ink hover:border-[rgba(145,83,156,0.45)] hover:shadow-[0_30px_60px_-35px_rgba(42,17,57,0.4)]"
       }`}
     >
       <div className="relative -mx-2 h-40">

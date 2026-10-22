@@ -27,6 +27,16 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
+  // Close a stale mobile dialog when the viewport crosses to desktop.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeAtDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) onClose();
+    };
+    desktop.addEventListener("change", closeAtDesktop);
+    return () => desktop.removeEventListener("change", closeAtDesktop);
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
     lenis?.stop();
@@ -75,14 +85,17 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="on-dark fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-ink text-white lg:hidden"
+          className="on-dark fixed inset-0 z-[60] flex min-h-[100svh] flex-col overflow-x-hidden overflow-y-auto bg-[#0C0910] text-white lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.25 } }}
           transition={{ duration: 0.35, ease }}
         >
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-hero opacity-90" />
-          <div className="relative flex items-center justify-between px-5 pt-5">
+          <div aria-hidden className="pointer-events-none absolute inset-0 grid-lines-dark opacity-60" />
+          <div aria-hidden className="pointer-events-none absolute -top-[30%] -right-[28%] size-[78vw] min-h-[520px] min-w-[520px] rounded-full bg-[#91539C]/25 blur-[120px]" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-[25%] -left-[35%] size-[72vw] min-h-[460px] min-w-[460px] rounded-full bg-[#3F2B60]/45 blur-[120px]" />
+
+          <div className="relative flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-8">
             <span className="flex items-center gap-3">
               <ARLogo />
               <span className="font-semibold tracking-[-0.02em]">{profile.name}</span>
@@ -90,14 +103,14 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
             <button
               type="button"
               onClick={onClose}
-              className="grid size-11 place-items-center rounded-full border border-white/15 transition-colors hover:bg-white/[0.06]"
+              className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-lavender-300/60 hover:bg-white/[0.09]"
             >
               <X aria-hidden className="size-5" />
               <span className="sr-only">Close menu</span>
             </button>
           </div>
 
-          <nav aria-label="Mobile" className="relative mt-12 px-5">
+          <nav aria-label="Mobile" className="relative mt-10 px-5 sm:mt-12 sm:px-8">
             <ul className="flex flex-col">
               {[...navItems, { href: "/resume", label: "Resume" } as const].map((item, i) => {
                 const active = isActive(pathname, item.href);
@@ -112,10 +125,10 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
                     <TransitionLink
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className="flex items-center justify-between py-4 text-[34px] leading-none font-semibold tracking-[-0.04em]"
+                      className="group flex items-center justify-between gap-5 py-4 text-[clamp(2rem,8vw,3.2rem)] leading-none font-semibold tracking-[-0.045em]"
                     >
-                      <span className={active ? "text-white" : "text-white/70"}>{item.label}</span>
-                      <span className="font-mono text-xs text-white/35">0{i + 1}</span>
+                      <span className={`transition-colors ${active ? "text-lavender-300" : "text-white/78 group-hover:text-white"}`}>{item.label}</span>
+                      <span className={`font-mono text-xs ${active ? "text-lavender-300" : "text-white/35"}`}>0{i + 1}</span>
                     </TransitionLink>
                   </motion.li>
                 );
@@ -123,8 +136,8 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
             </ul>
           </nav>
 
-          <div className="relative mt-auto px-5 pt-10 pb-8">
-            <a href={`mailto:${profile.email}`} className="text-lg text-lavender-300 underline-offset-4 hover:underline">
+          <div className="relative mt-auto px-5 pt-10 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-8">
+            <a href={`mailto:${profile.email}`} className="break-all text-base text-lavender-300 underline-offset-4 hover:underline sm:text-lg">
               {profile.email}
             </a>
             <ul className="mt-6 flex flex-wrap gap-2">
@@ -134,7 +147,7 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="grid size-11 place-items-center rounded-full border border-white/12 text-white/80 [--icon-bg:#0c0910] hover:text-white"
+                    className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white/75 [--icon-bg:#18131d] transition-colors hover:border-lavender-300/60 hover:text-lavender-300"
                   >
                     <SocialIcon platform={s.platform} className="size-[18px]" />
                     <span className="sr-only">{s.label}</span>

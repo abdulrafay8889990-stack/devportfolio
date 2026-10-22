@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { useContent } from "@/components/ContentProvider";
-import { photoSources } from "@/lib/content-utils";
 import { LinkButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { MaskHeading } from "@/components/ui/MaskHeading";
@@ -14,35 +14,35 @@ const chips = ["Frontend engineering", "Backend development", "REST APIs", "Data
 export function Portrait({ className = "", caption = true }: { className?: string; caption?: boolean }) {
   const { profile, experience } = useContent();
   const current = experience.roles.find((r) => r.current);
-  const photo = photoSources(profile);
   return (
     <figure className={`relative ${className}`}>
-      <div className="relative overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_50%_30%,#562868_0%,#2a1139_45%,#0c0910_100%)] shadow-[0_50px_100px_-40px_rgba(42,17,57,0.65)]">
-        <div aria-hidden className="absolute inset-0 grid-lines opacity-60" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_40%_at_50%_35%,rgba(145,83,156,0.45),transparent_75%)]" />
-        <picture>
-          <source srcSet={photo.avif} type="image/avif" />
-          <source srcSet={photo.webp} type="image/webp" />
-          <img
-            src={photo.jpg}
-            alt={`Portrait of ${profile.name}`}
-            width={profile.photo.width}
-            height={profile.photo.height}
+      <div className="relative overflow-hidden rounded-[32px] border border-[#91539C]/28 bg-[#0C0910] p-2 shadow-[0_32px_70px_-40px_rgba(42,17,57,0.72)]">
+        <div className="relative overflow-hidden rounded-[25px] border border-white/12 bg-[#0C0910]">
+          <Image
+            src="/images/about-editorial.webp"
+            alt={`Editorial portrait of ${profile.name}`}
+            width={1122}
+            height={1402}
             loading="lazy"
-            decoding="async"
-            className="relative aspect-[4/5] w-full object-cover object-[50%_30%] [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
+            className="aspect-[4/5] w-full object-cover object-center brightness-[0.72] contrast-[1.08] saturate-[0.7]"
+            sizes="(min-width: 1024px) 440px, 90vw"
           />
-        </picture>
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_12%_30%,rgba(145,83,156,0.38),transparent_42%),linear-gradient(to_bottom,rgba(12,9,16,0.12)_30%,rgba(12,9,16,0.94)_100%)]" />
+          <div className="absolute top-4 right-4 rounded-2xl border border-[#AD8FC1]/20 bg-[#0C0910]/82 px-4 py-3 text-right shadow-[0_16px_35px_-22px_rgba(0,0,0,0.75)] backdrop-blur-md">
+            <span className="block text-[0.66rem] font-semibold tracking-[0.14em] text-[#AD8FC1] uppercase">Full stack</span>
+            <span className="mt-1 block text-sm font-semibold text-white">UI / API / Data</span>
+          </div>
+        </div>
       </div>
       {caption ? (
-        <figcaption className="glass-light absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl px-5 py-4 shadow-[0_20px_40px_-20px_rgba(42,17,57,0.4)]">
+        <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#0C0910]/88 px-5 py-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.72)] backdrop-blur-md">
           <span>
-            <span className="block font-semibold text-ink">{profile.name}</span>
-            <span className="block text-sm text-muted-dark">{profile.role}</span>
+            <span className="block font-semibold text-white">{profile.name}</span>
+            <span className="block text-sm text-white/68">{profile.role}</span>
           </span>
           {current ? (
-            <span className="flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-white">
-              <span aria-hidden className="size-1.5 rounded-full bg-[#7ee2a8]" />
+            <span className="flex items-center gap-2 rounded-full bg-[#AD8FC1] px-3 py-1.5 text-xs font-semibold text-[#2A1139]">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#562868]" />
               {current.company}
             </span>
           ) : null}
@@ -58,18 +58,7 @@ export function AboutSnapshot() {
   useParallax(root);
   useGsapContext(root, ({ motion, mobile }) => {
     if (!motion) return;
-    gsap.fromTo(
-      "[data-about-visual]",
-      { x: mobile ? 0 : 70, y: mobile ? 30 : 0, scale: 0.95, autoAlpha: 0 },
-      {
-        x: 0,
-        y: 0,
-        scale: 1,
-        autoAlpha: 1,
-        duration: 1.1,
-        scrollTrigger: { trigger: "[data-about-visual]", start: "top 80%", once: true },
-      },
-    );
+    gsap.fromTo("[data-about-visual]", { x: mobile ? 0 : 70, y: mobile ? 30 : 0, scale: 0.95, autoAlpha: 0 }, { x: 0, y: 0, scale: 1, autoAlpha: 1, duration: 1.1, scrollTrigger: { trigger: "[data-about-visual]", start: "top 80%", once: true } });
   });
 
   return (
@@ -77,16 +66,16 @@ export function AboutSnapshot() {
       ref={root}
       id="about"
       aria-labelledby="about-title"
-      className="relative z-10 -mt-px overflow-hidden rounded-t-[40px] bg-gradient-light shadow-[0_-40px_80px_-30px_rgba(12,9,16,0.6)] lg:rounded-t-[56px]"
+      className="relative z-10 overflow-hidden bg-white"
     >
-      <div className="container-x py-24 lg:py-36">
+      <div className="container-x py-20 sm:py-24 lg:py-32">
         <div data-story-node="IDEA" className="mb-8">
           <Eyebrow>About</Eyebrow>
         </div>
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <MaskHeading id="about-title" lines={["Engineering ideas", "into real products."]} className="text-display font-semibold text-ink" />
-            <p data-reveal className="mt-10 max-w-2xl text-[clamp(1.25rem,1.9vw,1.6rem)] leading-[1.45] tracking-[-0.015em] text-ink">
+            <p data-reveal className="mt-8 max-w-2xl text-[clamp(1.2rem,1.8vw,1.55rem)] leading-[1.5] tracking-[-0.015em] text-ink">
               I build responsive interfaces, reliable APIs and database-backed products — working across the frontend,
               the backend and everything that connects them.
             </p>
@@ -96,7 +85,7 @@ export function AboutSnapshot() {
             </p>
             <ul data-story-node="DESIGN" className="mt-10 flex flex-wrap gap-2.5" aria-label="Focus areas">
               {chips.map((c) => (
-                <li key={c} data-reveal className="rounded-full border border-[rgba(42,17,57,0.12)] bg-white px-4 py-2 text-sm font-medium text-ink">
+                <li key={c} data-reveal className="rounded-full border border-purple-500/20 bg-mist px-4 py-2 text-sm font-medium text-ink">
                   {c}
                 </li>
               ))}

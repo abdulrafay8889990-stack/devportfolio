@@ -1,6 +1,294 @@
 {
   "projects": [
     {
+      "slug": "rainbow-flora-uae",
+      "name": "Rainbow Flora UAE",
+      "type": "Floral e-commerce website",
+      "category": "E-Commerce",
+      "liveUrl": "https://rainbowflorauae.com/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/rainbow-flora-uae/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortfiler",
+      "name": "FortFiler",
+      "type": "Tax filing and business services platform",
+      "category": "Web App",
+      "liveUrl": "https://fortfiler.fortdice.com/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/fortfiler/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "flipmyfile",
+      "name": "FlipMyFile",
+      "type": "Online file conversion platform",
+      "category": "Web App",
+      "liveUrl": "https://flipmyfile.space/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/flipmyfile/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice-erp-portal",
+      "name": "FortDice ERP Portal",
+      "type": "Enterprise resource planning portal",
+      "category": "Full-Stack",
+      "liveUrl": "https://erp.fortdice.com/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/fortdice-erp-portal/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice",
+      "name": "FortDice",
+      "type": "Digital services company website",
+      "category": "CMS",
+      "liveUrl": "https://fortdice.com/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/fortdice/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "golden-one",
+      "name": "Golden One",
+      "type": "Premium rice e-commerce website",
+      "category": "E-Commerce",
+      "liveUrl": "http://goldenonepvtltd.com/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/golden-one/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "dubai-derma",
+      "name": "Dubai Derma",
+      "type": "Dermatology clinic website",
+      "category": "CMS",
+      "liveUrl": "https://dubaiderma.rf.gd/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/dubai-derma/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice-marketplace",
+      "name": "FortDice Marketplace",
+      "type": "Digital design asset marketplace",
+      "category": "E-Commerce",
+      "liveUrl": "https://marketplace.fortdice.com/",
+      "featured": true,
+      "images": { "desktop": { "src": "/projects/fortdice-marketplace/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "kingdom-pentacostal-church",
+      "name": "The Kingdom Pentacostal Church",
+      "type": "Church and community website",
+      "category": "CMS",
+      "liveUrl": "https://www.thekingdompentacostal.church/",
+      "images": { "desktop": { "src": "/projects/kingdom-pentacostal-church/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "first-2-heaven",
+      "name": "First 2 Heaven",
+      "type": "Community website",
+      "category": "CMS",
+      "liveUrl": "https://first2heaven.com/",
+      "images": { "desktop": { "src": "/projects/first-2-heaven/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "virtual-scholars",
+      "name": "Virtual Scholars",
+      "type": "Online education website",
+      "category": "Web App",
+      "liveUrl": "https://virtualscholars.co.uk/",
+      "images": { "desktop": { "src": "/projects/virtual-scholars/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "aussie-web-developer",
+      "name": "Aussie Web Developer",
+      "type": "Web development services website",
+      "category": "Portfolio",
+      "liveUrl": "https://aussiewebdeveloper.com/",
+      "images": { "desktop": { "src": "/projects/aussie-web-developer/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "cradle-cuddles",
+      "name": "Cradle Cuddles",
+      "type": "Family services website",
+      "category": "CMS",
+      "liveUrl": "https://cradlecuddles.com/",
+      "images": { "desktop": { "src": "/projects/cradle-cuddles/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "taxinpk",
+      "name": "TaxiNPK",
+      "type": "Taxi service website",
+      "category": "Web App",
+      "liveUrl": "https://taxinpk.com/",
+      "images": { "desktop": { "src": "/projects/taxinpk/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "edward-home-clinic",
+      "name": "Edward Home Clinic",
+      "type": "Home healthcare website",
+      "category": "CMS",
+      "liveUrl": "http://edwardhomeclinic.com/",
+      "images": { "desktop": { "src": "/projects/edward-home-clinic/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "wellness-telemedicine",
+      "name": "Wellness Telemedicine",
+      "type": "Telemedicine website",
+      "category": "Web App",
+      "liveUrl": "http://wellnesstelemedicine.com/",
+      "images": { "desktop": { "src": "/projects/wellness-telemedicine/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "aura-med-health",
+      "name": "Aura Med Health LLC",
+      "type": "Healthcare services website",
+      "category": "CMS",
+      "liveUrl": "http://auramedhealthllc.com/",
+      "images": { "desktop": { "src": "/projects/aura-med-health/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "carol-by-cook",
+      "name": "Carol by Cook",
+      "type": "Professional services website",
+      "category": "CMS",
+      "liveUrl": "http://carolbycook.com/",
+      "images": { "desktop": { "src": "/projects/carol-by-cook/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "catherine-helping-hands",
+      "name": "Catherine Helping Hands LLC",
+      "type": "Community care website",
+      "category": "CMS",
+      "liveUrl": "https://catherinehelpinghandsllc.com/",
+      "images": { "desktop": { "src": "/projects/catherine-helping-hands/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "vkm-tech",
+      "name": "VKM Tech LLC",
+      "type": "Technology services website",
+      "category": "CMS",
+      "liveUrl": "https://vkmtechllc.com/",
+      "images": { "desktop": { "src": "/projects/vkm-tech/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "global-trading-llc",
+      "name": "Global Trading LLC",
+      "type": "Trading company website",
+      "category": "CMS",
+      "liveUrl": "",
+      "images": { "desktop": { "src": "/projects/global-trading-llc/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice-lead-forge",
+      "name": "FortDice Lead Forge",
+      "type": "Lead generation platform",
+      "category": "Web App",
+      "liveUrl": "",
+      "images": { "desktop": { "src": "/projects/fortdice-lead-forge/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice-revenue-rocket",
+      "name": "FortDice Revenue Rocket",
+      "type": "Revenue operations platform",
+      "category": "Web App",
+      "liveUrl": "",
+      "images": { "desktop": { "src": "/projects/fortdice-revenue-rocket/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice-ppc",
+      "name": "FortDice PPC",
+      "type": "Pay-per-click management platform",
+      "category": "Web App",
+      "liveUrl": "",
+      "images": { "desktop": { "src": "/projects/fortdice-ppc/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "tcom",
+      "name": "TCOM",
+      "type": "Business website",
+      "category": "CMS",
+      "liveUrl": "",
+      "images": { "desktop": { "src": "/projects/tcom/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "vertex-virus-systems",
+      "name": "Vertex Virus Systems",
+      "type": "Technology systems website",
+      "category": "Frontend",
+      "liveUrl": "https://vertex-virus-systems.netlify.app/",
+      "images": { "desktop": { "src": "/projects/vertex-virus-systems/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "jrp-house",
+      "name": "JRP House",
+      "type": "Property website",
+      "category": "CMS",
+      "liveUrl": "https://jrp-house.com/",
+      "images": { "desktop": { "src": "/projects/jrp-house/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "suresh-enterprise",
+      "name": "Suresh Enterprise",
+      "type": "Enterprise business website",
+      "category": "CMS",
+      "liveUrl": "https://sureshenterprise.com/",
+      "images": { "desktop": { "src": "/projects/suresh-enterprise/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "moonlight",
+      "name": "Moonlight",
+      "type": "Business website",
+      "category": "CMS",
+      "liveUrl": "https://moonlight.com/",
+      "images": { "desktop": { "src": "/projects/moonlight/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "leadtitan",
+      "name": "LeadTitan",
+      "type": "Lead generation platform",
+      "category": "Web App",
+      "liveUrl": "https://leadtitan.fortdice.com/",
+      "images": { "desktop": { "src": "/projects/leadtitan/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice-law",
+      "name": "FortDice Law",
+      "type": "Legal services website",
+      "category": "CMS",
+      "liveUrl": "https://law.fortdice.com/",
+      "images": { "desktop": { "src": "/projects/fortdice-law/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "tritech-titan",
+      "name": "TriTech Titan",
+      "type": "Technology services website",
+      "category": "CMS",
+      "liveUrl": "https://tritechtitan.com/",
+      "images": { "desktop": { "src": "/projects/tritech-titan/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "institute-of-fine-art",
+      "name": "Institute of Fine Art",
+      "type": "Fine arts institute website",
+      "category": "CMS",
+      "liveUrl": "https://iofa.com/",
+      "images": { "desktop": { "src": "/projects/institute-of-fine-art/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "social-media-downloader",
+      "name": "Social Media Downloader",
+      "type": "Online media download tool",
+      "category": "Web App",
+      "liveUrl": "https://downloader.com.in/",
+      "images": { "desktop": { "src": "/projects/social-media-downloader/desktop", "width": 1440, "height": 900 } }
+    },
+    {
+      "slug": "fortdice-erp-mobile-app",
+      "name": "FortDice ERP Mobile App",
+      "type": "Mobile enterprise resource planning app",
+      "category": "Full-Stack",
+      "liveUrl": "",
+      "images": { "desktop": { "src": "/projects/fortdice-erp-mobile-app/desktop", "width": 1440, "height": 900 } }
+    },
+    {
       "slug": "threadwear",
       "name": "ThreadWear",
       "type": "Apparel storefront",
@@ -35,7 +323,7 @@
     },
     {
       "slug": "jenny-store",
-      "name": "Jenny Store System",
+      "name": "Jenny Jewelers / Store System",
       "type": "Store management dashboard",
       "category": "Web App",
       "liveUrl": "https://jenny.free.nf/",
