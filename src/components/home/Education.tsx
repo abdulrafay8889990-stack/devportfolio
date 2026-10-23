@@ -38,7 +38,7 @@ export function Education() {
         <SectionHeading id="edu-title" eyebrow="Education" lines={["Education"]} align="split" intro="Formal software engineering study running alongside professional work." />
         <div className="relative mt-16">
           <div aria-hidden className="absolute top-0 right-0 left-0 h-px bg-[rgba(42,17,57,0.12)]" />
-          <ol className="grid gap-6 md:grid-cols-2">
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {education.items.map((e, i) => (
               <EducationCard key={e.school} item={e} index={i} />
             ))}

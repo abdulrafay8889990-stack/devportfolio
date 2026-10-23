@@ -1,105 +1,84 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { navItems } from "@/lib/nav";
 import { useContent } from "@/components/ContentProvider";
 import { activeSocials } from "@/lib/content-utils";
-import { ARLogo } from "@/components/ui/ARMark";
 import { SocialIcon } from "@/components/ui/Icons";
 import { TransitionLink } from "./TransitionLink";
 
 export function Footer() {
-  const { profile, experience } = useContent();
+  const { profile } = useContent();
   const year = new Date().getFullYear();
   const socials = activeSocials(profile).filter((social) => social.platform !== "website");
-  const current = experience.roles.find((role) => role.current);
 
   return (
-    <footer className="on-dark relative overflow-hidden bg-[#0C0910] text-white">
-      <div aria-hidden className="absolute top-0 right-[-12rem] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.28),transparent_67%)]" />
-      <div aria-hidden className="absolute bottom-[-18rem] left-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(86,40,104,0.38),transparent_68%)]" />
+    <footer className="on-dark bg-[#0C0910] text-white">
+      <div className="relative isolate overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#0C0910] via-[#150B1D] to-[#0C0910]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 grid-lines-dark opacity-40 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
+        <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.22),transparent_68%)]" />
 
-      <div className="container-x relative py-16 sm:py-20 lg:py-24">
-        <div className="grid gap-9 border-b border-white/12 pb-14 lg:grid-cols-12 lg:items-end lg:pb-16">
-          <div className="lg:col-span-8">
-            <p className="label text-[#AD8FC1]">Have a project in mind?</p>
-            <h2 className="mt-6 max-w-[12ch] text-[clamp(2.7rem,6.5vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.06em]">
-              Let&apos;s build something useful.
-            </h2>
-          </div>
-          <div className="lg:col-span-4 lg:justify-self-end">
-            <TransitionLink
-              href="/contact"
-              className="group inline-flex min-h-14 items-center gap-4 rounded-full bg-[#AD8FC1] px-7 font-semibold text-[#2A1139] transition-transform duration-200 hover:-translate-y-1 hover:bg-white"
-            >
-              Start a conversation
-              <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </TransitionLink>
-          </div>
-        </div>
+        <div className="container-x relative flex flex-col gap-14 pt-14 sm:gap-16 sm:pt-16">
+          <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
+            <nav aria-label="Footer">
+              <ul className="space-y-2.5 sm:space-y-3">
+                {navItems.map((item) => (
+                  <li key={item.href}>
+                    <TransitionLink
+                      href={item.href}
+                      className="text-2xl font-medium tracking-[-0.02em] text-white/80 transition-colors hover:text-white sm:text-[1.75rem]"
+                    >
+                      {item.label}
+                    </TransitionLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 sm:gap-x-12 lg:grid-cols-12 lg:py-16">
-          <div className="col-span-2 lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <ARLogo />
-              <span className="text-lg font-semibold tracking-[-0.02em]">{profile.name}</span>
-            </div>
-            <p className="mt-5 max-w-md leading-7 text-white/65">
-              {profile.role}{current ? ` at ${current.company}` : ""}. Building responsive interfaces, reliable APIs, and database-backed products.
-            </p>
-            <div className="mt-7 grid gap-3 text-sm text-white/68 sm:max-w-lg sm:grid-cols-2">
-              <a href={`mailto:${profile.email}`} className="flex min-w-0 items-center gap-2.5 transition-colors hover:text-white">
-                <Mail aria-hidden className="size-4 shrink-0 text-[#AD8FC1]" />
-                <span className="truncate">{profile.email}</span>
-              </a>
-              {profile.location ? (
-                <p className="flex items-center gap-2.5"><MapPin aria-hidden className="size-4 shrink-0 text-[#AD8FC1]" />{profile.location}</p>
+            <div className="flex flex-col items-start gap-6 sm:items-end">
+              {socials.length ? (
+                <div className="flex items-center gap-2.5">
+                  {socials.map((social) => (
+                    <a
+                      key={social.url + social.label}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-[#AD8FC1]/60 hover:text-white"
+                    >
+                      <SocialIcon platform={social.platform} className="size-[18px]" />
+                    </a>
+                  ))}
+                </div>
               ) : null}
-              {profile.showPhone && profile.phone ? (
-                <a href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2.5 transition-colors hover:text-white">
-                  <Phone aria-hidden className="size-4 shrink-0 text-[#AD8FC1]" />{profile.phone}
+
+              <div className="space-y-1.5 text-sm text-white/55 sm:text-right">
+                <a href={`mailto:${profile.email}`} className="block transition-colors hover:text-white">
+                  {profile.email}
                 </a>
-              ) : null}
+                {profile.showPhone && profile.phone ? (
+                  <a href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`} className="block transition-colors hover:text-white">
+                    {profile.phone}
+                  </a>
+                ) : null}
+                {profile.location ? <p className="text-white/45">{profile.location}</p> : null}
+              </div>
             </div>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
-            <p className="label mb-5 text-white/40">Pages</p>
-            <ul className="space-y-3 text-sm">
-              {navItems.map((item) => (
-                <li key={item.href}><TransitionLink href={item.href} className="text-white/68 transition-colors hover:text-[#AD8FC1]">{item.label}</TransitionLink></li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="lg:col-span-2">
-            <p className="label mb-5 text-white/40">Explore</p>
-            <ul className="space-y-3 text-sm">
-              <li><TransitionLink href="/resume" className="text-white/68 transition-colors hover:text-[#AD8FC1]">Resume</TransitionLink></li>
-              <li><TransitionLink href="/projects" className="text-white/68 transition-colors hover:text-[#AD8FC1]">All projects</TransitionLink></li>
-              {profile.resumePdf ? <li><a href={profile.resumePdf} download className="text-white/68 transition-colors hover:text-[#AD8FC1]">Download CV</a></li> : null}
-            </ul>
+          <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {year} {profile.name}. All rights reserved.</p>
+            <p>{profile.role} · {profile.location}</p>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
-            <p className="label mb-5 text-white/40">Connect</p>
-            <ul className="space-y-3 text-sm">
-              {socials.map((social) => (
-                <li key={social.url + social.label}>
-                  <a href={social.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 text-white/68 transition-colors hover:text-white">
-                    <SocialIcon platform={social.platform} className="size-4" />
-                    <span>{social.label}</span>
-                    <ArrowUpRight aria-hidden className="size-3.5 opacity-0 transition-opacity group-hover:opacity-70" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="relative flex translate-y-[9%] items-end justify-center select-none" aria-hidden>
+            <span className="absolute inset-0 flex items-end justify-center whitespace-nowrap text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-[#AD8FC1] opacity-45 blur-[34px]">
+              {profile.name}
+            </span>
+            <span className="relative whitespace-nowrap bg-[radial-gradient(80%_135%_at_50%_118%,#F0E4F6_0%,#D4B9E4_20%,#AD8FC1_40%,#7A5490_64%,#3F2549_84%)] bg-clip-text text-center text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-transparent">
+              {profile.name}
+            </span>
           </div>
-        </div>
-
-        <div className="flex flex-col gap-4 border-t border-white/12 pt-7 text-sm text-white/48 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {profile.name}. All rights reserved.</p>
-          <p>Designed and developed in Karachi.</p>
         </div>
       </div>
     </footer>

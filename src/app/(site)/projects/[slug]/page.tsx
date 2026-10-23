@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/projects/CaseStudy";
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
-import { nextProject } from "@/lib/content-utils";
+import { nextProject, visibleProjects } from "@/lib/content-utils";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 
 type Params = { slug: string };
@@ -12,7 +12,7 @@ export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<Params[]> {
   const { projects } = await getContent();
-  return projects.map((p) => ({ slug: p.slug }));
+  return visibleProjects(projects).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const { slug } = await params;
   const { projects } = await getContent();
   const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
+  if (!project || project.hidden) notFound();
   const next = nextProject(projects, slug);
 
   return (

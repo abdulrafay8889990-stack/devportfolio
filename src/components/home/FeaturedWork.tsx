@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useContent } from "@/components/ContentProvider";
-import { featuredProjects } from "@/lib/content-utils";
+import { featuredProjects, visibleProjects } from "@/lib/content-utils";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LinkButton } from "@/components/ui/Button";
@@ -35,7 +35,7 @@ export function FeaturedWork() {
         </div>
         <div data-story-node="SHIP" data-reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-[rgba(42,17,57,0.1)] pt-10 sm:flex-row sm:items-center">
           <p className="text-lg text-muted-dark">
-            {projects.length} projects in total — screenshots captured from the deployed sites.
+            {visibleProjects(projects).length} projects in total — screenshots captured from the deployed sites.
           </p>
           <LinkButton href="/projects" variant="ghost-light">
             View All Work

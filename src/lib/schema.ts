@@ -22,6 +22,14 @@ export const profileSchema = z.object({
   summary: text.min(1),
   resumePdf: optionalText,
   photo: z.object({ src: text.min(1), width: z.number().int().positive(), height: z.number().int().positive() }),
+  // Hero portrait (home page). Defaults to the shipped editorial cutout.
+  heroPhoto: z
+    .object({ src: text.min(1), width: z.number().int().positive(), height: z.number().int().positive() })
+    .default({ src: "/images/profile-editorial", width: 1145, height: 1374 }),
+  // About-page portrait. Defaults to the shipped editorial image.
+  aboutPhoto: z
+    .object({ src: text.min(1), width: z.number().int().positive(), height: z.number().int().positive() })
+    .default({ src: "/images/about-editorial", width: 1122, height: 1402 }),
   socials: z.array(
     z.object({
       platform: z.enum(socialPlatforms),
@@ -85,6 +93,8 @@ export const projectSchema = z.object({
   liveUrl: urlOrEmpty,
   tone: z.enum(["light", "dark", "editorial"]).default("light"),
   featured: z.boolean().default(false),
+  // When true the project is hidden everywhere on the public site (kept in the dashboard).
+  hidden: z.boolean().default(false),
   images: z.object({ desktop: imageSchema, mobile: imageSchema.optional() }),
   // Optional, factual-only case-study fields — hidden on the site when empty.
   year: optionalText,

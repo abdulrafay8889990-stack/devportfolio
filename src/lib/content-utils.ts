@@ -19,19 +19,21 @@ export function activeSocials(profile: Profile) {
   return profile.socials.filter((s) => s.url);
 }
 
-export function photoSources(profile: Profile) {
-  const src = profile.photo.src;
-  return { avif: `${src}.avif`, webp: `${src}.webp`, jpg: `${src}.jpg` };
+/** Projects that are shown on the public site (not disabled in the dashboard). */
+export function visibleProjects(projects: Project[]) {
+  return projects.filter((p) => !p.hidden);
 }
 
 export function featuredProjects(projects: Project[]) {
-  const featured = projects.filter((p) => p.featured);
-  return (featured.length ? featured : projects).slice(0, 4);
+  const visible = visibleProjects(projects);
+  const featured = visible.filter((p) => p.featured);
+  return (featured.length ? featured : visible).slice(0, 4);
 }
 
 export function nextProject(projects: Project[], slug: string) {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+  const visible = visibleProjects(projects);
+  const i = visible.findIndex((p) => p.slug === slug);
+  return visible[(i + 1) % visible.length];
 }
 
 export function projectCategoriesIn(projects: Project[]) {

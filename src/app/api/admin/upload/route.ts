@@ -47,6 +47,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, src: "/images/profile", width: jpg.info.width, height: jpg.info.height });
     }
 
+    // Hero portrait and About portrait: single WebP each, alpha preserved (hero is usually a cutout).
+    if (kind === "hero" || kind === "about") {
+      const name = kind === "hero" ? "profile-editorial" : "about-editorial";
+      const base = img.resize({ width: 1200, withoutEnlargement: true });
+      const out = await base.webp({ quality: 86 }).toBuffer({ resolveWithObject: true });
+      await writeFile(`public/images/${name}.webp`, out.data, `content: ${kind} image (webp)`);
+      return NextResponse.json({ ok: true, src: `/images/${name}`, width: out.info.width, height: out.info.height });
+    }
+
     if (kind === "desktop" || kind === "mobile") {
       const slug = String(form.get("slug") || "");
       if (!/^[a-z0-9-]+$/.test(slug)) return NextResponse.json({ ok: false, error: "Set a valid project slug first" }, { status: 400 });

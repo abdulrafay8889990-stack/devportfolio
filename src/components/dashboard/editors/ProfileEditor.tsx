@@ -40,10 +40,40 @@ export function ProfileEditor({ initial, part }: { initial: Profile; part: Profi
               <TextArea className="sm:col-span-2" label="Summary" rows={6} value={data.summary} onChange={(summary) => set({ summary })} hint="Used on the About and Resume pages." />
             </div>
           </Card>
-          <Card title="Profile photo" description="Shown on the home and About pages.">
+          <Card title="Hero image" description="The big portrait on the home page. A cutout PNG/WebP (transparent background) looks best.">
             <div className="grid gap-4 lg:grid-cols-2">
               <ImageUpload
-                label="Photo"
+                label="Home hero portrait"
+                kind="hero"
+                preview={data.heroPhoto.src}
+                hint="PNG/WebP with a transparent background works best (converted to WebP)."
+                onUploaded={(r) => set({ heroPhoto: { src: r.src, width: r.width ?? data.heroPhoto.width, height: r.height ?? data.heroPhoto.height } })}
+              />
+              <div className="grid grid-cols-2 gap-3 self-end">
+                <NumberInput label="Width" value={data.heroPhoto.width} onChange={(width) => set({ heroPhoto: { ...data.heroPhoto, width } })} />
+                <NumberInput label="Height" value={data.heroPhoto.height} onChange={(height) => set({ heroPhoto: { ...data.heroPhoto, height } })} />
+              </div>
+            </div>
+          </Card>
+          <Card title="About image" description="The editorial portrait on the home “About” section and the About page.">
+            <div className="grid gap-4 lg:grid-cols-2">
+              <ImageUpload
+                label="About portrait"
+                kind="about"
+                preview={data.aboutPhoto.src}
+                hint="Any photo — a 4:5 portrait fills the frame best (converted to WebP)."
+                onUploaded={(r) => set({ aboutPhoto: { src: r.src, width: r.width ?? data.aboutPhoto.width, height: r.height ?? data.aboutPhoto.height } })}
+              />
+              <div className="grid grid-cols-2 gap-3 self-end">
+                <NumberInput label="Width" value={data.aboutPhoto.width} onChange={(width) => set({ aboutPhoto: { ...data.aboutPhoto, width } })} />
+                <NumberInput label="Height" value={data.aboutPhoto.height} onChange={(height) => set({ aboutPhoto: { ...data.aboutPhoto, height } })} />
+              </div>
+            </div>
+          </Card>
+          <Card title="Social / metadata image" description="Used for link previews when the site is shared (Open Graph), not shown on the pages themselves.">
+            <div className="grid gap-4 lg:grid-cols-2">
+              <ImageUpload
+                label="Share image"
                 kind="profile"
                 preview={data.photo.src}
                 hint="JPG/PNG/WebP — converted to AVIF, WebP and JPG."

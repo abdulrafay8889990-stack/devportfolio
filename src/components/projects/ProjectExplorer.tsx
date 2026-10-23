@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useMemo } from "react";
 import type { Project } from "@/lib/schema";
-import { hostname, projectCategoriesIn } from "@/lib/content-utils";
+import { hostname, projectCategoriesIn, visibleProjects } from "@/lib/content-utils";
 import { useContent } from "@/components/ContentProvider";
 import { BrowserFrame, ProjectPicture } from "@/components/ui/Frames";
 import { EmptyState } from "@/components/ui/States";
@@ -63,7 +63,8 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
 /** Filterable editorial grid. The active filter lives in `?filter=` so it survives reloads/sharing. */
 export function ProjectExplorer() {
-  const { projects } = useContent();
+  const { projects: allProjects } = useContent();
+  const projects = useMemo(() => visibleProjects(allProjects), [allProjects]);
   const projectCategories = useMemo(() => projectCategoriesIn(projects), [projects]);
   const router = useRouter();
   const pathname = usePathname();

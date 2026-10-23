@@ -19,10 +19,10 @@ export function Portrait({ className = "", caption = true }: { className?: strin
       <div className="relative overflow-hidden rounded-[32px] border border-[#91539C]/28 bg-[#0C0910] p-2 shadow-[0_32px_70px_-40px_rgba(42,17,57,0.72)]">
         <div className="relative overflow-hidden rounded-[25px] border border-white/12 bg-[#0C0910]">
           <Image
-            src="/images/about-editorial.webp"
+            src={`${profile.aboutPhoto.src}.webp`}
             alt={`Editorial portrait of ${profile.name}`}
-            width={1122}
-            height={1402}
+            width={profile.aboutPhoto.width}
+            height={profile.aboutPhoto.height}
             loading="lazy"
             className="aspect-[4/5] w-full object-cover object-center brightness-[0.72] contrast-[1.08] saturate-[0.7]"
             sizes="(min-width: 1024px) 440px, 90vw"
@@ -66,7 +66,7 @@ export function AboutSnapshot() {
       ref={root}
       id="about"
       aria-labelledby="about-title"
-      className="relative z-10 overflow-hidden bg-white"
+      className="relative z-10 overflow-hidden rounded-t-[28px] bg-white shadow-[0_-30px_60px_-30px_rgba(0,0,0,0.55)] sm:rounded-t-[44px]"
     >
       <div className="container-x py-20 sm:py-24 lg:py-32">
         <div data-story-node="IDEA" className="mb-8">

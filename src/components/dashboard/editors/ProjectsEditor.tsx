@@ -21,6 +21,7 @@ const blank = (): Project => ({
   liveUrl: "",
   tone: "light",
   featured: false,
+  hidden: false,
   images: { desktop: { src: "/projects/new/desktop", width: 1440, height: 900 } },
   year: "",
   role: "",
@@ -49,7 +50,7 @@ export function ProjectsEditor({ initial }: { initial: { projects: Project[] } }
           items={data.projects}
           onChange={(projects) => setData({ projects })}
           title={(p) => p.name}
-          subtitle={(p) => `${p.category} · /projects/${p.slug}${p.featured ? " · featured" : ""}`}
+          subtitle={(p) => `${p.category} · /projects/${p.slug}${p.featured ? " · featured" : ""}${p.hidden ? " · hidden" : ""}`}
           addLabel="Add project"
           create={blank}
           render={(p, update) => (
@@ -77,6 +78,9 @@ export function ProjectsEditor({ initial }: { initial: { projects: Project[] } }
                 />
                 <div className="flex items-end pb-1">
                   <Toggle label="Featured on home page" checked={p.featured} onChange={(featured) => update({ featured })} />
+                </div>
+                <div className="flex items-end pb-1">
+                  <Toggle label="Show on site" checked={!p.hidden} onChange={(show) => update({ hidden: !show })} />
                 </div>
               </div>
 

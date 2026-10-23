@@ -6,8 +6,28 @@
       "type": "Floral e-commerce website",
       "category": "E-Commerce",
       "liveUrl": "https://rainbowflorauae.com/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/rainbow-flora-uae/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/rainbow-flora-uae/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortfiler",
@@ -15,8 +35,28 @@
       "type": "Tax filing and business services platform",
       "category": "Web App",
       "liveUrl": "https://fortfiler.fortdice.com/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/fortfiler/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortfiler/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "flipmyfile",
@@ -24,8 +64,28 @@
       "type": "Online file conversion platform",
       "category": "Web App",
       "liveUrl": "https://flipmyfile.space/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/flipmyfile/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/flipmyfile/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice-erp-portal",
@@ -33,8 +93,28 @@
       "type": "Enterprise resource planning portal",
       "category": "Full-Stack",
       "liveUrl": "https://erp.fortdice.com/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/fortdice-erp-portal/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-erp-portal/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice",
@@ -42,8 +122,28 @@
       "type": "Digital services company website",
       "category": "CMS",
       "liveUrl": "https://fortdice.com/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/fortdice/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "golden-one",
@@ -51,8 +151,28 @@
       "type": "Premium rice e-commerce website",
       "category": "E-Commerce",
       "liveUrl": "http://goldenonepvtltd.com/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/golden-one/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/golden-one/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "dubai-derma",
@@ -60,8 +180,28 @@
       "type": "Dermatology clinic website",
       "category": "CMS",
       "liveUrl": "https://dubaiderma.rf.gd/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/dubai-derma/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/dubai-derma/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice-marketplace",
@@ -69,8 +209,28 @@
       "type": "Digital design asset marketplace",
       "category": "E-Commerce",
       "liveUrl": "https://marketplace.fortdice.com/",
+      "tone": "light",
       "featured": true,
-      "images": { "desktop": { "src": "/projects/fortdice-marketplace/desktop", "width": 1440, "height": 900 } }
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-marketplace/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "kingdom-pentacostal-church",
@@ -78,7 +238,28 @@
       "type": "Church and community website",
       "category": "CMS",
       "liveUrl": "https://www.thekingdompentacostal.church/",
-      "images": { "desktop": { "src": "/projects/kingdom-pentacostal-church/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/kingdom-pentacostal-church/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "first-2-heaven",
@@ -86,7 +267,28 @@
       "type": "Community website",
       "category": "CMS",
       "liveUrl": "https://first2heaven.com/",
-      "images": { "desktop": { "src": "/projects/first-2-heaven/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/first-2-heaven/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "virtual-scholars",
@@ -94,7 +296,28 @@
       "type": "Online education website",
       "category": "Web App",
       "liveUrl": "https://virtualscholars.co.uk/",
-      "images": { "desktop": { "src": "/projects/virtual-scholars/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/virtual-scholars/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "aussie-web-developer",
@@ -102,7 +325,28 @@
       "type": "Web development services website",
       "category": "Portfolio",
       "liveUrl": "https://aussiewebdeveloper.com/",
-      "images": { "desktop": { "src": "/projects/aussie-web-developer/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/aussie-web-developer/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "cradle-cuddles",
@@ -110,7 +354,28 @@
       "type": "Family services website",
       "category": "CMS",
       "liveUrl": "https://cradlecuddles.com/",
-      "images": { "desktop": { "src": "/projects/cradle-cuddles/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/cradle-cuddles/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "taxinpk",
@@ -118,7 +383,28 @@
       "type": "Taxi service website",
       "category": "Web App",
       "liveUrl": "https://taxinpk.com/",
-      "images": { "desktop": { "src": "/projects/taxinpk/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/taxinpk/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "edward-home-clinic",
@@ -126,7 +412,28 @@
       "type": "Home healthcare website",
       "category": "CMS",
       "liveUrl": "http://edwardhomeclinic.com/",
-      "images": { "desktop": { "src": "/projects/edward-home-clinic/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/edward-home-clinic/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "wellness-telemedicine",
@@ -134,7 +441,28 @@
       "type": "Telemedicine website",
       "category": "Web App",
       "liveUrl": "http://wellnesstelemedicine.com/",
-      "images": { "desktop": { "src": "/projects/wellness-telemedicine/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/wellness-telemedicine/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "aura-med-health",
@@ -142,7 +470,28 @@
       "type": "Healthcare services website",
       "category": "CMS",
       "liveUrl": "http://auramedhealthllc.com/",
-      "images": { "desktop": { "src": "/projects/aura-med-health/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/aura-med-health/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "carol-by-cook",
@@ -150,7 +499,28 @@
       "type": "Professional services website",
       "category": "CMS",
       "liveUrl": "http://carolbycook.com/",
-      "images": { "desktop": { "src": "/projects/carol-by-cook/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/carol-by-cook/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "catherine-helping-hands",
@@ -158,7 +528,28 @@
       "type": "Community care website",
       "category": "CMS",
       "liveUrl": "https://catherinehelpinghandsllc.com/",
-      "images": { "desktop": { "src": "/projects/catherine-helping-hands/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/catherine-helping-hands/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "vkm-tech",
@@ -166,7 +557,28 @@
       "type": "Technology services website",
       "category": "CMS",
       "liveUrl": "https://vkmtechllc.com/",
-      "images": { "desktop": { "src": "/projects/vkm-tech/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/vkm-tech/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "global-trading-llc",
@@ -174,7 +586,28 @@
       "type": "Trading company website",
       "category": "CMS",
       "liveUrl": "",
-      "images": { "desktop": { "src": "/projects/global-trading-llc/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/global-trading-llc/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice-lead-forge",
@@ -182,7 +615,28 @@
       "type": "Lead generation platform",
       "category": "Web App",
       "liveUrl": "",
-      "images": { "desktop": { "src": "/projects/fortdice-lead-forge/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-lead-forge/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice-revenue-rocket",
@@ -190,7 +644,28 @@
       "type": "Revenue operations platform",
       "category": "Web App",
       "liveUrl": "",
-      "images": { "desktop": { "src": "/projects/fortdice-revenue-rocket/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-revenue-rocket/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice-ppc",
@@ -198,7 +673,28 @@
       "type": "Pay-per-click management platform",
       "category": "Web App",
       "liveUrl": "",
-      "images": { "desktop": { "src": "/projects/fortdice-ppc/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-ppc/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "tcom",
@@ -206,7 +702,28 @@
       "type": "Business website",
       "category": "CMS",
       "liveUrl": "",
-      "images": { "desktop": { "src": "/projects/tcom/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/tcom/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "vertex-virus-systems",
@@ -214,7 +731,28 @@
       "type": "Technology systems website",
       "category": "Frontend",
       "liveUrl": "https://vertex-virus-systems.netlify.app/",
-      "images": { "desktop": { "src": "/projects/vertex-virus-systems/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/vertex-virus-systems/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "jrp-house",
@@ -222,7 +760,28 @@
       "type": "Property website",
       "category": "CMS",
       "liveUrl": "https://jrp-house.com/",
-      "images": { "desktop": { "src": "/projects/jrp-house/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/jrp-house/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "suresh-enterprise",
@@ -230,7 +789,28 @@
       "type": "Enterprise business website",
       "category": "CMS",
       "liveUrl": "https://sureshenterprise.com/",
-      "images": { "desktop": { "src": "/projects/suresh-enterprise/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/suresh-enterprise/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "moonlight",
@@ -238,7 +818,28 @@
       "type": "Business website",
       "category": "CMS",
       "liveUrl": "https://moonlight.com/",
-      "images": { "desktop": { "src": "/projects/moonlight/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/moonlight/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "leadtitan",
@@ -246,7 +847,28 @@
       "type": "Lead generation platform",
       "category": "Web App",
       "liveUrl": "https://leadtitan.fortdice.com/",
-      "images": { "desktop": { "src": "/projects/leadtitan/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/leadtitan/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice-law",
@@ -254,7 +876,28 @@
       "type": "Legal services website",
       "category": "CMS",
       "liveUrl": "https://law.fortdice.com/",
-      "images": { "desktop": { "src": "/projects/fortdice-law/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-law/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "tritech-titan",
@@ -262,7 +905,28 @@
       "type": "Technology services website",
       "category": "CMS",
       "liveUrl": "https://tritechtitan.com/",
-      "images": { "desktop": { "src": "/projects/tritech-titan/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/tritech-titan/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "institute-of-fine-art",
@@ -270,7 +934,28 @@
       "type": "Fine arts institute website",
       "category": "CMS",
       "liveUrl": "https://iofa.com/",
-      "images": { "desktop": { "src": "/projects/institute-of-fine-art/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": true,
+      "images": {
+        "desktop": {
+          "src": "/projects/institute-of-fine-art/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "social-media-downloader",
@@ -278,7 +963,28 @@
       "type": "Online media download tool",
       "category": "Web App",
       "liveUrl": "https://downloader.com.in/",
-      "images": { "desktop": { "src": "/projects/social-media-downloader/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/social-media-downloader/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "fortdice-erp-mobile-app",
@@ -286,7 +992,28 @@
       "type": "Mobile enterprise resource planning app",
       "category": "Full-Stack",
       "liveUrl": "",
-      "images": { "desktop": { "src": "/projects/fortdice-erp-mobile-app/desktop", "width": 1440, "height": 900 } }
+      "tone": "light",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-erp-mobile-app/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "year": "",
+      "role": "",
+      "stack": [],
+      "github": "",
+      "overview": "",
+      "problem": "",
+      "objectives": [],
+      "approach": "",
+      "features": [],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
     },
     {
       "slug": "threadwear",
@@ -296,6 +1023,7 @@
       "liveUrl": "https://threadswear.netlify.app/",
       "tone": "light",
       "featured": true,
+      "hidden": false,
       "images": {
         "desktop": {
           "src": "/projects/threadwear/desktop",
@@ -329,6 +1057,7 @@
       "liveUrl": "https://jenny.free.nf/",
       "tone": "dark",
       "featured": true,
+      "hidden": false,
       "images": {
         "desktop": {
           "src": "/projects/jenny-store/desktop",
@@ -362,6 +1091,7 @@
       "liveUrl": "https://anmoltech.pk/",
       "tone": "editorial",
       "featured": true,
+      "hidden": false,
       "images": {
         "desktop": {
           "src": "/projects/anmol-tech/desktop",
@@ -390,6 +1120,7 @@
       "liveUrl": "https://chic-lighting1.netlify.app/",
       "tone": "light",
       "featured": true,
+      "hidden": false,
       "images": {
         "desktop": {
           "src": "/projects/chic-lighting/desktop",
@@ -423,6 +1154,7 @@
       "liveUrl": "https://gfx-x-developer.github.io/saeed-portfolio/",
       "tone": "dark",
       "featured": false,
+      "hidden": false,
       "images": {
         "desktop": {
           "src": "/projects/gfx-portfolio/desktop",
@@ -456,6 +1188,7 @@
       "liveUrl": "https://furnitures1.netlify.app/",
       "tone": "editorial",
       "featured": false,
+      "hidden": false,
       "images": {
         "desktop": {
           "src": "/projects/furniture-store/desktop",

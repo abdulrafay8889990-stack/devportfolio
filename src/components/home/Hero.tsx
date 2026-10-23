@@ -4,10 +4,12 @@ import Image from "next/image";
 import { Braces, Code2, Database, Server } from "lucide-react";
 import { useRef } from "react";
 import { LinkButton } from "@/components/ui/Button";
+import { useContent } from "@/components/ContentProvider";
 import { gsap } from "@/lib/motion/gsap";
 import { useGsapContext } from "@/lib/motion/hooks";
 
 export function Hero() {
+  const { profile } = useContent();
   const root = useRef<HTMLElement>(null);
 
   useGsapContext(root, ({ desktop, motion, reduce }) => {
@@ -31,7 +33,18 @@ export function Hero() {
       .fromTo(q("[data-hero-card]"), { autoAlpha: 0, y: 20, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.62, stagger: 0.09 }, 0.92)
       .fromTo(q("[data-hero-orbit]"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.9 }, 0.8);
 
+    // Ambient: the halo behind the portrait breathes slowly.
+    gsap.to(q("[data-hero-glow]"), { scale: 1.07, opacity: 0.82, duration: 4.5, ease: "sine.inOut", repeat: -1, yoyo: true });
+
     if (desktop) {
+      // Sticky reveal: as the next section scrolls up over the pinned hero, the stage eases back.
+      gsap.to(q("[data-hero-stage]"), {
+        scale: 0.95,
+        y: -26,
+        autoAlpha: 0.65,
+        ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
       gsap.to(q("[data-hero-portrait]"), {
         y: -12,
         ease: "none",
@@ -53,13 +66,12 @@ export function Hero() {
   });
 
   return (
-    <section ref={root} aria-labelledby="hero-title" className="relative z-0 bg-[#0C0910] px-2 pt-2 pb-4 text-white sm:px-3 sm:pt-3">
-      <div className="on-dark relative min-h-[calc(100svh-1rem)] overflow-hidden rounded-[24px] border border-white/10 bg-[#0C0910] shadow-[0_18px_70px_-28px_rgba(86,40,104,0.65)] sm:min-h-[calc(100svh-1.5rem)] sm:rounded-[32px] lg:h-[calc(100svh-1.5rem)] lg:min-h-[760px] lg:max-h-[980px]">
+    <section ref={root} aria-labelledby="hero-title" className="relative z-0 bg-[#0C0910] text-white lg:sticky lg:top-0">
+      <div className="on-dark relative min-h-svh overflow-hidden bg-[#0C0910] lg:h-svh lg:min-h-[640px]">
         <div data-intro aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_74%,rgba(145,83,156,0.34),transparent_32%),radial-gradient(circle_at_14%_18%,rgba(173,143,193,0.1),transparent_28%),linear-gradient(155deg,#0C0910_0%,#2A1139_58%,#0C0910_100%)]" />
         <div aria-hidden className="absolute inset-0 grid-lines-dark opacity-50 [mask-image:linear-gradient(180deg,black,transparent_90%)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-1 rounded-[20px] border border-[#AD8FC1]/12 sm:inset-2 sm:rounded-[25px]" />
 
-        <div className="container-x relative z-10 flex min-h-[inherit] flex-col pt-28 sm:pt-32 lg:h-full lg:min-h-0 lg:pt-[9.5rem]">
+        <div data-hero-stage className="container-x relative z-10 flex min-h-[inherit] flex-col pt-28 sm:pt-32 lg:h-full lg:min-h-0 lg:pt-[7.5rem]">
           <div className="mx-auto flex w-full max-w-[1020px] flex-col items-center text-center">
             <p data-hero-label data-intro className="flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.2em] text-[#AD8FC1] uppercase sm:text-[0.78rem]">
               <span aria-hidden className="size-1.5 rounded-full bg-[#91539C] shadow-[0_0_0_6px_rgba(145,83,156,0.16)]" />
@@ -82,7 +94,7 @@ export function Hero() {
           </div>
 
           <div className="pointer-events-none relative mx-auto mt-7 h-[430px] w-full max-w-[1120px] select-none sm:h-[480px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[43%] lg:max-w-[1180px]">
-            <div aria-hidden className="absolute inset-x-[18%] bottom-0 mx-auto h-[92%] rounded-[50%] bg-[radial-gradient(circle,rgba(145,83,156,0.42),rgba(86,40,104,0.13)_48%,transparent_72%)] blur-2xl" />
+            <div data-hero-glow aria-hidden className="absolute inset-x-[18%] bottom-0 mx-auto h-[92%] rounded-[50%] bg-[radial-gradient(circle,rgba(145,83,156,0.42),rgba(86,40,104,0.13)_48%,transparent_72%)] blur-2xl" />
             <div data-hero-orbit aria-hidden className="absolute bottom-[-10%] left-1/2 h-[112%] w-[min(82vw,670px)] -translate-x-1/2 rounded-[50%] border border-[#AD8FC1]/16" />
             <div data-hero-orbit aria-hidden className="absolute bottom-[-22%] left-1/2 h-[116%] w-[min(96vw,820px)] -translate-x-1/2 rounded-[50%] border border-dashed border-[#91539C]/13" />
 
@@ -103,8 +115,8 @@ export function Hero() {
               <span><strong className="block text-sm font-semibold">Data</strong><small className="mt-0.5 block text-xs text-[#655E69]">MongoDB + MySQL</small></span>
             </div>
 
-            <div data-hero-portrait data-intro className="absolute inset-x-0 bottom-0 z-10 mx-auto w-[min(92vw,500px)] sm:w-[480px] lg:-bottom-10 lg:w-[470px] xl:-bottom-[110px]">
-              <Image src="/images/profile-editorial.webp" alt="Abdul Rafay, Full-Stack Developer" width={1145} height={1374} priority className="h-auto max-h-[420px] w-full object-contain object-bottom drop-shadow-[0_26px_38px_rgba(0,0,0,0.38)] sm:max-h-[465px] lg:max-h-[390px] min-[1440px]:max-h-[430px]" sizes="(min-width: 1440px) 470px, (min-width: 1024px) 440px, (min-width: 640px) 480px, 92vw" />
+            <div data-hero-portrait data-intro className="absolute inset-x-0 bottom-0 z-10 mx-auto w-[min(92vw,500px)] sm:w-[520px] lg:w-[500px] min-[1440px]:w-[560px]">
+              <Image src={`${profile.heroPhoto.src}.webp`} alt={`${profile.name}, ${profile.role}`} width={profile.heroPhoto.width} height={profile.heroPhoto.height} priority className="h-auto max-h-[440px] w-full object-contain object-bottom drop-shadow-[0_26px_38px_rgba(0,0,0,0.38)] sm:max-h-[520px] lg:max-h-[min(calc(100svh-34rem),560px)] min-[1440px]:max-h-[min(calc(100svh-35rem),640px)]" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 500px, (min-width: 640px) 520px, 92vw" />
             </div>
 
           </div>

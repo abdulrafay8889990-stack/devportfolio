@@ -16,19 +16,21 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <StoryLine>
-        <AboutSnapshot />
-        <TechMarquee />
-        <FeaturedWork />
-      </StoryLine>
-      <ExperienceSection />
-      <Capabilities />
-      <Process />
-      <Architecture />
-      <Cinematic />
-      <Education />
-      <Strengths />
-      <CTASection />
+      <div className="relative z-10">
+        <StoryLine>
+          <AboutSnapshot />
+          <TechMarquee />
+          <FeaturedWork />
+        </StoryLine>
+        <ExperienceSection />
+        <Capabilities />
+        <Process />
+        <Architecture />
+        <Cinematic />
+        <Education />
+        <Strengths />
+        <CTASection />
+      </div>
     </>
   );
 }

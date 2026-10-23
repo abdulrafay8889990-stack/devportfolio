@@ -5,6 +5,7 @@ import { CTASection } from "@/components/home/CTASection";
 import { Skeleton } from "@/components/ui/States";
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
+import { visibleProjects } from "@/lib/content-utils";
 import {breadcrumbJsonLd, SITE_URL} from "@/lib/seo";
 import { metaFor } from "@/lib/page-meta";
 
@@ -28,7 +29,8 @@ function GridSkeleton() {
 }
 
 export default async function ProjectsPage() {
-  const { projects } = await getContent();
+  const content = await getContent();
+  const projects = visibleProjects(content.projects);
   return (
     <>
       <JsonLd
