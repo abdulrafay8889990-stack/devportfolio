@@ -1,4 +1,4 @@
-# Deploy to Vercel — https://abdulrafay.runs-on.dev
+﻿# Deploy to Vercel â€” https://abdulrafay.runs-on.dev
 
 Yeh folder deploy ke liye ready hai. The frontend, backend (contact form + dashboard API), content (`data/`), images and resume are all included. Security ke liye is package mein koi `.env` file ya secret included nahi hai.
 
@@ -13,7 +13,7 @@ Yeh folder deploy ke liye ready hai. The frontend, backend (contact form + dashb
 
 ---
 
-## Option A — Deploy directly from this folder (fastest)
+## Option A â€” Deploy directly from this folder (fastest)
 
 Open a terminal in this folder (PowerShell, CMD or Git Bash):
 
@@ -24,7 +24,7 @@ npm install -g vercel
 
 # 2) Log in and link this folder to your "rafay-tech" project
 vercel login
-vercel link          # choose your account → "Link to existing project?" Yes → rafay-tech
+vercel link          # choose your account â†’ "Link to existing project?" Yes â†’ rafay-tech
 
 # 3) Vercel dashboard mein Environment Variables add karein
 #    .env.example ko reference ke liye use karein.
@@ -37,12 +37,12 @@ When it is done, the main site is live at **https://abdulrafay.runs-on.dev** and
 
 ---
 
-## Option B — GitHub + Vercel (auto-deploy on every push)
+## Option B â€” GitHub + Vercel (auto-deploy on every push)
 
 1. Create a **private** GitHub repo and push this folder to it. No `.env` file is included in this package.
-2. In Vercel, open **rafay-tech → Settings → Git** and connect the repo. For a new project, use **Add New → Project → Import**.
-3. In **Settings → Environment Variables**, `.env.example` mein listed variables ko apni real values ke saath add karein. Placeholder values ko production mein use na karein.
-4. Go to **Deployments → Redeploy**.
+2. In Vercel, open **rafay-tech â†’ Settings â†’ Git** and connect the repo. For a new project, use **Add New â†’ Project â†’ Import**.
+3. In **Settings â†’ Environment Variables**, `.env.example` mein listed variables ko apni real values ke saath add karein. Placeholder values ko production mein use na karein.
+4. Go to **Deployments â†’ Redeploy**.
 
 ---
 
@@ -50,12 +50,12 @@ When it is done, the main site is live at **https://abdulrafay.runs-on.dev** and
 
 | Variable | Kya hai | Zaroori? |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://abdulrafay.runs-on.dev`, used for SEO, the sitemap and social previews | ✅ (already set) |
-| `ADMIN_PASSWORD` | Dashboard login password | ✅ (already set) |
-| `ADMIN_SECRET` | Signs login sessions | ✅ (already set) |
-| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | Contact-form email. For Gmail, use an **App Password** (Google Account → Security → 2-Step Verification → App passwords) | For receiving messages |
-| `CONTACT_TO` | Where messages arrive | ✅ (already set) |
-| `GITHUB_TOKEN` `GITHUB_REPO` `GITHUB_BRANCH` | Lets the **live** dashboard save. Each save is committed to GitHub and Vercel redeploys in about 1–2 minutes | For editing on the live site |
+| `NEXT_PUBLIC_SITE_URL` | `https://abdulrafay.runs-on.dev`, used for SEO, the sitemap and social previews | âœ… (already set) |
+| `ADMIN_PASSWORD` | Dashboard login password | âœ… (already set) |
+| `ADMIN_SECRET` | Signs login sessions | âœ… (already set) |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | Contact-form email. For Gmail, use an **App Password** (Google Account â†’ Security â†’ 2-Step Verification â†’ App passwords) | For receiving messages |
+| `CONTACT_TO` | Where messages arrive | âœ… (already set) |
+| `GITHUB_TOKEN` `GITHUB_REPO` `GITHUB_BRANCH` | Lets the **live** dashboard save. Each save is committed to GitHub and Vercel redeploys in about 1â€“2 minutes | For editing on the live site |
 
 Values Vercel dashboard mein set karein, phir redeploy karein. ZIP mein secrets, passwords, SMTP credentials, ya GitHub tokens intentionally included nahi hain.
 
@@ -66,18 +66,18 @@ Vercel's server can't save files permanently. Without GitHub, the live dashboard
 To set it up:
 
 1. Push the project to a private GitHub repo.
-2. Create a fine-grained token at GitHub → Settings → Developer settings → **Fine-grained tokens**, with Repository access set to only this repo and **Contents: Read and write**.
+2. Create a fine-grained token at GitHub â†’ Settings â†’ Developer settings â†’ **Fine-grained tokens**, with Repository access set to only this repo and **Contents: Read and write**.
 3. Set `GITHUB_TOKEN` to that token, `GITHUB_REPO` to `your-username/repo-name`, and `GITHUB_BRANCH` to `main`.
 
-**Alternative without GitHub:** edit locally with `npm run dev` → http://localhost:3000/dashboard, then deploy again with `vercel --prod`.
+**Alternative without GitHub:** edit locally with `npm run dev` â†’ http://localhost:3000/dashboard, then deploy again with `vercel --prod`.
 
 ---
 
-## After deploy — check karo
+## After deploy â€” check karo
 
 - [ ] https://abdulrafay.runs-on.dev opens and every page works
-- [ ] `/dashboard` → you can log in with `ADMIN_PASSWORD`
-- [ ] Dashboard → Settings → **Send test email** works (after adding SMTP)
+- [ ] `/dashboard` â†’ you can log in with `ADMIN_PASSWORD`
+- [ ] Dashboard â†’ Settings â†’ **Send test email** works (after adding SMTP)
 - [ ] The contact form sends a message
 - [ ] Dashboard save works (after adding the GitHub variables)
 
@@ -91,10 +91,16 @@ To set it up:
 
 ## Google Search Console / SEO launch
 
-1. Add `https://abdulrafay.runs-on.dev` as a property in Google Search Console.
-2. Copy the HTML-tag verification value and set it in Vercel as `GOOGLE_SITE_VERIFICATION` (value only, not the whole meta tag).
-3. Redeploy, then complete verification in Search Console.
-4. Submit `https://abdulrafay.runs-on.dev/sitemap.xml` under **Sitemaps**.
-5. Use **URL inspection** to request indexing for `/`, `/about`, `/projects`, `/experience`, `/skills`, `/contact`, and `/resume`.
+This project includes Google's HTML verification file at `public/googlee428f0a93a9017ed.html`. After deployment, it should be available at:
 
-The site already outputs canonical URLs, robots directives, a sitemap, social preview tags, and Person / WebSite / ProfilePage / Breadcrumb / CreativeWork structured data.
+`https://abdulrafay.runs-on.dev/googlee428f0a93a9017ed.html`
+
+1. In Google Search Console, add the **URL-prefix** property `https://abdulrafay.runs-on.dev`.
+2. Deploy the latest project package. The verification file is copied from `public/` to the site root by Next.js.
+3. Open the verification URL above and confirm it returns the exact `google-site-verification: ...` line, then choose **HTML file** verification in Search Console.
+4. Keep the file in `public/` for as long as Search Console should retain verification.
+5. Submit `https://abdulrafay.runs-on.dev/sitemap.xml` under **Sitemaps**. Use URL inspection to request indexing for `/`, `/about`, `/projects`, `/experience`, `/skills`, `/contact`, and `/resume`.
+
+The HTML-tag method is also available: set `GOOGLE_SITE_VERIFICATION` in Vercel to the `content` value from Google's meta tag (not the full tag), then redeploy. Use a property whose hostname matches `NEXT_PUBLIC_SITE_URL`.
+
+The site outputs canonical URLs, robots directives, a sitemap, social preview tags, and Person / WebSite / ProfilePage / Breadcrumb / CreativeWork structured data.

@@ -33,7 +33,7 @@ export function personJsonLd({ profile, experience, education, skills }: SiteCon
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: profile.name,
-    alternateName: ["Rafay Dev", "Abdul Rafay Developer"],
+    alternateName: ["Rafay Dev", "Rafay", "Rafy", "rafaydev", "Abdul Rafay Developer", "abdulrafaydeveloper"],
     identifier: "abdul-rafay",
     description: profile.summary,
     jobTitle: profile.role,
