@@ -11,8 +11,8 @@ import { metaFor } from "@/lib/page-meta";
 
 export function generateMetadata() {
   return metaFor(
-    "Work",
-    "Selected web projects by Abdul Rafay — e-commerce storefronts, a store management dashboard and portfolio sites, each with live previews and screenshots of the deployed site.",
+    "Abdul Rafay Projects",
+    "Explore selected web development projects by Abdul Rafay (Rafay Dev), including e-commerce storefronts, business platforms, dashboards and portfolio websites.",
     "/projects",
   );
 }

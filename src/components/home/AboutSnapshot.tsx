@@ -16,8 +16,8 @@ export function Portrait({ className = "", caption = true }: { className?: strin
   const current = experience.roles.find((r) => r.current);
   return (
     <figure className={`relative ${className}`}>
-      <div className="relative overflow-hidden rounded-[32px] border border-[#91539C]/28 bg-[#0C0910] p-2 shadow-[0_32px_70px_-40px_rgba(42,17,57,0.72)]">
-        <div className="relative overflow-hidden rounded-[25px] border border-white/12 bg-[#0C0910]">
+      <div className="relative overflow-hidden rounded-[32px] border border-[#52525b]/28 bg-[#0a0a0b] p-2 shadow-[0_32px_70px_-40px_rgba(20,20,23,0.72)]">
+        <div className="relative overflow-hidden rounded-[25px] border border-white/12 bg-[#0a0a0b]">
           <Image
             src={`${profile.aboutPhoto.src}.webp`}
             alt={`Editorial portrait of ${profile.name}`}
@@ -27,22 +27,22 @@ export function Portrait({ className = "", caption = true }: { className?: strin
             className="aspect-[4/5] w-full object-cover object-center brightness-[0.72] contrast-[1.08] saturate-[0.7]"
             sizes="(min-width: 1024px) 440px, 90vw"
           />
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_12%_30%,rgba(145,83,156,0.38),transparent_42%),linear-gradient(to_bottom,rgba(12,9,16,0.12)_30%,rgba(12,9,16,0.94)_100%)]" />
-          <div className="absolute top-4 right-4 rounded-2xl border border-[#AD8FC1]/20 bg-[#0C0910]/82 px-4 py-3 text-right shadow-[0_16px_35px_-22px_rgba(0,0,0,0.75)] backdrop-blur-md">
-            <span className="block text-[0.66rem] font-semibold tracking-[0.14em] text-[#AD8FC1] uppercase">Full stack</span>
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_12%_30%,rgba(82,82,91,0.38),transparent_42%),linear-gradient(to_bottom,rgba(10,10,11,0.12)_30%,rgba(10,10,11,0.94)_100%)]" />
+          <div className="absolute top-4 right-4 rounded-2xl border border-[#a1a1aa]/20 bg-[#0a0a0b]/82 px-4 py-3 text-right shadow-[0_16px_35px_-22px_rgba(0,0,0,0.75)] backdrop-blur-md">
+            <span className="block text-[0.66rem] font-semibold tracking-[0.14em] text-[#a1a1aa] uppercase">Full stack</span>
             <span className="mt-1 block text-sm font-semibold text-white">UI / API / Data</span>
           </div>
         </div>
       </div>
       {caption ? (
-        <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#0C0910]/88 px-5 py-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.72)] backdrop-blur-md">
+        <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#0a0a0b]/88 px-5 py-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.72)] backdrop-blur-md">
           <span>
             <span className="block font-semibold text-white">{profile.name}</span>
             <span className="block text-sm text-white/68">{profile.role}</span>
           </span>
           {current ? (
-            <span className="flex items-center gap-2 rounded-full bg-[#AD8FC1] px-3 py-1.5 text-xs font-semibold text-[#2A1139]">
-              <span aria-hidden className="size-1.5 rounded-full bg-[#562868]" />
+            <span className="flex items-center gap-2 rounded-full bg-[#a1a1aa] px-3 py-1.5 text-xs font-semibold text-[#161619]">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#333338]" />
               {current.company}
             </span>
           ) : null}

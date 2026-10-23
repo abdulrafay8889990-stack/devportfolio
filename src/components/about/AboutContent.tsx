@@ -54,7 +54,7 @@ export function AboutContent() {
           <SectionHeading id="think-title" eyebrow="Approach" lines={["How I think about", "development."]} align="split" intro="Four things I keep in view on every project." />
           <ol className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p, i) => (
-              <li key={p.title} data-reveal className="rounded-[28px] border border-[rgba(42,17,57,0.08)] bg-white p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-40px_rgba(42,17,57,0.5)]">
+              <li key={p.title} data-reveal className="rounded-[28px] border border-[rgba(20,20,23,0.08)] bg-white p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-40px_rgba(20,20,23,0.5)]">
                 <p className="font-mono text-xs text-purple-500">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-10 text-[22px] font-semibold tracking-[-0.02em] text-ink">{p.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-dark">{p.body}</p>
@@ -66,7 +66,7 @@ export function AboutContent() {
 
       {/* Frontend + Backend */}
       <section aria-labelledby="fb-title" className="on-dark relative z-10 overflow-hidden bg-ink py-24 text-white lg:py-36">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(86,40,104,0.5),transparent_60%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(51,51,56,0.5),transparent_60%)]" />
         <div className="container-x relative">
           <SectionHeading id="fb-title" tone="dark" eyebrow="Frontend + Backend" lines={["Two halves,", "one product."]} align="split" intro="The tools I use on each side of the request." />
           <div className="mt-16 grid gap-4 lg:grid-cols-3">
@@ -124,7 +124,7 @@ export function AboutContent() {
             ) : null}
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <ol className="divide-y divide-[rgba(42,17,57,0.1)] border-y border-[rgba(42,17,57,0.1)]">
+            <ol className="divide-y divide-[rgba(20,20,23,0.1)] border-y border-[rgba(20,20,23,0.1)]">
               {experience.roles.map((r) => (
                 <li key={r.company} data-reveal className="flex flex-wrap items-baseline justify-between gap-3 py-7">
                   <div>

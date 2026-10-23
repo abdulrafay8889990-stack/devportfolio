@@ -42,7 +42,7 @@ export function SkillsEditor({ initial }: { initial: Skills }) {
                       <TextInput label="Name" value={s.name} onChange={(name) => up({ name, mono: s.mono || name.slice(0, 2) })} />
                       <TextInput label="Monogram" value={s.mono} onChange={(mono) => up({ mono: mono.slice(0, 4) })} />
                       <Select label="Icon" value={s.icon} options={iconOptions} onChange={(icon) => up({ icon })} />
-                      <span className="grid size-11 place-items-center rounded-xl border border-[rgba(42,17,57,0.12)] bg-white text-plum-700" title="Preview">
+                      <span className="grid size-11 place-items-center rounded-xl border border-[rgba(20,20,23,0.12)] bg-white text-plum-700" title="Preview">
                         <TechMark skill={s} className="size-5" />
                       </span>
                       <div className="sm:col-span-4">

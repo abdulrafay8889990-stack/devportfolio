@@ -19,7 +19,7 @@ export function ProcessStep({ n, title, body }: { n: number; title: string; body
     <li data-step className="group/step relative pt-10 lg:pt-14" data-active="false">
       <span
         aria-hidden
-        className="absolute top-0 left-0 block size-[13px] -translate-y-1/2 rounded-full border-2 border-[#d8cce0] bg-white transition-all duration-500 group-data-[active=true]/step:border-purple-500 group-data-[active=true]/step:bg-purple-500 lg:top-0"
+        className="absolute top-0 left-0 block size-[13px] -translate-y-1/2 rounded-full border-2 border-[#dadade] bg-white transition-all duration-500 group-data-[active=true]/step:border-purple-500 group-data-[active=true]/step:bg-purple-500 lg:top-0"
       />
       <p className="font-mono text-sm text-muted transition-colors duration-500 group-data-[active=true]/step:text-purple-500">{String(n).padStart(2, "0")}</p>
       <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.02em] text-ink/55 transition-colors duration-500 group-data-[active=true]/step:text-ink">
@@ -90,15 +90,15 @@ export function Process() {
         />
         <div className="relative mt-16 lg:mt-24">
           {/* desktop horizontal line */}
-          <div aria-hidden className="absolute top-0 right-0 left-0 hidden h-px bg-[rgba(42,17,57,0.12)] lg:block">
+          <div aria-hidden className="absolute top-0 right-0 left-0 hidden h-px bg-[rgba(20,20,23,0.12)] lg:block">
             <div data-process-fill className="absolute inset-0 origin-left bg-gradient-to-r from-plum-700 via-purple-500 to-lavender-300" />
             <span
               data-process-node
-              className="absolute top-1/2 left-0 block size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500 shadow-[0_0_0_6px_rgba(145,83,156,0.18),0_0_24px_rgba(145,83,156,0.8)]"
+              className="absolute top-1/2 left-0 block size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500 shadow-[0_0_0_6px_rgba(82,82,91,0.18),0_0_24px_rgba(82,82,91,0.8)]"
             />
           </div>
           {/* mobile vertical line */}
-          <div aria-hidden className="absolute top-0 bottom-0 left-[6px] w-px bg-[rgba(42,17,57,0.12)] lg:hidden">
+          <div aria-hidden className="absolute top-0 bottom-0 left-[6px] w-px bg-[rgba(20,20,23,0.12)] lg:hidden">
             <div data-process-fill className="absolute inset-0 origin-top bg-gradient-to-b from-purple-500 to-lavender-300" />
           </div>
           <ol className="grid gap-2 pl-8 lg:grid-cols-6 lg:gap-8 lg:pl-0 [&>li>span]:max-lg:-left-8 [&>li>span]:max-lg:top-[52px]">

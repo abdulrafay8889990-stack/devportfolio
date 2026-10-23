@@ -7,7 +7,7 @@ import { metaFor } from "@/lib/page-meta";
 
 export function generateMetadata() {
   return metaFor(
-    "Skills",
+    "Abdul Rafay Skills & Tech Stack",
     "The tech stack Abdul Rafay works with: JavaScript, TypeScript, C#, SQL, React, AngularJS, Tailwind CSS, Node.js, Express, PHP, ASP.NET, .NET, MongoDB, MySQL, Firebase, Shopify, WordPress and Git.",
     "/skills",
   );

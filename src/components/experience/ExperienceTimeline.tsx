@@ -10,7 +10,7 @@ import { useGsapContext } from "@/lib/motion/hooks";
 export function ExperienceCard({ role, expanded = false }: { role: Role; expanded?: boolean }) {
   const bullets = expanded ? role.bullets : role.bullets.slice(0, 2);
   return (
-    <article className="rounded-[28px] border border-[rgba(42,17,57,0.08)] bg-white p-7 shadow-[0_30px_60px_-45px_rgba(42,17,57,0.45)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_40px_70px_-45px_rgba(42,17,57,0.55)] sm:p-9">
+    <article className="rounded-[28px] border border-[rgba(20,20,23,0.08)] bg-white p-7 shadow-[0_30px_60px_-45px_rgba(20,20,23,0.45)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_40px_70px_-45px_rgba(20,20,23,0.55)] sm:p-9">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs text-muted-dark">
           {role.start} — {role.end}
@@ -84,7 +84,7 @@ export function ExperienceTimeline({ expanded = false }: { expanded?: boolean })
   return (
     <div ref={root} className="relative">
       {/* line: left on mobile, centred on desktop */}
-      <div aria-hidden className="absolute top-0 bottom-0 left-[15px] w-px bg-[rgba(42,17,57,0.12)] lg:left-1/2">
+      <div aria-hidden className="absolute top-0 bottom-0 left-[15px] w-px bg-[rgba(20,20,23,0.12)] lg:left-1/2">
         <div data-tl-progress className="absolute inset-0 origin-top bg-gradient-to-b from-purple-500 via-plum-700 to-lavender-300" />
       </div>
       <ol className="relative space-y-12 lg:space-y-24">
@@ -94,7 +94,7 @@ export function ExperienceTimeline({ expanded = false }: { expanded?: boolean })
               data-tl-node
               aria-hidden
               className={`absolute top-8 left-0 grid size-[31px] place-items-center rounded-full border-4 border-offwhite lg:left-1/2 lg:-translate-x-1/2 ${
-                role.current ? "bg-purple-500 shadow-[0_0_0_6px_rgba(145,83,156,0.18),0_0_30px_rgba(145,83,156,0.6)]" : "bg-[#d4ccd9] text-white"
+                role.current ? "bg-purple-500 shadow-[0_0_0_6px_rgba(82,82,91,0.18),0_0_30px_rgba(82,82,91,0.6)]" : "bg-[#d6d6d9] text-white"
               }`}
             >
               {role.current ? <span className="size-2 rounded-full bg-white" /> : <Check className="size-3.5" strokeWidth={3} />}

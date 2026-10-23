@@ -61,7 +61,7 @@ export function useSectionEditor<T>(section: SectionName, initial: T) {
 export function SaveBar({ dirty, state, onSave, onReset }: { dirty: boolean; state: SaveState; onSave: () => void; onReset: () => void }) {
   return (
     <div className="sticky bottom-4 z-20 mt-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(42,17,57,0.1)] bg-white/95 px-4 py-3 shadow-[0_20px_60px_-25px_rgba(42,17,57,0.55)] backdrop-blur">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(20,20,23,0.1)] bg-white/95 px-4 py-3 shadow-[0_20px_60px_-25px_rgba(20,20,23,0.55)] backdrop-blur">
         <div className="min-w-0 text-sm" role="status" aria-live="polite">
           {state.kind === "saving" ? (
             <span className="inline-flex items-center gap-2 text-muted-dark">
@@ -93,7 +93,7 @@ export function SaveBar({ dirty, state, onSave, onReset }: { dirty: boolean; sta
             type="button"
             onClick={onReset}
             disabled={!dirty || state.kind === "saving"}
-            className="inline-flex items-center gap-2 rounded-xl border border-[rgba(42,17,57,0.14)] px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-offwhite disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-xl border border-[rgba(20,20,23,0.14)] px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-offwhite disabled:opacity-40"
           >
             <RotateCcw className="size-4" /> Discard
           </button>

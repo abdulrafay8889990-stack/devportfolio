@@ -21,7 +21,7 @@ CONTACT_TO=you@gmail.com`;
 
 function Row({ k, v }: { k: string; v: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-[rgba(42,17,57,0.06)] py-2.5 text-sm last:border-0">
+    <div className="flex items-center justify-between gap-4 border-b border-[rgba(20,20,23,0.06)] py-2.5 text-sm last:border-0">
       <span className="text-muted-dark">{k}</span>
       <span className="truncate font-mono text-ink">{v || "—"}</span>
     </div>

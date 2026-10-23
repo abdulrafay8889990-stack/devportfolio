@@ -52,9 +52,9 @@ export function Navbar() {
           aria-label="Primary"
           className={`pointer-events-auto mx-auto flex items-center justify-between gap-4 rounded-[20px] border transition-[max-width,padding,background-color,box-shadow,border-color] duration-500 ease-[var(--ease-premium)] ${
             compact
-              ? "max-w-[1120px] border-purple-500/20 bg-white/94 shadow-[0_18px_50px_-24px_rgba(42,17,57,0.24)]"
+              ? "max-w-[1120px] border-purple-500/20 bg-white/94 shadow-[0_18px_50px_-24px_rgba(20,20,23,0.24)]"
               : darkTop
-                ? "max-w-[1320px] border-white/12 bg-[#0C0910]/72 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.55)]"
+                ? "max-w-[1320px] border-white/12 bg-[#0a0a0b]/72 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.55)]"
                 : "max-w-[1320px] border-purple-500/10 bg-white/78"
           } ${shrink ? "py-2 pr-2 pl-3" : compact ? "py-2.5 pr-2.5 pl-3.5" : "py-3 pr-3 pl-4 lg:py-3.5"}`}
           style={{ backdropFilter: "blur(12px) saturate(140%)", WebkitBackdropFilter: "blur(12px) saturate(140%)" }}

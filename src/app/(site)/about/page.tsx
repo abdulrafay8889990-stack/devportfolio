@@ -3,21 +3,23 @@ import { StackMerge } from "@/components/about/StackMerge";
 import { AboutContent } from "@/components/about/AboutContent";
 import { CTASection } from "@/components/home/CTASection";
 import { JsonLd } from "@/components/JsonLd";
-import {breadcrumbJsonLd} from "@/lib/seo";
+import { getContent } from "@/lib/content";
+import { breadcrumbJsonLd, profilePageJsonLd } from "@/lib/seo";
 import { metaFor } from "@/lib/page-meta";
 
 export function generateMetadata() {
   return metaFor(
-    "About",
-    "About Abdul Rafay — a Full-Stack Web Developer in Karachi working across React, AngularJS, Node.js, Express, ASP.NET, MongoDB and MySQL, with a focus on clean, maintainable code.",
+    "About Abdul Rafay",
+    "Meet Abdul Rafay, also known as Rafay Dev — a Full-Stack Web Developer in Karachi working across React, Node.js, ASP.NET, APIs, MongoDB and MySQL.",
     "/about",
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { profile } = await getContent();
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "About", path: "/about" }])} />
+      <JsonLd data={[breadcrumbJsonLd([{ name: "About", path: "/about" }]), profilePageJsonLd(profile.name)]} />
       <PageHero
         eyebrow="About"
         lines={["I build software", "from both sides", <span key="c" className="text-gradient">of the stack.</span>]}

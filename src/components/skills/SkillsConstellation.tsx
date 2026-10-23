@@ -14,7 +14,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /** Grouped card — the mobile view, and the detail panel for the selected category on desktop. */
 export function SkillGroupCard({ group, index }: { group: Group; index: number }) {
   return (
-    <article data-reveal className="rounded-[28px] border border-[rgba(42,17,57,0.08)] bg-white p-7 sm:p-8">
+    <article data-reveal className="rounded-[28px] border border-[rgba(20,20,23,0.08)] bg-white p-7 sm:p-8">
       <div className="flex items-baseline justify-between">
         <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{group.title}</h3>
         <span className="font-mono text-xs text-muted-dark">{String(index + 1).padStart(2, "0")}</span>
@@ -22,7 +22,7 @@ export function SkillGroupCard({ group, index }: { group: Group; index: number }
       <p className="mt-2 text-muted-dark">{group.blurb}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
         {group.skills.map((s) => (
-          <li key={s.name} className="flex items-center gap-2 rounded-full border border-[rgba(42,17,57,0.1)] bg-offwhite px-3.5 py-2 text-sm font-medium text-ink">
+          <li key={s.name} className="flex items-center gap-2 rounded-full border border-[rgba(20,20,23,0.1)] bg-offwhite px-3.5 py-2 text-sm font-medium text-ink">
             <TechMark skill={s} className="size-4 text-plum-700" />
             {s.name}
           </li>
@@ -116,7 +116,7 @@ export function SkillsConstellation() {
             );
           })}
         </div>
-        <div id="skill-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="mt-6 rounded-[24px] border border-[rgba(42,17,57,0.08)] bg-white p-6">
+        <div id="skill-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="mt-6 rounded-[24px] border border-[rgba(20,20,23,0.08)] bg-white p-6">
           <p className="text-muted-dark">{activeGroup.blurb}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {activeGroup.skills.map((s) => (
@@ -129,7 +129,7 @@ export function SkillsConstellation() {
       </div>
 
       <div ref={stage} aria-hidden className="relative hidden aspect-[1.15] w-full overflow-hidden rounded-[36px] bg-ink lg:col-span-8 lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(86,40,104,0.55),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(51,51,56,0.55),transparent_60%)]" />
         <div className="absolute inset-0 grid-lines opacity-70" />
         <div ref={layer} className="absolute inset-0">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
@@ -139,7 +139,7 @@ export function SkillsConstellation() {
               const on = g.id === active;
               return (
                 <g key={g.id}>
-                  <line x1="50" y1="50" x2={cx} y2={cy} stroke={on ? "#91539c" : "rgba(255,255,255,0.08)"} strokeWidth={on ? 0.3 : 0.15} style={{ transition: "stroke 0.5s" }} />
+                  <line x1="50" y1="50" x2={cx} y2={cy} stroke={on ? "#52525b" : "rgba(255,255,255,0.08)"} strokeWidth={on ? 0.3 : 0.15} style={{ transition: "stroke 0.5s" }} />
                   {on
                     ? skills.map(({ s, focus }) => (
                         <motion.line
@@ -149,7 +149,7 @@ export function SkillsConstellation() {
                           initial={{ x2: 50, y2: 50, opacity: 0 }}
                           animate={{ x2: focus.x, y2: focus.y, opacity: 1 }}
                           transition={{ duration: reduce ? 0 : 0.6, ease }}
-                          stroke="rgba(173,143,193,0.45)"
+                          stroke="rgba(161,161,170,0.45)"
                           strokeWidth="0.15"
                         />
                       ))
@@ -159,7 +159,7 @@ export function SkillsConstellation() {
             })}
           </svg>
 
-          <div className="absolute top-1/2 left-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28px] bg-gradient-primary text-white shadow-[0_0_80px_rgba(145,83,156,0.7)]">
+          <div className="absolute top-1/2 left-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28px] bg-gradient-primary text-white shadow-[0_0_80px_rgba(82,82,91,0.7)]">
             <ARMark title="" className="h-8 w-auto" />
           </div>
 
@@ -172,7 +172,7 @@ export function SkillsConstellation() {
                   tabIndex={-1}
                   onClick={() => setActive(g.id)}
                   className={`label absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1.5 text-[10px] whitespace-nowrap transition-all duration-500 ${
-                    on ? "bg-purple-500 text-white shadow-[0_0_30px_rgba(145,83,156,0.8)]" : "bg-white/10 text-white/60 hover:bg-white/20"
+                    on ? "bg-purple-500 text-white shadow-[0_0_30px_rgba(82,82,91,0.8)]" : "bg-white/10 text-white/60 hover:bg-white/20"
                   }`}
                   style={{ left: `${cx}%`, top: `${cy}%` }}
                 >
@@ -184,7 +184,7 @@ export function SkillsConstellation() {
                     <motion.span
                       key={s.name}
                       className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full whitespace-nowrap ${
-                        on ? "z-10 border border-lavender-300/50 bg-plum-900/90 px-3 py-1.5 text-[12px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(145,83,156,0.9)]" : "size-1.5 bg-white/30"
+                        on ? "z-10 border border-lavender-300/50 bg-plum-900/90 px-3 py-1.5 text-[12px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(82,82,91,0.9)]" : "size-1.5 bg-white/30"
                       }`}
                       initial={false}
                       animate={{ left: `${pos.x}%`, top: `${pos.y}%`, opacity: on ? 1 : 0.6, scale: 1 }}

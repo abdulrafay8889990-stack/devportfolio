@@ -63,7 +63,7 @@ function NetworkCanvas({ reveal }: { reveal: React.RefObject<number> }) {
           if (d > maxDist) continue;
           const alpha = (1 - d / maxDist) * 0.5 * k;
           if (alpha < 0.01) continue;
-          ctx.strokeStyle = `rgba(173,143,193,${alpha})`;
+          ctx.strokeStyle = `rgba(161,161,170,${alpha})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -71,7 +71,7 @@ function NetworkCanvas({ reveal }: { reveal: React.RefObject<number> }) {
         }
       }
       for (const p of pts) {
-        ctx.fillStyle = `rgba(173,143,193,${0.35 + 0.5 * k})`;
+        ctx.fillStyle = `rgba(161,161,170,${0.35 + 0.5 * k})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -125,7 +125,7 @@ export function Cinematic() {
 
   return (
     <section ref={root} aria-labelledby="cine-title" className="on-dark relative z-10 overflow-hidden bg-ink text-white">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(86,40,104,0.45),transparent_60%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(51,51,56,0.45),transparent_60%)]" />
       <NetworkCanvas reveal={reveal} />
       <div className="container-x relative flex min-h-[90svh] flex-col items-center justify-center py-32 text-center">
         <p className="label mb-10 text-lavender-300">A note on the work</p>

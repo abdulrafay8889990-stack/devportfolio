@@ -23,7 +23,7 @@ function validate(v: Values): Errors {
 
 const fieldBase =
   "peer w-full rounded-2xl border bg-white px-4 pt-6 pb-2.5 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder-transparent " +
-  "focus:border-purple-500 focus:shadow-[0_0_0_4px_rgba(145,83,156,0.14)]";
+  "focus:border-purple-500 focus:shadow-[0_0_0_4px_rgba(82,82,91,0.14)]";
 
 function Field({
   id,
@@ -145,7 +145,7 @@ export function ContactForm({ onStatus }: { onStatus?: (s: FormStatus) => void }
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `${id(k)}-error` : undefined,
   });
-  const border = (k: keyof Values) => (errors[k] ? "border-[#b42357]/60" : "border-[rgba(42,17,57,0.14)]");
+  const border = (k: keyof Values) => (errors[k] ? "border-[#b42357]/60" : "border-[rgba(20,20,23,0.14)]");
 
   return (
     <div className="relative">
@@ -162,7 +162,7 @@ export function ContactForm({ onStatus }: { onStatus?: (s: FormStatus) => void }
             transition={{ duration: 0.5, ease }}
             className="flex min-h-[520px] flex-col items-start justify-center rounded-[28px] bg-white p-8 outline-none sm:p-12"
           >
-            <span className="grid size-14 place-items-center rounded-2xl bg-gradient-primary text-white shadow-[0_20px_40px_-15px_rgba(86,40,104,0.8)]">
+            <span className="grid size-14 place-items-center rounded-2xl bg-gradient-primary text-white shadow-[0_20px_40px_-15px_rgba(51,51,56,0.8)]">
               <Check aria-hidden className="size-6" strokeWidth={2.5} />
             </span>
             <h2 className="mt-8 text-[clamp(2rem,4vw,3rem)] leading-none font-semibold tracking-[-0.04em] text-ink">Message received.</h2>
@@ -181,7 +181,7 @@ export function ContactForm({ onStatus }: { onStatus?: (s: FormStatus) => void }
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35 }}
-            className="rounded-[28px] border border-[rgba(42,17,57,0.08)] bg-offwhite/80 p-5 sm:p-8"
+            className="rounded-[28px] border border-[rgba(20,20,23,0.08)] bg-offwhite/80 p-5 sm:p-8"
             aria-describedby={`${uid}-note`}
           >
             <p className="hidden" aria-hidden>
@@ -252,7 +252,7 @@ export function ContactForm({ onStatus }: { onStatus?: (s: FormStatus) => void }
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group/btn inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-ink px-7 font-medium text-white shadow-[0_14px_36px_-14px_rgba(42,17,57,0.8)] transition-[background-color,translate,scale] duration-200 hover:-translate-y-[1.5px] hover:bg-plum-900 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
+                className="group/btn inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-ink px-7 font-medium text-white shadow-[0_14px_36px_-14px_rgba(20,20,23,0.8)] transition-[background-color,translate,scale] duration-200 hover:-translate-y-[1.5px] hover:bg-plum-900 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
               >
                 {status === "submitting" ? (
                   <>

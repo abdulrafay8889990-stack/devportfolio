@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}${p}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: p === "" ? 1 : 0.8,
+    priority: p === "" ? 1 : p === "/about" || p === "/projects" ? 0.9 : 0.8,
   }));
   const work = visibleProjects(projects).map((p) => ({ url: `${SITE_URL}/projects/${p.slug}`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.6 }));
   return [...pages, ...work];

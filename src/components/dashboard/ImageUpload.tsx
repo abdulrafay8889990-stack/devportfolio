@@ -55,7 +55,7 @@ export function ImageUpload({
   return (
     <div>
       <p className="mb-1.5 text-[13px] font-medium text-ink">{label}</p>
-      <div className="flex items-center gap-4 rounded-2xl border border-[rgba(42,17,57,0.12)] bg-white p-3">
+      <div className="flex items-center gap-4 rounded-2xl border border-[rgba(20,20,23,0.12)] bg-white p-3">
         {preview && kind !== "resume" ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`${preview}.webp${bust ? `?v=${bust}` : ""}`} alt="" className="h-16 w-24 shrink-0 rounded-lg bg-mist object-cover object-top" />

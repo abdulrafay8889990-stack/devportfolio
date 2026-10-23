@@ -1,9 +1,10 @@
 // Pure helpers over site content — safe for both server and client components.
 import type { Profile, Project, Skill, SkillGroup } from "./schema";
 
-// Canonical URL: NEXT_PUBLIC_SITE_URL if set, else the URL Vercel / Netlify provide at build time.
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || vercelUrl || process.env.URL || "http://localhost:3000").replace(/\/$/, "");
+// Always emit one stable production origin for canonical URLs, sitemaps and structured data.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const vercelUrl = vercelHost ? `https://${vercelHost}` : "";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || vercelUrl || "https://abdulrafay.runs-on.dev").replace(/\/$/, "");
 
 export function initials(name: string) {
   return name

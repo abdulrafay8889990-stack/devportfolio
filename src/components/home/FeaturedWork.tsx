@@ -33,7 +33,7 @@ export function FeaturedWork() {
             <ProjectShowcase key={p.slug} project={p} index={i} />
           ))}
         </div>
-        <div data-story-node="SHIP" data-reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-[rgba(42,17,57,0.1)] pt-10 sm:flex-row sm:items-center">
+        <div data-story-node="SHIP" data-reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-[rgba(20,20,23,0.1)] pt-10 sm:flex-row sm:items-center">
           <p className="text-lg text-muted-dark">
             {visibleProjects(projects).length} projects in total — screenshots captured from the deployed sites.
           </p>

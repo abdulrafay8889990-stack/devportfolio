@@ -53,14 +53,14 @@ export function BrowserFrame({
   return (
     <div
       className={`overflow-hidden rounded-[18px] border ${
-        dark ? "border-white/10 bg-[#1b1421] shadow-[0_40px_80px_-40px_rgba(145,83,156,0.55)]" : "border-[rgba(42,17,57,0.1)] bg-white shadow-[0_40px_80px_-48px_rgba(42,17,57,0.45)]"
+        dark ? "border-white/10 bg-[#1a1a1e] shadow-[0_40px_80px_-40px_rgba(82,82,91,0.55)]" : "border-[rgba(20,20,23,0.1)] bg-white shadow-[0_40px_80px_-48px_rgba(20,20,23,0.45)]"
       } ${className}`}
     >
-      <div className={`flex items-center gap-3 border-b px-4 py-3 ${dark ? "border-white/10" : "border-[rgba(42,17,57,0.1)]"}`}>
+      <div className={`flex items-center gap-3 border-b px-4 py-3 ${dark ? "border-white/10" : "border-[rgba(20,20,23,0.1)]"}`}>
         <div className="flex gap-1.5" aria-hidden>
-          <span className={`size-2.5 rounded-full ${dark ? "bg-white/20" : "bg-[#e2d5e8]"}`} />
-          <span className={`size-2.5 rounded-full ${dark ? "bg-white/15" : "bg-[#e9e5ec]"}`} />
-          <span className={`size-2.5 rounded-full ${dark ? "bg-white/10" : "bg-[#f1edf4]"}`} />
+          <span className={`size-2.5 rounded-full ${dark ? "bg-white/20" : "bg-[#e4e4e7]"}`} />
+          <span className={`size-2.5 rounded-full ${dark ? "bg-white/15" : "bg-[#e9e9ec]"}`} />
+          <span className={`size-2.5 rounded-full ${dark ? "bg-white/10" : "bg-[#f4f4f5]"}`} />
         </div>
         {url ? (
           <div
@@ -82,9 +82,9 @@ export function BrowserFrame({
 export function PhoneFrame({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[34px] border-[6px] border-[#18131d] bg-[#18131d] shadow-[0_40px_80px_-30px_rgba(42,17,57,0.55)] ${className}`}
+      className={`relative overflow-hidden rounded-[34px] border-[6px] border-[#19191c] bg-[#19191c] shadow-[0_40px_80px_-30px_rgba(20,20,23,0.55)] ${className}`}
     >
-      <span aria-hidden className="absolute top-2 left-1/2 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#18131d]" />
+      <span aria-hidden className="absolute top-2 left-1/2 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#19191c]" />
       <div className="overflow-hidden rounded-[28px]">{children}</div>
     </div>
   );

@@ -3,7 +3,7 @@ import { ARMark } from "./ARMark";
 
 export function Chip({ children, tone = "light", className = "" }: { children: ReactNode; tone?: "light" | "dark" | "plum"; className?: string }) {
   const tones = {
-    light: "border-[rgba(42,17,57,0.12)] bg-white text-ink",
+    light: "border-[rgba(20,20,23,0.12)] bg-white text-ink",
     dark: "border-white/12 bg-white/[0.04] text-white/85",
     plum: "border-lavender-300/30 bg-plum-700/30 text-white",
   };
@@ -11,12 +11,12 @@ export function Chip({ children, tone = "light", className = "" }: { children: R
 }
 
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div aria-hidden className={`animate-pulse rounded-[20px] bg-[linear-gradient(110deg,#f1edf4_8%,#e9e5ec_18%,#f1edf4_33%)] bg-[length:200%_100%] ${className}`} />;
+  return <div aria-hidden className={`animate-pulse rounded-[20px] bg-[linear-gradient(110deg,#f4f4f5_8%,#e9e9ec_18%,#f4f4f5_33%)] bg-[length:200%_100%] ${className}`} />;
 }
 
 export function EmptyState({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
   return (
-    <div role="status" className="flex flex-col items-center rounded-[28px] border border-dashed border-[rgba(42,17,57,0.18)] bg-white/60 px-6 py-20 text-center">
+    <div role="status" className="flex flex-col items-center rounded-[28px] border border-dashed border-[rgba(20,20,23,0.18)] bg-white/60 px-6 py-20 text-center">
       <span className="mb-6 grid size-14 place-items-center rounded-2xl bg-mist text-plum-700">
         <ARMark title="" className="h-5 w-auto" />
       </span>

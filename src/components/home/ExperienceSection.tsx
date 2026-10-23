@@ -11,7 +11,7 @@ export function ExperienceSection() {
   useReveal(root);
   return (
     <section ref={root} id="experience" aria-labelledby="exp-title" className="relative z-10 bg-offwhite pb-24 lg:pb-36">
-      <div className="container-x border-t border-[rgba(42,17,57,0.08)] pt-24 lg:pt-36">
+      <div className="container-x border-t border-[rgba(20,20,23,0.08)] pt-24 lg:pt-36">
         <SectionHeading
           id="exp-title"
           eyebrow="Career"

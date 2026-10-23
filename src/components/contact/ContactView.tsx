@@ -22,10 +22,10 @@ export function SocialLinks() {
           <a
             href={s.url}
             target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 rounded-2xl border border-[rgba(42,17,57,0.08)] bg-white p-4 [--icon-bg:#fff] transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-plum-700/30 hover:shadow-[0_24px_50px_-30px_rgba(42,17,57,0.5)]"
+            rel="me noopener noreferrer"
+            className="group flex items-center gap-4 rounded-2xl border border-[rgba(20,20,23,0.08)] bg-white p-4 [--icon-bg:#fff] transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-plum-700/30 hover:shadow-[0_24px_50px_-30px_rgba(20,20,23,0.5)]"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-plum-700 transition-colors duration-300 group-hover:bg-plum-700 group-hover:text-white group-hover:[--icon-bg:#562868]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-plum-700 transition-colors duration-300 group-hover:bg-plum-700 group-hover:text-white group-hover:[--icon-bg:#333338]">
               <SocialIcon platform={s.platform} className="size-[18px]" />
             </span>
             <span className="min-w-0 flex-1">
@@ -95,7 +95,7 @@ export function ContactView() {
       <section className="relative z-10 bg-offwhite pb-24 lg:pb-36">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           <div data-c-form data-intro className="-mt-28 lg:col-span-7 lg:-mt-40">
-            <div className="rounded-[32px] bg-white p-2 shadow-[0_50px_100px_-50px_rgba(42,17,57,0.55)]">
+            <div className="rounded-[32px] bg-white p-2 shadow-[0_50px_100px_-50px_rgba(20,20,23,0.55)]">
               <ContactForm onStatus={setStatus} />
             </div>
           </div>
@@ -103,7 +103,7 @@ export function ContactView() {
           <aside className="space-y-10 lg:col-span-5 lg:pt-10">
             <div>
               <p data-reveal className="label text-plum-700">Direct</p>
-              <ul className="mt-5 divide-y divide-[rgba(42,17,57,0.08)] rounded-[24px] border border-[rgba(42,17,57,0.08)] bg-white">
+              <ul className="mt-5 divide-y divide-[rgba(20,20,23,0.08)] rounded-[24px] border border-[rgba(20,20,23,0.08)] bg-white">
                 {details.map((d) => {
                   const Icon = d.icon;
                   const inner = (

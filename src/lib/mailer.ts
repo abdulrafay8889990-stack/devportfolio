@@ -36,8 +36,8 @@ export function contactEmailHtml(fields: [string, string][]) {
     .filter(([, v]) => v)
     .map(
       ([k, v]) =>
-        `<tr><td style="padding:10px 0;color:#6b6271;font:12px/1.4 Arial;text-transform:uppercase;letter-spacing:.08em;vertical-align:top;width:130px">${esc(k)}</td><td style="padding:10px 0;color:#0c0910;font:15px/1.6 Arial;white-space:pre-wrap">${esc(v)}</td></tr>`,
+        `<tr><td style="padding:10px 0;color:#6b6b72;font:12px/1.4 Arial;text-transform:uppercase;letter-spacing:.08em;vertical-align:top;width:130px">${esc(k)}</td><td style="padding:10px 0;color:#0a0a0b;font:15px/1.6 Arial;white-space:pre-wrap">${esc(v)}</td></tr>`,
     )
     .join("");
-  return `<div style="background:#f8f6fa;padding:32px"><div style="max-width:620px;margin:auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #ece6f0"><div style="background:linear-gradient(135deg,#2a1139,#562868 55%,#91539c);padding:24px 28px;color:#fff;font:600 18px Arial">New portfolio message</div><table style="width:100%;padding:12px 28px 24px;border-collapse:collapse">${rows}</table></div></div>`;
+  return `<div style="background:#fafafa;padding:32px"><div style="max-width:620px;margin:auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #ededf0"><div style="background:linear-gradient(135deg,#161619,#333338 55%,#52525b);padding:24px 28px;color:#fff;font:600 18px Arial">New portfolio message</div><table style="width:100%;padding:12px 28px 24px;border-collapse:collapse">${rows}</table></div></div>`;
 }

@@ -66,57 +66,62 @@ export function Hero() {
   });
 
   return (
-    <section ref={root} aria-labelledby="hero-title" className="relative z-0 bg-[#0C0910] text-white lg:sticky lg:top-0">
-      <div className="on-dark relative min-h-svh overflow-hidden bg-[#0C0910] lg:h-svh lg:min-h-[640px]">
-        <div data-intro aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_74%,rgba(145,83,156,0.34),transparent_32%),radial-gradient(circle_at_14%_18%,rgba(173,143,193,0.1),transparent_28%),linear-gradient(155deg,#0C0910_0%,#2A1139_58%,#0C0910_100%)]" />
+    <section ref={root} aria-labelledby="hero-title" className="relative z-0 bg-plum-900 text-white lg:sticky lg:top-0">
+      <div className="on-dark relative min-h-svh overflow-hidden bg-plum-900 lg:h-svh lg:min-h-[640px]">
+        <div data-intro aria-hidden className="absolute inset-0 bg-gradient-hero" />
         <div aria-hidden className="absolute inset-0 grid-lines-dark opacity-50 [mask-image:linear-gradient(180deg,black,transparent_90%)]" />
 
         <div data-hero-stage className="container-x relative z-10 flex min-h-[inherit] flex-col pt-28 sm:pt-32 lg:h-full lg:min-h-0 lg:pt-[7.5rem]">
-          <div className="mx-auto flex w-full max-w-[1020px] flex-col items-center text-center">
-            <p data-hero-label data-intro className="flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.2em] text-[#AD8FC1] uppercase sm:text-[0.78rem]">
-              <span aria-hidden className="size-1.5 rounded-full bg-[#91539C] shadow-[0_0_0_6px_rgba(145,83,156,0.16)]" />
-              Full-Stack Developer · Creative Engineer
+          <div className="relative z-30 mx-auto flex w-full max-w-[1020px] flex-col items-center text-center">
+            <p data-hero-label data-intro className="flex items-center gap-2 text-[0.66rem] font-semibold tracking-[0.16em] text-lavender-300 uppercase sm:text-[0.78rem] sm:tracking-[0.2em]">
+              <span aria-hidden className="size-1.5 rounded-full bg-accent" style={{ boxShadow: "0 0 0 6px color-mix(in srgb, var(--color-accent) 16%, transparent)" }} />
+              Abdul Rafay · Rafay Dev · Full-Stack Developer
             </p>
 
-            <h1 id="hero-title" className="mt-5 max-w-[980px] font-serif text-[clamp(3.15rem,7.3vw,7.1rem)] leading-[0.84] tracking-[-0.062em] text-white">
+            <h1 id="hero-title" className="mt-4 max-w-[980px] font-serif text-[clamp(2.55rem,11.5vw,3.15rem)] leading-[0.86] tracking-[-0.062em] text-white [text-shadow:0_2px_40px_rgba(10,10,11,0.55)] sm:mt-5 sm:text-[clamp(3.15rem,7.3vw,7.1rem)] sm:leading-[0.84]">
               <span className="block overflow-hidden pb-[0.08em]"><span data-hero-title-line className="block">Engineering ideas</span></span>
-              <span className="mt-[0.08em] block overflow-hidden pb-[0.12em]"><span data-hero-title-line className="block italic text-[#AD8FC1]">into digital products.</span></span>
+              <span className="mt-[0.08em] block overflow-hidden pb-[0.12em]"><span data-hero-title-line className="block italic text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.58)] sm:[-webkit-text-stroke:2px_rgba(255,255,255,0.58)]">into digital products.</span></span>
             </h1>
 
-            <p data-hero-copy data-intro className="relative z-30 mt-5 max-w-[38rem] text-[0.95rem] leading-7 text-white/66 sm:text-base">
+            <p data-hero-copy data-intro className="relative z-30 mt-4 max-w-[38rem] text-[0.9rem] leading-6 text-white/80 [text-shadow:0_2px_24px_rgba(10,10,11,0.85)] sm:mt-5 sm:text-base sm:leading-7">
               I turn ideas into scalable digital experiences with thoughtful interfaces, dependable backends, and clean architecture.
             </p>
 
-            <div data-hero-actions data-intro className="relative z-30 mt-5 flex w-full flex-col justify-center gap-3 px-4 min-[430px]:w-auto min-[430px]:flex-row min-[430px]:px-0">
-              <LinkButton href="/contact" variant="light" size="md" className="w-full min-[430px]:w-auto">Let&apos;s Work Together</LinkButton>
-              <LinkButton href="/projects" variant="ghost-dark" size="md" className="w-full min-[430px]:w-auto">Explore My Projects</LinkButton>
+            <div data-hero-actions data-intro className="relative z-30 mt-4 flex w-full flex-col justify-center gap-2.5 px-4 min-[430px]:w-auto min-[430px]:flex-row min-[430px]:px-0 sm:mt-5 sm:gap-3">
+              <LinkButton href="/contact" variant="light" size="md" className="w-full min-[430px]:w-auto min-[430px]:px-4 min-[430px]:text-sm">Let&apos;s Work Together</LinkButton>
+              <LinkButton href="/projects" variant="ghost-dark" size="md" className="w-full min-[430px]:w-auto min-[430px]:px-4 min-[430px]:text-sm">Explore My Projects</LinkButton>
             </div>
           </div>
 
-          <div className="pointer-events-none relative mx-auto mt-7 h-[430px] w-full max-w-[1120px] select-none sm:h-[480px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[43%] lg:max-w-[1180px]">
-            <div data-hero-glow aria-hidden className="absolute inset-x-[18%] bottom-0 mx-auto h-[92%] rounded-[50%] bg-[radial-gradient(circle,rgba(145,83,156,0.42),rgba(86,40,104,0.13)_48%,transparent_72%)] blur-2xl" />
-            <div data-hero-orbit aria-hidden className="absolute bottom-[-10%] left-1/2 h-[112%] w-[min(82vw,670px)] -translate-x-1/2 rounded-[50%] border border-[#AD8FC1]/16" />
-            <div data-hero-orbit aria-hidden className="absolute bottom-[-22%] left-1/2 h-[116%] w-[min(96vw,820px)] -translate-x-1/2 rounded-[50%] border border-dashed border-[#91539C]/13" />
+          <div className="pointer-events-none relative mx-auto mt-3 h-[clamp(410px,52svh,500px)] w-full max-w-[1120px] select-none sm:mt-7 sm:h-[600px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[43%] lg:max-w-[1180px]">
+            <div
+              data-hero-glow
+              aria-hidden
+              className="absolute inset-x-[18%] bottom-0 mx-auto h-[92%] rounded-[50%] blur-2xl"
+              style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-lavender-300) 36%, transparent), color-mix(in srgb, var(--color-plum-700) 13%, transparent) 48%, transparent 72%)" }}
+            />
+            <div data-hero-orbit aria-hidden className="absolute bottom-[-10%] left-1/2 h-[112%] w-[min(82vw,670px)] -translate-x-1/2 rounded-[50%] border border-lavender-300/16" />
+            <div data-hero-orbit aria-hidden className="absolute bottom-[-22%] left-1/2 h-[116%] w-[min(96vw,820px)] -translate-x-1/2 rounded-[50%] border border-dashed border-accent/13" />
 
-            <div data-hero-card="left" data-intro className="absolute top-[8%] left-[2%] z-20 hidden -rotate-2 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:left-[5%]">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Code2 aria-hidden className="size-5" /></span>
-              <span><strong className="block text-sm font-semibold">Frontend</strong><small className="mt-0.5 block text-xs text-[#655E69]">React + TypeScript</small></span>
+            <div data-hero-card="left" className="absolute top-[8%] left-[2%] z-20 hidden -rotate-2 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-ink shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:left-[5%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-haze text-plum-700"><Code2 aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">Frontend</strong><small className="mt-0.5 block text-xs text-muted-dark">React + TypeScript</small></span>
             </div>
-            <div data-hero-card="right" data-intro className="absolute top-[5%] right-[2%] z-20 hidden rotate-2 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:right-[5%]">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Server aria-hidden className="size-5" /></span>
-              <span><strong className="block text-sm font-semibold">Backend</strong><small className="mt-0.5 block text-xs text-[#655E69]">Node.js + .NET</small></span>
+            <div data-hero-card="right" className="absolute top-[5%] right-[2%] z-20 hidden rotate-2 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-ink shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:right-[5%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-haze text-plum-700"><Server aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">Backend</strong><small className="mt-0.5 block text-xs text-muted-dark">Node.js + .NET</small></span>
             </div>
-            <div data-hero-card="left" data-intro className="absolute bottom-[12%] left-[7%] z-20 hidden rotate-1 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:left-[12%]">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Braces aria-hidden className="size-5" /></span>
-              <span><strong className="block text-sm font-semibold">REST APIs</strong><small className="mt-0.5 block text-xs text-[#655E69]">Reliable integrations</small></span>
+            <div data-hero-card="left" className="absolute bottom-[12%] left-[7%] z-20 hidden rotate-1 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-ink shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:left-[12%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-haze text-plum-700"><Braces aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">REST APIs</strong><small className="mt-0.5 block text-xs text-muted-dark">Reliable integrations</small></span>
             </div>
-            <div data-hero-card="right" data-intro className="absolute right-[7%] bottom-[12%] z-20 hidden -rotate-1 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-[#2A1139] shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:right-[12%]">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#E2D5E8] text-[#562868]"><Database aria-hidden className="size-5" /></span>
-              <span><strong className="block text-sm font-semibold">Data</strong><small className="mt-0.5 block text-xs text-[#655E69]">MongoDB + MySQL</small></span>
+            <div data-hero-card="right" className="absolute right-[7%] bottom-[12%] z-20 hidden -rotate-1 items-center gap-3 rounded-[18px] border border-white/70 bg-white/[0.94] px-4 py-3 text-ink shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] backdrop-blur-xl lg:flex xl:right-[12%]">
+              <span className="grid size-10 place-items-center rounded-xl bg-haze text-plum-700"><Database aria-hidden className="size-5" /></span>
+              <span><strong className="block text-sm font-semibold">Data</strong><small className="mt-0.5 block text-xs text-muted-dark">MongoDB + MySQL</small></span>
             </div>
 
-            <div data-hero-portrait data-intro className="absolute inset-x-0 bottom-0 z-10 mx-auto w-[min(92vw,500px)] sm:w-[520px] lg:w-[500px] min-[1440px]:w-[560px]">
-              <Image src={`${profile.heroPhoto.src}.webp`} alt={`${profile.name}, ${profile.role}`} width={profile.heroPhoto.width} height={profile.heroPhoto.height} priority className="h-auto max-h-[440px] w-full object-contain object-bottom drop-shadow-[0_26px_38px_rgba(0,0,0,0.38)] sm:max-h-[520px] lg:max-h-[min(calc(100svh-34rem),560px)] min-[1440px]:max-h-[min(calc(100svh-35rem),640px)]" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 500px, (min-width: 640px) 520px, 92vw" />
+            <div data-hero-portrait className="absolute bottom-0 left-1/2 z-10 h-full w-full max-w-[430px] -translate-x-1/2 sm:h-[112%] sm:w-[780px] sm:max-w-[680px] lg:h-[min(76svh,820px)] lg:w-[980px] lg:max-w-none">
+              <Image src="/images/profile-hero-cutout-v2.png" alt={`${profile.name}, ${profile.role}`} width={1145} height={1374} priority className="h-full w-full object-contain object-bottom drop-shadow-[0_34px_46px_rgba(0,0,0,0.58)]" sizes="(min-width: 1024px) 980px, (min-width: 640px) 680px, (min-width: 430px) 430px, 100vw" />
             </div>
 
           </div>

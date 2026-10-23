@@ -5,23 +5,53 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import { ContentProvider } from "@/components/ContentProvider";
 import { getContent } from "@/lib/content";
+import { getTheme, themeCss } from "@/lib/theme";
 import { SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getContent();
-  const title = `${profile.name} — ${profile.role}`;
-  const description = `${profile.name} is a ${profile.role}${profile.location ? ` in ${profile.location}` : ""} building responsive interfaces, reliable REST APIs and database-backed web applications.`;
+  const title = `${profile.name} | Rafay Dev — ${profile.role}`;
+  const description = `${profile.name} (Rafay Dev) is a ${profile.role}${profile.location ? ` in ${profile.location}` : ""} building React interfaces, Node.js and ASP.NET backends, REST APIs, databases and e-commerce products.`;
+  const verification = process.env.GOOGLE_SITE_VERIFICATION;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: `%s — ${profile.name}` },
+    title: { default: title, template: `%s | ${profile.name} · Rafay Dev` },
     description,
-    applicationName: profile.name,
+    keywords: [
+      profile.name,
+      "Rafay Dev",
+      "Abdul Rafay developer",
+      "Full-Stack Web Developer",
+      "Full-Stack Developer Karachi",
+      "React Developer Karachi",
+      "Node.js Developer",
+      "ASP.NET Developer",
+      "Web Developer Pakistan",
+      "Abdul Rafay portfolio",
+    ],
+    applicationName: `Rafay Dev — ${profile.name} Portfolio`,
     authors: [{ name: profile.name, url: SITE_URL }],
     creator: profile.name,
-    alternates: { canonical: "/" },
-    openGraph: { type: "website", url: "/", siteName: profile.name, title, description, locale: "en_US" },
-    twitter: { card: "summary_large_image", title, description },
-    robots: { index: true, follow: true },
+    publisher: profile.name,
+    category: "technology",
+    alternates: { canonical: "/", languages: { "en-PK": "/" } },
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: "Rafay Dev",
+      title,
+      description,
+      locale: "en_PK",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name} — ${profile.role}` }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: ["/twitter-image"] },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
+    ...(verification ? { verification: { google: verification } } : {}),
+    other: { "geo.region": "PK-SD", "geo.placename": "Karachi" },
     formatDetection: { telephone: false },
   };
 }
@@ -37,11 +67,13 @@ export const viewport: Viewport = {
 const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ar-loaded'))d.classList.add('ar-skip-loader')}catch(e){}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const content = await getContent();
+  const [content, theme] = await Promise.all([getContent(), getTheme()]);
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        {/* Dashboard-driven theme: redefines the palette tokens, overriding globals.css defaults. */}
+        <style id="ar-theme" dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
       <body className="min-h-dvh">
         <ContentProvider value={content}>{children}</ContentProvider>

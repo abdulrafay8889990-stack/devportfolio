@@ -12,7 +12,7 @@ function useMaterials(onDark: boolean) {
   return useMemo(
     () => ({
       primary: new THREE.MeshPhysicalMaterial({
-        color: onDark ? "#ad8fc1" : "#241a2c",
+        color: onDark ? "#a1a1aa" : "#242428",
         metalness: onDark ? 0.15 : 0.35,
         roughness: onDark ? 0.22 : 0.28,
         clearcoat: 1,
@@ -20,20 +20,20 @@ function useMaterials(onDark: boolean) {
         envMapIntensity: 1.4,
       }),
       accent: new THREE.MeshPhysicalMaterial({
-        color: onDark ? "#e2d5e8" : "#91539c",
+        color: onDark ? "#e4e4e7" : "#52525b",
         metalness: 0.2,
         roughness: 0.15,
         clearcoat: 1,
         envMapIntensity: 1.3,
       }),
       soft: new THREE.MeshPhysicalMaterial({
-        color: onDark ? "#562868" : "#e2d5e8",
+        color: onDark ? "#333338" : "#e4e4e7",
         metalness: 0.1,
         roughness: 0.3,
         clearcoat: 0.6,
         envMapIntensity: 1.1,
       }),
-      glow: new THREE.MeshStandardMaterial({ color: "#ad8fc1", emissive: "#ad8fc1", emissiveIntensity: 1.4 }),
+      glow: new THREE.MeshStandardMaterial({ color: "#a1a1aa", emissive: "#a1a1aa", emissiveIntensity: 1.4 }),
     }),
     [onDark],
   );
@@ -183,8 +183,8 @@ export function CapabilityView({
       <PerspectiveCamera makeDefault position={[0, 0, 4.6]} fov={35} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[2, 3, 4]} intensity={1.4} />
-      <hemisphereLight args={["#f3ecf7", "#2a1139", 0.9]} />
-      <pointLight position={[-3, 1, 2]} intensity={12} color="#ad8fc1" distance={10} />
+      <hemisphereLight args={["#f4f4f6", "#161619", 0.9]} />
+      <pointLight position={[-3, 1, 2]} intensity={12} color="#a1a1aa" distance={10} />
       <Spinner hovered={hovered} reduce={reduce}>
         <Shape kind={kind} onDark={onDark} />
       </Spinner>

@@ -58,8 +58,8 @@ export function Architecture() {
                 <Fragment key={l.name}>
                   <li
                     data-arch-node
-                    className={`relative flex items-center gap-4 rounded-[22px] border p-4 pr-5 shadow-[0_24px_50px_-36px_rgba(42,17,57,0.5)] ${
-                      i === 0 ? "border-plum-700/20 bg-gradient-primary text-white" : "border-[rgba(42,17,57,0.1)] bg-white text-ink"
+                    className={`relative flex items-center gap-4 rounded-[22px] border p-4 pr-5 shadow-[0_24px_50px_-36px_rgba(20,20,23,0.5)] ${
+                      i === 0 ? "border-plum-700/20 bg-gradient-primary text-white" : "border-[rgba(20,20,23,0.1)] bg-white text-ink"
                     }`}
                   >
                     <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${i === 0 ? "bg-white/15" : "bg-mist text-plum-700"}`}>
@@ -74,10 +74,10 @@ export function Architecture() {
                   {i < layers.length - 1 ? (
                     <li aria-hidden className="relative flex h-14 items-center pl-10">
                       <svg width="2" height="56" viewBox="0 0 2 56" className="absolute top-0 left-[39px]">
-                        <line x1="1" y1="0" x2="1" y2="56" stroke="#e2d5e8" strokeWidth="2" />
-                        <line data-arch-link x1="1" y1="0" x2="1" y2="56" stroke="#91539c" strokeWidth="2" strokeLinecap="round" />
+                        <line x1="1" y1="0" x2="1" y2="56" stroke="#e4e4e7" strokeWidth="2" />
+                        <line data-arch-link x1="1" y1="0" x2="1" y2="56" stroke="#52525b" strokeWidth="2" strokeLinecap="round" />
                       </svg>
-                      <span data-arch-pulse className="absolute top-0 left-[36px] size-2 rounded-full bg-purple-500 opacity-0 shadow-[0_0_12px_rgba(145,83,156,0.9)]" />
+                      <span data-arch-pulse className="absolute top-0 left-[36px] size-2 rounded-full bg-purple-500 opacity-0 shadow-[0_0_12px_rgba(82,82,91,0.9)]" />
                       {l.note ? <span className="label ml-6 text-[10px] text-muted">{l.note}</span> : null}
                     </li>
                   ) : null}

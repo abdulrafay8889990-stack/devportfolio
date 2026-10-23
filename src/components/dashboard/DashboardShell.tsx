@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AtSign, Briefcase, ExternalLink, FileText, FolderKanban, GraduationCap, LayoutDashboard, LogOut, Settings, Sparkles, UserRound } from "lucide-react";
+import { AtSign, Briefcase, ExternalLink, FileText, FolderKanban, GraduationCap, LayoutDashboard, LogOut, Palette, Settings, Sparkles, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { ARLogo } from "@/components/ui/ARMark";
 
@@ -15,6 +15,7 @@ const nav = [
   { href: "/dashboard/experience", label: "Experience", icon: Briefcase },
   { href: "/dashboard/skills", label: "Skills", icon: Sparkles },
   { href: "/dashboard/education", label: "Education", icon: GraduationCap },
+  { href: "/dashboard/appearance", label: "Appearance", icon: Palette },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
@@ -68,10 +69,10 @@ export function DashboardShell({ children, name }: { children: ReactNode; name: 
       </aside>
       <div className="min-w-0">
         <div className="flex justify-end gap-2 px-5 pt-4 lg:hidden">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-[rgba(42,17,57,0.12)] bg-white px-3 py-1.5 text-xs font-medium">
+          <a href="/" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-[rgba(20,20,23,0.12)] bg-white px-3 py-1.5 text-xs font-medium">
             View site
           </a>
-          <button type="button" onClick={logout} className="rounded-lg border border-[rgba(42,17,57,0.12)] bg-white px-3 py-1.5 text-xs font-medium">
+          <button type="button" onClick={logout} className="rounded-lg border border-[rgba(20,20,23,0.12)] bg-white px-3 py-1.5 text-xs font-medium">
             Log out
           </button>
         </div>

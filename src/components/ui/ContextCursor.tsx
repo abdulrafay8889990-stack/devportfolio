@@ -51,7 +51,7 @@ export function ContextCursor() {
     >
       <span
         ref={labelRef}
-        className="label grid h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-plum-900/90 text-[11px] text-white shadow-[0_10px_40px_-10px_rgba(145,83,156,0.8)] backdrop-blur-md"
+        className="label grid h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-plum-900/90 text-[11px] text-white shadow-[0_10px_40px_-10px_rgba(82,82,91,0.8)] backdrop-blur-md"
       >
         VIEW
       </span>

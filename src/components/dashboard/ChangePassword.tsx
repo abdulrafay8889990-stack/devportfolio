@@ -79,7 +79,7 @@ export function ChangePassword({ source, updatedAt, mode }: { source: "dashboard
             <div className="mt-2" aria-live="polite">
               <div className="flex gap-1" aria-hidden>
                 {[0, 1, 2, 3].map((i) => (
-                  <span key={i} className={`h-1 flex-1 rounded-full ${i < s ? (s >= 3 ? "bg-[#3aa86a]" : s === 2 ? "bg-[#d6a33a]" : "bg-[#d65a85]") : "bg-[#e9e5ec]"}`} />
+                  <span key={i} className={`h-1 flex-1 rounded-full ${i < s ? (s >= 3 ? "bg-[#3aa86a]" : s === 2 ? "bg-[#d6a33a]" : "bg-[#d65a85]") : "bg-[#e9e9ec]"}`} />
                 ))}
               </div>
               <p className="mt-1 text-xs text-muted-dark">{values.next.length < 10 ? labels[0] : labels[s]}</p>

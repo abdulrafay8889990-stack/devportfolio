@@ -61,10 +61,10 @@ export function CTASection({
           </div>
           <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[220px] sm:max-w-[300px] lg:col-span-5 lg:max-w-[380px]">
             {[
-              { x: -220, y: -160, c: "rgba(145,83,156,0.68)" },
-              { x: 200, y: -140, c: "rgba(230,251,246,0.56)" },
-              { x: -160, y: 200, c: "rgba(12,125,104,0.78)" },
-              { x: 230, y: 180, c: "rgba(86,40,104,0.86)" },
+              { x: -220, y: -160, c: "rgba(82,82,91,0.68)" },
+              { x: 200, y: -140, c: "rgba(236,236,238,0.56)" },
+              { x: -160, y: 200, c: "rgba(90,90,96,0.78)" },
+              { x: 230, y: 180, c: "rgba(51,51,56,0.86)" },
             ].map((l, i) => (
               <span
                 key={i}
@@ -75,10 +75,10 @@ export function CTASection({
                 style={{ background: `radial-gradient(circle, ${l.c}, transparent 65%)` }}
               />
             ))}
-            <div data-cta-core className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgba(173,143,193,0.46),rgba(145,83,156,0.2)_60%,transparent_75%)]" />
+            <div data-cta-core className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgba(161,161,170,0.46),rgba(82,82,91,0.2)_60%,transparent_75%)]" />
             <div className="absolute inset-[22%] grid place-items-center rounded-[36%] border border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_40px_80px_-30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
               <span data-cta-mark className="block w-[58%] text-white">
-                <ARMark title="" className="h-auto w-full drop-shadow-[0_0_24px_rgba(145,83,156,0.72)]" />
+                <ARMark title="" className="h-auto w-full drop-shadow-[0_0_24px_rgba(82,82,91,0.72)]" />
               </span>
             </div>
           </div>

@@ -10,15 +10,25 @@
   "resumePdf": "/resume/Abdul-Rafay-Resume.pdf",
   "photo": {
     "src": "/images/profile",
-    "width": 867,
-    "height": 737
+    "width": 1145,
+    "height": 1374
+  },
+  "heroPhoto": {
+    "src": "/images/profile-editorial",
+    "width": 661,
+    "height": 344
+  },
+  "aboutPhoto": {
+    "src": "/images/about-editorial",
+    "width": 1145,
+    "height": 1374
   },
   "socials": [
     {
       "platform": "linkedin",
       "label": "LinkedIn",
       "handle": "in/abdulrafaydeveloper",
-      "url": "https://www.linkedin.com/in/abdulrafaydeveloper"
+      "url": "https://pk.linkedin.com/in/abdulrafaydeveloper"
     },
     {
       "platform": "github",
@@ -29,14 +39,14 @@
     {
       "platform": "instagram",
       "label": "Instagram",
-      "handle": "@rafay_codex",
-      "url": "https://www.instagram.com/rafay_codex"
+      "handle": "@rafaydev_",
+      "url": "https://www.instagram.com/rafaydev_/"
     },
     {
       "platform": "whatsapp",
       "label": "WhatsApp",
-      "handle": "Message on WhatsApp",
-      "url": "https://wa.me/message/XY4OWSXOFG2JE1"
+      "handle": "+92 317 8711043",
+      "url": "https://wa.me/923178711043"
     }
   ]
 }

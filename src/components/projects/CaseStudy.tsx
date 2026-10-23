@@ -13,7 +13,7 @@ import { useGsapContext, useParallax, useReveal, useScrollProgress } from "@/lib
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} data-reveal className="scroll-mt-32 border-t border-[rgba(42,17,57,0.12)] py-12 first:border-t-0 first:pt-0">
+    <section id={id} aria-labelledby={`${id}-h`} data-reveal className="scroll-mt-32 border-t border-[rgba(20,20,23,0.12)] py-12 first:border-t-0 first:pt-0">
       <h2 id={`${id}-h`} className="label text-plum-700">
         {title}
       </h2>
@@ -82,13 +82,13 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
 
   return (
     <div ref={root}>
-      <div aria-hidden className="pointer-events-none fixed top-0 left-0 z-40 hidden h-full w-[2px] bg-[rgba(42,17,57,0.06)] lg:block">
+      <div aria-hidden className="pointer-events-none fixed top-0 left-0 z-40 hidden h-full w-[2px] bg-[rgba(20,20,23,0.06)] lg:block">
         <span ref={progress} className="block h-full w-full origin-top scale-y-0 bg-purple-500" />
       </div>
 
       {/* Hero */}
       <section className="on-dark relative z-10 bg-ink pb-0 text-white">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(145,83,156,0.3),transparent_34%),linear-gradient(155deg,#0C0910_0%,#2A1139_58%,#0C0910_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(82,82,91,0.3),transparent_34%),linear-gradient(155deg,#0a0a0b_0%,#161619_58%,#0a0a0b_100%)]" />
         <div aria-hidden className="absolute inset-0 grid-lines-dark opacity-40 [mask-image:linear-gradient(180deg,black,transparent_90%)]" />
         <div className="container-x relative pt-36 lg:pt-44">
           <div data-cs-fade data-intro>
@@ -149,9 +149,9 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       <div className="relative bg-offwhite pt-40 pb-24 lg:pt-52 lg:pb-36">
         <div className="container-x grid grid-cols-1 gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="rounded-[28px] border border-[rgba(42,17,57,0.08)] bg-white p-7 lg:sticky lg:top-28">
+            <div className="rounded-[28px] border border-[rgba(20,20,23,0.08)] bg-white p-7 lg:sticky lg:top-28">
               <h2 className="label text-muted-dark">Project details</h2>
-              <dl className="mt-6 divide-y divide-[rgba(42,17,57,0.08)]">
+              <dl className="mt-6 divide-y divide-[rgba(20,20,23,0.08)]">
                 {meta.map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-6 py-3.5">
                     <dt className="text-sm text-muted-dark">{k}</dt>
@@ -191,7 +191,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
             {project.solution ? <Block id="solution" title="Solution"><p>{project.solution}</p></Block> : null}
             {project.outcome ? <Block id="outcome" title="Outcome"><p>{project.outcome}</p></Block> : null}
 
-            <section aria-labelledby="screens-h" className="border-t border-[rgba(42,17,57,0.1)] py-12">
+            <section aria-labelledby="screens-h" className="border-t border-[rgba(20,20,23,0.1)] py-12">
               <h2 id="screens-h" data-reveal className="label text-plum-700">
                 {project.images.mobile ? "UI screens & responsive views" : "UI screens"}
               </h2>
@@ -232,7 +232,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       >
         <div aria-hidden className="absolute inset-0 opacity-30 transition-opacity duration-500 group-hover:opacity-45">
           <ProjectPicture image={next.images.desktop} alt="" sizes="100vw" className="h-full w-full object-cover object-top blur-[2px] grayscale" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0C0910_20%,rgba(42,17,57,0.76))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0a0a0b_20%,rgba(20,20,23,0.76))]" />
         </div>
         <div className="container-x relative flex flex-col gap-6 py-24 sm:flex-row sm:items-end sm:justify-between lg:py-32">
           <div>

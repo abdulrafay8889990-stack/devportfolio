@@ -113,7 +113,7 @@ export function ProfileEditor({ initial, part }: { initial: Profile; part: Profi
               render={(s, update) => (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="flex items-end gap-3">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[rgba(42,17,57,0.12)] bg-white text-plum-700" title="Icon preview">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[rgba(20,20,23,0.12)] bg-white text-plum-700" title="Icon preview">
                       <SocialIcon platform={s.platform} className="size-5" />
                     </span>
                     <Select
@@ -138,7 +138,7 @@ export function ProfileEditor({ initial, part }: { initial: Profile; part: Profi
         <Card title="Resume PDF" description="The file behind every “Download CV” and “Open PDF” button. The resume page text itself comes from your Profile, Experience, Skills and Education.">
           <div className="space-y-5">
             {data.resumePdf ? (
-              <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[rgba(42,17,57,0.1)] bg-white p-4">
+              <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[rgba(20,20,23,0.1)] bg-white p-4">
                 <span className="grid size-12 place-items-center rounded-xl bg-mist text-plum-700">
                   <FileText className="size-5" />
                 </span>
@@ -146,22 +146,22 @@ export function ProfileEditor({ initial, part }: { initial: Profile; part: Profi
                   <p className="truncate font-medium text-ink">{data.resumePdf.split("/").pop()}</p>
                   <p className="truncate font-mono text-xs text-muted-dark">{data.resumePdf}</p>
                 </div>
-                <a href={data.resumePdf} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(42,17,57,0.14)] px-3.5 py-2 text-sm font-medium hover:bg-offwhite">
+                <a href={data.resumePdf} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(20,20,23,0.14)] px-3.5 py-2 text-sm font-medium hover:bg-offwhite">
                   <ExternalLink className="size-4" /> Open
                 </a>
-                <a href={data.resumePdf} download className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(42,17,57,0.14)] px-3.5 py-2 text-sm font-medium hover:bg-offwhite">
+                <a href={data.resumePdf} download className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(20,20,23,0.14)] px-3.5 py-2 text-sm font-medium hover:bg-offwhite">
                   <Download className="size-4" /> Download
                 </a>
                 <button
                   type="button"
                   onClick={() => confirm("Hide the resume download buttons on the site?") && set({ resumePdf: "" })}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(42,17,57,0.14)] px-3.5 py-2 text-sm font-medium text-[#b42357] hover:border-[#b42357]/40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(20,20,23,0.14)] px-3.5 py-2 text-sm font-medium text-[#b42357] hover:border-[#b42357]/40"
                 >
                   <Trash2 className="size-4" /> Remove
                 </button>
               </div>
             ) : (
-              <p className="rounded-2xl border border-dashed border-[rgba(42,17,57,0.2)] p-4 text-sm text-muted-dark">No resume file — download buttons are hidden on the site.</p>
+              <p className="rounded-2xl border border-dashed border-[rgba(20,20,23,0.2)] p-4 text-sm text-muted-dark">No resume file — download buttons are hidden on the site.</p>
             )}
             <ImageUpload
               label="Upload a new resume"
@@ -172,7 +172,7 @@ export function ProfileEditor({ initial, part }: { initial: Profile; part: Profi
               onUploaded={(r) => set({ resumePdf: r.src })}
             />
             {data.resumePdf ? (
-              <div className="overflow-hidden rounded-2xl border border-[rgba(42,17,57,0.1)] bg-white">
+              <div className="overflow-hidden rounded-2xl border border-[rgba(20,20,23,0.1)] bg-white">
                 <iframe title="Resume preview" src={`${data.resumePdf}#view=FitH`} className="h-[70vh] w-full" />
               </div>
             ) : null}

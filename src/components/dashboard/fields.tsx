@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, ChevronDown, Plus, Trash2, X } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
 export const inputCls =
-  "w-full rounded-xl border border-[rgba(42,17,57,0.14)] bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted focus:border-purple-500 focus:shadow-[0_0_0_4px_rgba(145,83,156,0.12)]";
+  "w-full rounded-xl border border-[rgba(20,20,23,0.14)] bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted focus:border-purple-500 focus:shadow-[0_0_0_4px_rgba(82,82,91,0.12)]";
 
 export function Field({ label, hint, error, children, className = "" }: { label: string; hint?: string; error?: string; children: (id: string) => ReactNode; className?: string }) {
   const id = useId();
@@ -86,7 +86,7 @@ export function Toggle({ label, checked, onChange, hint }: { label: string; chec
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative mt-0.5 h-6 w-10 shrink-0 rounded-full transition-colors ${checked ? "bg-plum-700" : "bg-[#d9d2de]"}`}
+        className={`relative mt-0.5 h-6 w-10 shrink-0 rounded-full transition-colors ${checked ? "bg-plum-700" : "bg-[#dcdcdf]"}`}
       >
         <span className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform ${checked ? "translate-x-4" : ""}`} />
       </button>
@@ -162,7 +162,7 @@ export function StringList({ label, items, onChange, placeholder = "Add item…"
             aria-label={`New ${label}`}
           />
         )}
-        <button type="button" onClick={add} className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-[rgba(42,17,57,0.14)] bg-white px-3.5 py-2.5 text-sm font-medium text-ink hover:border-plum-700/40">
+        <button type="button" onClick={add} className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-[rgba(20,20,23,0.14)] bg-white px-3.5 py-2.5 text-sm font-medium text-ink hover:border-plum-700/40">
           <Plus className="size-4" /> Add
         </button>
       </div>
@@ -177,7 +177,7 @@ export function IconBtn({ label, onClick, children, danger = false }: { label: s
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`grid size-8 place-items-center rounded-lg border border-[rgba(42,17,57,0.1)] bg-white text-muted-dark transition-colors ${danger ? "hover:border-[#b42357]/40 hover:text-[#b42357]" : "hover:border-plum-700/40 hover:text-plum-700"}`}
+      className={`grid size-8 place-items-center rounded-lg border border-[rgba(20,20,23,0.1)] bg-white text-muted-dark transition-colors ${danger ? "hover:border-[#b42357]/40 hover:text-[#b42357]" : "hover:border-plum-700/40 hover:text-plum-700"}`}
     >
       {children}
     </button>
@@ -219,7 +219,7 @@ export function Repeater<T>({
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
-          <div key={i} className={`overflow-hidden rounded-2xl border bg-white transition-shadow ${isOpen ? "border-plum-700/25 shadow-[0_20px_50px_-35px_rgba(42,17,57,0.5)]" : "border-[rgba(42,17,57,0.1)]"}`}>
+          <div key={i} className={`overflow-hidden rounded-2xl border bg-white transition-shadow ${isOpen ? "border-plum-700/25 shadow-[0_20px_50px_-35px_rgba(20,20,23,0.5)]" : "border-[rgba(20,20,23,0.1)]"}`}>
             <div className="flex items-center gap-3 px-4 py-3">
               <button type="button" onClick={() => setOpen(isOpen ? null : i)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={isOpen}>
                 <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-mist font-mono text-xs text-plum-700">{i + 1}</span>
@@ -246,7 +246,7 @@ export function Repeater<T>({
                 </IconBtn>
               </div>
             </div>
-            {isOpen ? <div className="space-y-5 border-t border-[rgba(42,17,57,0.08)] bg-offwhite/60 p-5">{render(item, (p) => update(i, p), i)}</div> : null}
+            {isOpen ? <div className="space-y-5 border-t border-[rgba(20,20,23,0.08)] bg-offwhite/60 p-5">{render(item, (p) => update(i, p), i)}</div> : null}
           </div>
         );
       })}
@@ -256,7 +256,7 @@ export function Repeater<T>({
           onChange([...items, create()]);
           setOpen(items.length);
         }}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[rgba(42,17,57,0.2)] bg-white/60 py-4 text-sm font-medium text-plum-700 transition-colors hover:border-plum-700/50 hover:bg-white"
+        className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[rgba(20,20,23,0.2)] bg-white/60 py-4 text-sm font-medium text-plum-700 transition-colors hover:border-plum-700/50 hover:bg-white"
       >
         <Plus className="size-4" /> {addLabel}
       </button>
@@ -266,7 +266,7 @@ export function Repeater<T>({
 
 export function Card({ title, description, children, actions }: { title: string; description?: string; children: ReactNode; actions?: ReactNode }) {
   return (
-    <section className="rounded-[24px] border border-[rgba(42,17,57,0.08)] bg-white p-6 sm:p-7">
+    <section className="rounded-[24px] border border-[rgba(20,20,23,0.08)] bg-white p-6 sm:p-7">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-[-0.02em] text-ink">{title}</h2>

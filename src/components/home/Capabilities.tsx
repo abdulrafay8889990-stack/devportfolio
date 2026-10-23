@@ -44,8 +44,8 @@ function CapabilityCard({ c, s, index, use3D, reduce }: { c: (typeof capabilitie
       onPointerLeave={() => (hovered.current = false)}
       className={`group relative flex min-h-[340px] flex-col overflow-hidden rounded-[28px] border p-6 transition-[translate,box-shadow,border-color] duration-300 ease-[var(--ease-premium)] hover:-translate-y-[5px] sm:p-7 ${s.bg} ${
         s.dark
-          ? "on-dark border-white/10 text-white hover:border-white/25 hover:shadow-[0_30px_60px_-30px_rgba(86,40,104,0.8)]"
-          : "border-[rgba(42,17,57,0.1)] text-ink hover:border-[rgba(145,83,156,0.45)] hover:shadow-[0_30px_60px_-35px_rgba(42,17,57,0.4)]"
+          ? "on-dark border-white/10 text-white hover:border-white/25 hover:shadow-[0_30px_60px_-30px_rgba(51,51,56,0.8)]"
+          : "border-[rgba(20,20,23,0.1)] text-ink hover:border-[rgba(82,82,91,0.45)] hover:shadow-[0_30px_60px_-35px_rgba(20,20,23,0.4)]"
       }`}
     >
       <div className="relative -mx-2 h-40">

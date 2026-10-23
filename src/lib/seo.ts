@@ -5,29 +5,57 @@ import { activeSocials, SITE_URL } from "./content-utils";
 export { SITE_URL };
 
 export function pageMetadata({ title, description, path, name }: { title: string; description: string; path: string; name: string }): Metadata {
-  const full = `${title} — ${name}`;
+  const full = `${title} | ${name} · Rafay Dev`;
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", url: path, title: full, description, siteName: name, locale: "en_US" },
-    twitter: { card: "summary_large_image", title: full, description },
+    openGraph: {
+      type: "website",
+      url: path,
+      title: full,
+      description,
+      siteName: "Rafay Dev",
+      locale: "en_PK",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} — Full-Stack Web Developer` }],
+    },
+    twitter: { card: "summary_large_image", title: full, description, images: ["/twitter-image"] },
   };
 }
 
 export function personJsonLd({ profile, experience, education, skills }: SiteContent) {
   const current = experience.roles.find((r) => r.current);
+  const identityProfiles = activeSocials(profile)
+    .filter((social) => ["linkedin", "instagram", "github", "website"].includes(social.platform))
+    .map((social) => social.url);
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: profile.name,
+    alternateName: ["Rafay Dev", "Abdul Rafay Developer"],
+    identifier: "abdul-rafay",
+    description: profile.summary,
     jobTitle: profile.role,
     url: SITE_URL,
     email: `mailto:${profile.email}`,
-    image: `${SITE_URL}${profile.photo.src}.jpg`,
-    ...(profile.location ? { address: { "@type": "PostalAddress", addressLocality: profile.location } } : {}),
-    sameAs: activeSocials(profile).map((s) => s.url),
+    ...(profile.phone ? { telephone: profile.phone } : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "professional inquiries",
+      email: profile.email,
+      ...(profile.phone ? { telephone: profile.phone } : {}),
+      availableLanguage: ["English", "Urdu"],
+    },
+    image: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}${profile.photo.src}.jpg`,
+      width: profile.photo.width,
+      height: profile.photo.height,
+    },
+    mainEntityOfPage: { "@id": `${SITE_URL}/about#profile` },
+    ...(profile.location ? { address: { "@type": "PostalAddress", addressLocality: "Karachi", addressRegion: "Sindh", addressCountry: "PK" } } : {}),
+    sameAs: identityProfiles,
     ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
     alumniOf: education.items.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
     knowsAbout: skills.groups.flatMap((g) => g.skills.map((s) => s.name)).slice(0, 30),
@@ -41,8 +69,25 @@ export function websiteJsonLd(name: string, role: string) {
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: `${name} — ${role}`,
+    alternateName: "Rafay Dev",
+    description: `${name} (Rafay Dev) — ${role} portfolio, experience, skills and selected web development work.`,
     author: { "@id": `${SITE_URL}/#person` },
-    inLanguage: "en",
+    publisher: { "@id": `${SITE_URL}/#person` },
+    inLanguage: "en-PK",
+  };
+}
+
+export function profilePageJsonLd(name: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}/about#profile`,
+    url: `${SITE_URL}/about`,
+    name: `About ${name} — Rafay Dev`,
+    description: `Professional profile of ${name}, also known as Rafay Dev, a Full-Stack Web Developer in Karachi, Pakistan.`,
+    mainEntity: { "@id": `${SITE_URL}/#person` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    inLanguage: "en-PK",
   };
 }
 

@@ -28,7 +28,7 @@ export function Strengths() {
 
   return (
     <section ref={root} id="strengths" aria-labelledby="strengths-title" className="relative z-10 overflow-hidden bg-white py-20 sm:py-24 lg:py-32">
-      <div aria-hidden className="absolute -top-44 right-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.12),transparent_68%)]" />
+      <div aria-hidden className="absolute -top-44 right-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(82,82,91,0.12),transparent_68%)]" />
       <div className="container-x relative">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
           <div data-strength-heading className="lg:col-span-4 lg:sticky lg:top-28">

@@ -18,7 +18,7 @@ export function ScrollBand({ text, tone = "light", reverse = false, className = 
     );
   });
 
-  const stroke = tone === "dark" ? "rgba(255,255,255,0.14)" : "rgba(42,17,57,0.13)";
+  const stroke = tone === "dark" ? "rgba(255,255,255,0.14)" : "rgba(20,20,23,0.13)";
   return (
     <div ref={root} aria-hidden className={`pointer-events-none overflow-hidden select-none ${className}`}>
       <div

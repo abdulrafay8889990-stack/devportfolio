@@ -38,7 +38,7 @@ export default async function Overview() {
             <Link
               key={s.label}
               href={s.href}
-              className="group rounded-[22px] border border-[rgba(42,17,57,0.08)] bg-white p-5 transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-35px_rgba(42,17,57,0.6)]"
+              className="group rounded-[22px] border border-[rgba(20,20,23,0.08)] bg-white p-5 transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-35px_rgba(20,20,23,0.6)]"
             >
               <div className="flex items-center justify-between">
                 <span className="grid size-10 place-items-center rounded-xl bg-mist text-plum-700">
@@ -53,7 +53,7 @@ export default async function Overview() {
             </Link>
           );
         })}
-        <div className="on-dark rounded-[22px] border border-[rgba(42,17,57,0.08)] bg-ink p-5 text-white">
+        <div className="on-dark rounded-[22px] border border-[rgba(20,20,23,0.08)] bg-ink p-5 text-white">
           <span className="grid size-10 place-items-center rounded-xl bg-white/10 text-lavender-300">
             <Mail className="size-[18px]" />
           </span>
@@ -66,7 +66,7 @@ export default async function Overview() {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-[22px] border border-[rgba(42,17,57,0.08)] bg-white p-6">
+        <section className="rounded-[22px] border border-[rgba(20,20,23,0.08)] bg-white p-6">
           <h2 className="font-semibold text-ink">Where saves go</h2>
           {mode === "github" ? (
             <p className="mt-2 text-sm leading-relaxed text-muted-dark">
@@ -81,7 +81,7 @@ export default async function Overview() {
             </p>
           )}
         </section>
-        <section className="rounded-[22px] border border-[rgba(42,17,57,0.08)] bg-white p-6">
+        <section className="rounded-[22px] border border-[rgba(20,20,23,0.08)] bg-white p-6">
           <h2 className="font-semibold text-ink">Projects missing case-study details</h2>
           {incomplete.length ? (
             <ul className="mt-3 space-y-1.5 text-sm">

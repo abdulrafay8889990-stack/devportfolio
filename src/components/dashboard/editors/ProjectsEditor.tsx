@@ -116,7 +116,7 @@ export function ProjectsEditor({ initial }: { initial: { projects: Project[] } }
                 </div>
               </div>
 
-              <details className="group rounded-2xl border border-[rgba(42,17,57,0.1)] bg-white p-4 open:pb-5">
+              <details className="group rounded-2xl border border-[rgba(20,20,23,0.1)] bg-white p-4 open:pb-5">
                 <summary className="cursor-pointer text-sm font-semibold text-ink">Case study (optional — only filled fields are shown)</summary>
                 <div className="mt-4 space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">

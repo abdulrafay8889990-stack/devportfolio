@@ -7,8 +7,8 @@ import { metaFor } from "@/lib/page-meta";
 
 export function generateMetadata() {
   return metaFor(
-    "Experience",
-    "Professional web development experience — roles, responsibilities and focus areas, as listed on my CV.",
+    "Abdul Rafay Experience",
+    "Professional experience of Abdul Rafay (Rafay Dev), a Full-Stack Web Developer in Karachi — roles, responsibilities and technical focus areas from his CV.",
     "/experience",
   );
 }

@@ -1,1 +1,8 @@
 node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Local secrets stay outside deployment/source packages.
+.env*
+!.env.example

@@ -16,7 +16,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-purple-500/20 bg-white text-ink transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-purple-500/55 hover:shadow-[0_40px_80px_-50px_rgba(42,17,57,0.38)]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-purple-500/20 bg-white text-ink transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-purple-500/55 hover:shadow-[0_40px_80px_-50px_rgba(20,20,23,0.38)]">
       <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-gradient-3 transition-transform duration-300 group-hover:scale-x-100" />
       <TransitionLink href={`/projects/${project.slug}`} data-cursor="VIEW" className="block p-4 pb-0 sm:p-6 sm:pb-0" aria-label={`View ${project.name} case study`}>
         <div className="transition-transform duration-500 ease-[var(--ease-premium)] group-hover:-translate-y-2.5">

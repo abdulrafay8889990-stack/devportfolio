@@ -12,10 +12,10 @@ export function Footer() {
   const socials = activeSocials(profile).filter((social) => social.platform !== "website");
 
   return (
-    <footer className="on-dark bg-[#0C0910] text-white">
-      <div className="relative isolate overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#0C0910] via-[#150B1D] to-[#0C0910]">
+    <footer className="on-dark bg-[#0a0a0b] text-white">
+      <div className="relative isolate overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#0a0a0b] via-[#141416] to-[#0a0a0b]">
         <div aria-hidden className="pointer-events-none absolute inset-0 grid-lines-dark opacity-40 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
-        <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(145,83,156,0.22),transparent_68%)]" />
+        <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(82,82,91,0.22),transparent_68%)]" />
 
         <div className="container-x relative flex flex-col gap-14 pt-14 sm:gap-16 sm:pt-16">
           <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
@@ -42,9 +42,9 @@ export function Footer() {
                       key={social.url + social.label}
                       href={social.url}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       aria-label={social.label}
-                      className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-[#AD8FC1]/60 hover:text-white"
+                      className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-[#a1a1aa]/60 hover:text-white"
                     >
                       <SocialIcon platform={social.platform} className="size-[18px]" />
                     </a>
@@ -72,10 +72,10 @@ export function Footer() {
           </div>
 
           <div className="relative flex translate-y-[9%] items-end justify-center select-none" aria-hidden>
-            <span className="absolute inset-0 flex items-end justify-center whitespace-nowrap text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-[#AD8FC1] opacity-45 blur-[34px]">
+            <span className="absolute inset-0 flex items-end justify-center whitespace-nowrap text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-[#a1a1aa] opacity-45 blur-[34px]">
               {profile.name}
             </span>
-            <span className="relative whitespace-nowrap bg-[radial-gradient(80%_135%_at_50%_118%,#F0E4F6_0%,#D4B9E4_20%,#AD8FC1_40%,#7A5490_64%,#3F2549_84%)] bg-clip-text text-center text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-transparent">
+            <span className="relative whitespace-nowrap bg-[radial-gradient(80%_135%_at_50%_118%,#ededf0_0%,#d4d4d8_20%,#a1a1aa_40%,#71717a_64%,#33333a_84%)] bg-clip-text text-center text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-transparent">
               {profile.name}
             </span>
           </div>

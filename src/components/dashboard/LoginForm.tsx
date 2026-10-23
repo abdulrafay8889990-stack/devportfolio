@@ -54,7 +54,7 @@ function Form({ configured }: { configured: boolean }) {
           autoFocus
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-xl border border-white/15 bg-white/[0.06] py-3 pr-4 pl-10 text-white outline-none focus:border-lavender-300 focus:shadow-[0_0_0_4px_rgba(173,143,193,0.2)]"
+          className="w-full rounded-xl border border-white/15 bg-white/[0.06] py-3 pr-4 pl-10 text-white outline-none focus:border-lavender-300 focus:shadow-[0_0_0_4px_rgba(161,161,170,0.2)]"
         />
       </div>
       {error ? (

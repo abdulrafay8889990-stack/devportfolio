@@ -7,15 +7,15 @@ import { metaFor } from "@/lib/page-meta";
 
 export function generateMetadata() {
   return metaFor(
-    "Resume",
-    "Resume — summary, technical skills, experience, education and core strengths, with a downloadable PDF.",
+    "Abdul Rafay Resume",
+    "View the Abdul Rafay (Rafay Dev) resume with full-stack development skills, professional experience, education, core strengths and a downloadable PDF.",
     "/resume",
   );
 }
 
 function Row({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-[rgba(42,17,57,0.1)] py-10 md:grid-cols-12 md:gap-10">
+    <section className="grid gap-4 border-t border-[rgba(20,20,23,0.1)] py-10 md:grid-cols-12 md:gap-10">
       <h2 className="label pt-1.5 text-plum-700 md:col-span-3">{title}</h2>
       <div className="md:col-span-9">{children}</div>
     </section>
@@ -55,7 +55,7 @@ export default async function ResumePage() {
       />
       <section className="relative z-10 bg-offwhite py-16 lg:py-24">
         <div className="container-x">
-          <article className="mx-auto max-w-5xl rounded-[32px] border border-[rgba(42,17,57,0.08)] bg-white px-6 py-10 shadow-[0_50px_100px_-60px_rgba(42,17,57,0.5)] sm:px-12 sm:py-14">
+          <article className="mx-auto max-w-5xl rounded-[32px] border border-[rgba(20,20,23,0.08)] bg-white px-6 py-10 shadow-[0_50px_100px_-60px_rgba(20,20,23,0.5)] sm:px-12 sm:py-14">
             <header className="pb-10 text-center">
               <p className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.04em] text-ink">{profile.name}</p>
               <p className="mt-1 text-lg text-muted-dark">{profile.role}</p>
@@ -64,8 +64,13 @@ export default async function ResumePage() {
                 <a href={`mailto:${profile.email}`} className="text-plum-700 underline-offset-2 hover:underline">
                   {profile.email}
                 </a>
+                {profile.showPhone && profile.phone ? (
+                  <a href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`} className="text-plum-700 underline-offset-2 hover:underline">
+                    {profile.phone}
+                  </a>
+                ) : null}
                 {linkedin ? (
-                  <a href={linkedin.url} target="_blank" rel="noopener noreferrer" className="text-plum-700 underline-offset-2 hover:underline">
+                  <a href={linkedin.url} target="_blank" rel="me noopener noreferrer" className="text-plum-700 underline-offset-2 hover:underline">
                     {linkedin.url.replace(/^https?:\/\/(www\.)?/, "")}
                   </a>
                 ) : null}

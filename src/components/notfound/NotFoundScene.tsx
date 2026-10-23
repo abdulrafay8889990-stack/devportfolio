@@ -73,8 +73,8 @@ export function NotFoundScene() {
             <p className="mb-4 text-xs text-white/40">~/routes</p>
             <svg viewBox={`0 0 260 ${nodeY(routes.length - 1) + 30}`} className="w-full" role="img" aria-label="Route tree: home, about, work and contact resolve; the unknown route does not.">
               <path d={trunk} stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" fill="none" />
-              <path data-trace data-trace-trunk d={trunk} stroke="#91539c" strokeWidth="2" fill="none" strokeLinecap="round" />
-              <circle cx={ROOT.x} cy={ROOT.y} r="5" fill="#ad8fc1" />
+              <path data-trace data-trace-trunk d={trunk} stroke="#52525b" strokeWidth="2" fill="none" strokeLinecap="round" />
+              <circle cx={ROOT.x} cy={ROOT.y} r="5" fill="#a1a1aa" />
               <text x={ROOT.x + 14} y={ROOT.y + 4} className="fill-white/80 text-[13px]">/</text>
               {routes.map((r, i) => {
                 const y = nodeY(i);
@@ -82,14 +82,14 @@ export function NotFoundScene() {
                 return (
                   <g key={r.label} data-node>
                     <path d={branch} stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" fill="none" />
-                    <path data-trace data-trace-branch d={branch} stroke={r.ok ? "#91539c" : "#d65a85"} strokeWidth="2" fill="none" />
+                    <path data-trace data-trace-branch d={branch} stroke={r.ok ? "#52525b" : "#d65a85"} strokeWidth="2" fill="none" />
                     <g data-broken={!r.ok ? "" : undefined}>
-                      {!r.ok ? <circle data-broken-glow cx={ROOT.x + 44} cy={y} r="14" fill="rgba(214,90,133,0.25)" opacity="0" /> : null}
+                      {!r.ok ? <circle data-broken-glow cx={ROOT.x + 44} cy={y} r="14" fill="rgba(120,120,130,0.3)" opacity="0" /> : null}
                       <circle cx={ROOT.x + 44} cy={y} r="6" fill={r.ok ? "#ffffff" : "transparent"} stroke={r.ok ? "none" : "#d65a85"} strokeWidth="2" strokeDasharray={r.ok ? undefined : "3 3"} />
-                      <text x={ROOT.x + 62} y={y + 4} className={`text-[13px] ${r.ok ? "fill-white/85" : "fill-[#f08fb0]"}`}>
+                      <text x={ROOT.x + 62} y={y + 4} className={`text-[13px] ${r.ok ? "fill-white/85" : "fill-[#a1a1aa]"}`}>
                         {r.ok ? r.label : "this-route"}
                       </text>
-                      <text data-tick={i} x={232} y={y + 4} className={`text-[14px] ${r.ok ? "fill-[#9fe0b5]" : "fill-[#f08fb0]"}`} textAnchor="middle">
+                      <text data-tick={i} x={232} y={y + 4} className={`text-[14px] ${r.ok ? "fill-[#9fe0b5]" : "fill-[#a1a1aa]"}`} textAnchor="middle">
                         {r.ok ? "✓" : "✕"}
                       </text>
                     </g>
@@ -98,7 +98,7 @@ export function NotFoundScene() {
               })}
             </svg>
           </div>
-          <div data-orphan aria-hidden className="absolute -right-4 -bottom-10 grid size-20 place-items-center rounded-[26px] border border-white/15 bg-gradient-to-br from-plum-700/70 to-violet-800/40 shadow-[0_30px_60px_-20px_rgba(145,83,156,0.7)] backdrop-blur-md sm:-right-8">
+          <div data-orphan aria-hidden className="absolute -right-4 -bottom-10 grid size-20 place-items-center rounded-[26px] border border-white/15 bg-gradient-to-br from-plum-700/70 to-violet-800/40 shadow-[0_30px_60px_-20px_rgba(82,82,91,0.7)] backdrop-blur-md sm:-right-8">
             <span className="size-3 rounded-full border-2 border-dashed border-lavender-300" />
           </div>
         </div>
