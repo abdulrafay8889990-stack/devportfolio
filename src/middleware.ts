@@ -16,4 +16,6 @@ export async function middleware(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/dashboard/:path*", "/api/admin/:path*"] };
+// Node runtime: reads ADMIN_SECRET/ADMIN_PASSWORD from the same environment as the login route,
+// so a session signed there always verifies here (the Edge runtime could see different env values).
+export const config = { runtime: "nodejs", matcher: ["/dashboard/:path*", "/api/admin/:path*"] };

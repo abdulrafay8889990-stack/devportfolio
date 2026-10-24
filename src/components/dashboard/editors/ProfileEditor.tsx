@@ -40,7 +40,22 @@ export function ProfileEditor({ initial, part }: { initial: Profile; part: Profi
               <TextArea className="sm:col-span-2" label="Summary" rows={6} value={data.summary} onChange={(summary) => set({ summary })} hint="Used on the About and Resume pages." />
             </div>
           </Card>
-          <Card title="Hero image" description="The big portrait on the home page. A cutout PNG/WebP (transparent background) looks best.">
+          <Card title="Stats" description="Headline numbers on the home About section and the About page. Set the value to “auto” to count your projects automatically (e.g. 43+), so it updates when you add one.">
+            <Repeater<Profile["stats"][number]>
+              items={data.stats}
+              onChange={(stats) => set({ stats })}
+              title={(s) => `${s.value} ${s.label}`}
+              addLabel="Add stat"
+              create={() => ({ value: "", label: "" })}
+              render={(s, update) => (
+                <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
+                  <TextInput label="Value" value={s.value} placeholder="auto or 1+" onChange={(value) => update({ value })} />
+                  <TextInput label="Label" value={s.label} placeholder="Projects delivered" onChange={(label) => update({ label })} />
+                </div>
+              )}
+            />
+          </Card>
+          <Card title="Hero image"description="The big portrait on the home page. A cutout PNG/WebP (transparent background) looks best.">
             <div className="grid gap-4 lg:grid-cols-2">
               <ImageUpload
                 label="Home hero portrait"

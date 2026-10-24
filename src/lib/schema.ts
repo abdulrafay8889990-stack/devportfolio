@@ -20,6 +20,8 @@ export const profileSchema = z.object({
   showPhone: z.boolean().default(false),
   availability: optionalText,
   summary: text.min(1),
+  // Headline numbers on the home and About pages, e.g. { value: "41+", label: "Projects delivered" }.
+  stats: z.array(z.object({ value: text.min(1), label: text.min(1) })).default([]),
   resumePdf: optionalText,
   photo: z.object({ src: text.min(1), width: z.number().int().positive(), height: z.number().int().positive() }),
   // Hero portrait (home page). Defaults to the shipped editorial cutout.
@@ -96,6 +98,10 @@ export const projectSchema = z.object({
   // When true the project is hidden everywhere on the public site (kept in the dashboard).
   hidden: z.boolean().default(false),
   images: z.object({ desktop: imageSchema, mobile: imageSchema.optional() }),
+  // Extra images in the case-study gallery: device photos ("photo") or more pages ("screen").
+  gallery: z
+    .array(imageSchema.extend({ caption: optionalText, kind: z.enum(["photo", "screen"]).default("photo") }))
+    .default([]),
   // Optional, factual-only case-study fields — hidden on the site when empty.
   year: optionalText,
   role: optionalText,

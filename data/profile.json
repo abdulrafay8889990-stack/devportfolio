@@ -6,7 +6,17 @@
   "phone": "+92 317 8711043",
   "showPhone": true,
   "availability": "Open to conversations about web development roles and projects.",
-  "summary": "Full-Stack Web Developer with professional experience building and maintaining web applications and responsive user interfaces. Technical background spanning ASP.NET, C#, .NET Framework, AngularJS, JavaScript, TypeScript, database-driven applications, API integration, and e-commerce platforms. Experienced in collaborating with technical and creative teams to translate requirements into practical, maintainable digital solutions, with additional exposure to MERN-stack technologies, Shopify, and WordPress.",
+  "summary": "Full-Stack Web Developer with 1+ year of professional experience building and maintaining web applications and responsive user interfaces. Technical background spanning ASP.NET, C#, .NET Framework, AngularJS, JavaScript, TypeScript, database-driven applications, API integration, and e-commerce platforms. Experienced in collaborating with technical and creative teams to translate requirements into practical, maintainable digital solutions, with additional exposure to MERN-stack technologies, Shopify, and WordPress.",
+  "stats": [
+    {
+      "value": "auto",
+      "label": "Projects delivered"
+    },
+    {
+      "value": "1+",
+      "label": "Year of professional experience"
+    }
+  ],
   "resumePdf": "/resume/Abdul-Rafay-Resume.pdf",
   "photo": {
     "src": "/images/profile",

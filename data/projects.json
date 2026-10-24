@@ -14,17 +14,36 @@
           "src": "/projects/rainbow-flora-uae/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/rainbow-flora-uae/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "React",
+        "Vite"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A storefront for a Dubai rose supplier, presenting standard and spray rose varieties to florists, wholesalers and floral businesses worldwide.",
       "problem": "",
-      "objectives": [],
+      "objectives": [
+        "Showcase each rose variety with large imagery",
+        "Turn visitors into quote requests and WhatsApp conversations"
+      ],
       "approach": "",
-      "features": [],
+      "features": [
+        "Rose catalogue of standard and spray varieties",
+        "Best-sellers section",
+        "Photo gallery",
+        "Request-a-quote flow",
+        "Product search",
+        "WhatsApp contact button"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -43,17 +62,34 @@
           "src": "/projects/fortfiler/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/fortfiler/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
-      "year": "",
+      "gallery": [],
+      "year": "2026",
       "role": "",
-      "stack": [],
+      "stack": [
+        "React",
+        "Vite"
+      ],
       "github": "",
-      "overview": "",
-      "problem": "",
+      "overview": "A tax-filing service for Pakistan: calculate, prepare and file an income tax return with a consultant’s review, plus sales tax, company registration, trademarks and USA LLC services.",
+      "problem": "Tax filing feels complex. FortFiler brings a filer’s details into one clear, guided workflow from documents to a filed return.",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Salary tax estimator before filing",
+        "Guided income-tax return workflow with consultant review",
+        "Sales tax, company registration and trademark services",
+        "USA LLC formation and USA tax filing",
+        "Tiered plans: Essential, Priority and Premium Consultant",
+        "Secure document handling",
+        "Works fully in a phone’s browser"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -72,17 +108,33 @@
           "src": "/projects/flipmyfile/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/flipmyfile/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "React",
+        "Vite",
+        "Tailwind CSS"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "Free online file tools in one clean workspace: convert, compress, merge, split and organise PDFs and documents, with no sign-up.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Merge, split, compress and edit PDFs",
+        "PDF ↔ Word and JPG ↔ PDF conversion",
+        "Drop a file and the right tool is suggested",
+        "Real upload and processing progress",
+        "No sign-up; files are deleted automatically"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -101,17 +153,472 @@
           "src": "/projects/fortdice-erp-portal/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/fortdice-erp-portal/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
-      "year": "",
+      "gallery": [
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-01",
+          "width": 868,
+          "height": 1160,
+          "caption": "Portal landing — the entry point for every employee",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-02",
+          "width": 868,
+          "height": 1160,
+          "caption": "Sign in with a work email",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-03",
+          "width": 1160,
+          "height": 868,
+          "caption": "Admin command center, with the mobile app alongside",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-04",
+          "width": 1160,
+          "height": 868,
+          "caption": "Executive dashboard: headcount, check-ins and approvals",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-05",
+          "width": 868,
+          "height": 1160,
+          "caption": "Finance dashboard read straight from the general ledger",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-06",
+          "width": 1160,
+          "height": 868,
+          "caption": "Geofenced check-in / out with the office radius on a map",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-07",
+          "width": 1160,
+          "height": 868,
+          "caption": "Employee attendance history",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-08",
+          "width": 868,
+          "height": 1160,
+          "caption": "Attendance register on the admin side",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-09",
+          "width": 868,
+          "height": 1160,
+          "caption": "Attendance register — daily view",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-10",
+          "width": 868,
+          "height": 1160,
+          "caption": "Admin dashboard",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-portal/gallery-11",
+          "width": 1160,
+          "height": 868,
+          "caption": "Dashboard and mobile app side by side",
+          "kind": "photo"
+        }
+      ],
+      "year": "2026",
+      "role": "Full-stack developer: React frontend, Express API, MySQL database and production deployment",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "Socket.IO",
+        "LiveKit",
+        "Firebase Cloud Messaging",
+        "Leaflet"
+      ],
+      "github": "",
+      "overview": "An in-house ERP that runs FortDice’s HR, attendance, payroll, accounting and CRM in one portal, with a companion Android app on the same API.",
+      "problem": "Attendance, leave, payroll, tax and the company books have to stay in step, so a figure entered in one place is the same everywhere else, for every role in the company.",
+      "objectives": [
+        "One login and permission model for employees, HR, admins, accounts and sales",
+        "Attendance that can only be marked from inside the office geofence",
+        "Payroll that posts straight into a double-entry ledger",
+        "The same data and actions on web and mobile"
+      ],
+      "approach": "An npm-workspaces monorepo: a React 19 + Vite single-page app and an Express 5 TypeScript API over one MySQL 8 schema of around 150 tables. The web portal and the React Native app share the same REST API; Socket.IO pushes live attendance and chat updates, Firebase Cloud Messaging delivers push notifications and LiveKit powers audio/video calls.",
+      "features": [
+        "GPS geofenced check-in/out with breaks, a per-office radius and timezone",
+        "Attendance register with corrections and CSV export",
+        "Leave and work-from-home requests with approval flows",
+        "Payroll runs, bonuses, overtime, increments and PDF salary slips",
+        "Tax slabs and per-employee tax",
+        "Double-entry accounting: general ledger, chart of accounts, invoices, bills, payments, bank reconciliation and period close",
+        "CRM with lead distribution, project briefs and reports",
+        "Team chat, voice notes and audio/video calls",
+        "Role-based access with custom permissions and TOTP two-factor authentication",
+        "Consent-based screen monitoring with audit and security logs"
+      ],
+      "challenges": "Indoor GPS fixes are often inaccurate, payroll dates must stay correct in Pakistan time whatever the device says, and the database moved from Supabase/Postgres to MySQL mid-project, which removed the pg_cron-based scheduling.",
+      "solution": "The browser rejects location fixes worse than ±100 m and the server makes the final geofence decision with MySQL’s ST_Distance_Sphere. Every office carries its own timezone (default Asia/Karachi). Scheduled work moved to a state-driven in-process scheduler that prepares month-end payroll but leaves marking it paid as a human step.",
+      "outcome": "Running in production at erp.fortdice.com, with the Android app distributed to staff from a download link served by the API."
+    },
+    {
+      "slug": "fortdice-erp-mobile-app",
+      "name": "FortDice ERP Mobile App",
+      "type": "Mobile enterprise resource planning app",
+      "category": "Full-Stack",
+      "liveUrl": "",
+      "tone": "light",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/fortdice-erp-mobile-app/desktop",
+          "width": 1160,
+          "height": 725
+        }
+      },
+      "gallery": [
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-01",
+          "width": 868,
+          "height": 1160,
+          "caption": "Welcome screen",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-02",
+          "width": 868,
+          "height": 1160,
+          "caption": "Employee home: today’s check-in, monthly stats and leave balance",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-03",
+          "width": 868,
+          "height": 1160,
+          "caption": "Home screen",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-04",
+          "width": 868,
+          "height": 1160,
+          "caption": "Attendance: check out, breaks and the monthly register",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-05",
+          "width": 868,
+          "height": 1160,
+          "caption": "Leave balance and request history",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-06",
+          "width": 868,
+          "height": 1160,
+          "caption": "Admin home: organisation overview",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-07",
+          "width": 1160,
+          "height": 868,
+          "caption": "Admin register on mobile, in sync with the web portal",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-08",
+          "width": 1160,
+          "height": 868,
+          "caption": "The same account on mobile and web",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-09",
+          "width": 1160,
+          "height": 868,
+          "caption": "Employee dashboard on both devices",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/fortdice-erp-mobile-app/gallery-10",
+          "width": 1160,
+          "height": 868,
+          "caption": "Check-in on the phone, live on the portal map",
+          "kind": "photo"
+        }
+      ],
+      "year": "2026",
+      "role": "React Native developer: screens, API client, push notifications and calls on the shared ERP API",
+      "stack": [
+        "React Native",
+        "TypeScript",
+        "React Navigation",
+        "Axios",
+        "Socket.IO",
+        "Firebase Cloud Messaging",
+        "Notifee",
+        "LiveKit"
+      ],
+      "github": "",
+      "overview": "The Android companion to the FortDice ERP: employees check in, take breaks and request leave from their phone, while HR, finance and admins handle approvals on the go.",
+      "problem": "Staff need to mark attendance and act on approvals away from a desk, against exactly the same data as the web portal.",
+      "objectives": [
+        "Geofenced check-in from the phone",
+        "Each role’s daily actions on mobile: employee, HR, finance, CRM and admin",
+        "Instant alerts for approvals, messages and incoming calls"
+      ],
+      "approach": "A bare React Native 0.86 app with React Navigation (Home, Inbox, Projects, Approvals and More tabs). It talks to the same Express REST API as the web portal through one axios client with single-flight token refresh, keeps the refresh token in the device keychain and listens for live updates over Socket.IO.",
+      "features": [
+        "Check-in/out with GPS, breaks and a monthly attendance register",
+        "Leave and work-from-home requests and approvals",
+        "Payroll, salary slips and tax for employees",
+        "HR, finance and CRM screens for managers",
+        "Team chat with attachments and voice notes",
+        "Audio/video calls with a full-screen incoming-call notification",
+        "Biometric unlock",
+        "Push notifications through Firebase"
+      ],
+      "challenges": "Android 12+ may grant only approximate location, and an incoming call has to ring even when the app has been closed.",
+      "solution": "Location requests try high accuracy first and fall back to coarse, with the server making the final geofence decision. Calls arrive as data-only FCM messages that Notifee turns into a full-screen Answer/Decline notification.",
+      "outcome": "Shipped to staff as an Android app (version 2.33), installed from a link served by the ERP API."
+    },
+    {
+      "slug": "eventsphere",
+      "name": "EventSphere",
+      "type": "Expo & event management platform",
+      "category": "Full-Stack",
+      "liveUrl": "",
+      "tone": "dark",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/eventsphere/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "gallery": [
+        {
+          "src": "/projects/eventsphere/gallery-01",
+          "width": 1440,
+          "height": 900,
+          "caption": "Events — upcoming and past, with live seat counts",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-02",
+          "width": 1440,
+          "height": 900,
+          "caption": "Exhibitor directory",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-03",
+          "width": 1440,
+          "height": 900,
+          "caption": "Media gallery",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-04",
+          "width": 1440,
+          "height": 900,
+          "caption": "Live event schedule",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-05",
+          "width": 1280,
+          "height": 800,
+          "caption": "About and team",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-06",
+          "width": 1280,
+          "height": 800,
+          "caption": "Contact, map and message form",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-07",
+          "width": 1280,
+          "height": 800,
+          "caption": "Admin overview",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-08",
+          "width": 1280,
+          "height": 800,
+          "caption": "Booth management",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-09",
+          "width": 1280,
+          "height": 800,
+          "caption": "Site content editor",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-10",
+          "width": 1280,
+          "height": 800,
+          "caption": "Team manager",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-11",
+          "width": 1280,
+          "height": 775,
+          "caption": "Messages",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-12",
+          "width": 1280,
+          "height": 731,
+          "caption": "Feedback inbox",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-13",
+          "width": 1280,
+          "height": 800,
+          "caption": "Attendee portal",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/eventsphere/gallery-14",
+          "width": 1280,
+          "height": 800,
+          "caption": "Attendee schedule with bookmarks",
+          "kind": "screen"
+        }
+      ],
+      "year": "2026",
+      "role": "Full-stack developer in a four-person MERN team: frontend, backend and database integration",
+      "stack": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js"
+      ],
+      "github": "",
+      "overview": "An expo and event management platform that connects organizers, exhibitors and attendees: events, booths, schedules and registrations in one place.",
+      "problem": "Expo workflows (event creation, exhibitor approval, booth assignment, schedules and attendee registration) were spread across separate tools.",
+      "objectives": [
+        "One platform for organizers, exhibitors and attendees",
+        "Role-based portals, so each user only sees the actions relevant to them",
+        "Live registration and capacity data"
+      ],
+      "approach": "A MERN application with separate admin, exhibitor and attendee portals on one REST backend. Public pages and dashboards adapt across desktop, tablet and mobile, and site content, the gallery and the team section are edited from the admin dashboard.",
+      "features": [
+        "Event listings with categories, search and live seats-left counts",
+        "Exhibitor applications, approval and a public directory",
+        "Booth management: create booths per event and assign approved exhibitors",
+        "Session schedule with bookmarks and reminders for attendees",
+        "Attendee registration and check-in tracking",
+        "Admin overview of users, verification, registrations and booth traffic",
+        "Messaging between roles and a feedback inbox",
+        "Editable site content, gallery and team, with light and dark themes",
+        "Email verification and Google sign-in"
+      ],
+      "challenges": "",
+      "solution": "",
+      "outcome": ""
+    },
+    {
+      "slug": "campus-coin",
+      "name": "Campus Coin",
+      "type": "Student money & budgeting web app",
+      "category": "Web App",
+      "liveUrl": "",
+      "tone": "dark",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/campus-coin/desktop",
+          "width": 960,
+          "height": 600
+        }
+      },
+      "gallery": [
+        {
+          "src": "/projects/campus-coin/gallery-01",
+          "width": 1200,
+          "height": 1599,
+          "caption": "Home — “Make every coin count for more.”",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/campus-coin/gallery-02",
+          "width": 1200,
+          "height": 1599,
+          "caption": "Made for campus life",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/campus-coin/gallery-03",
+          "width": 1200,
+          "height": 1599,
+          "caption": "Features — allowance to academics",
+          "kind": "photo"
+        },
+        {
+          "src": "/projects/campus-coin/gallery-04",
+          "width": 1600,
+          "height": 1200,
+          "caption": "Hero with the monthly dashboard preview",
+          "kind": "photo"
+        }
+      ],
+      "year": "2026",
       "role": "",
       "stack": [],
       "github": "",
-      "overview": "",
-      "problem": "",
-      "objectives": [],
+      "overview": "A money workspace for students: log income and spending, plan monthly budgets and track savings goals.",
+      "problem": "Student money moves fast (late-night snacks, transport, books, subscriptions and a monthly allowance) and it is easy to lose track of what is left.",
+      "objectives": [
+        "Know what’s left after every entry",
+        "Stay ahead of category budgets",
+        "See progress on savings goals and monthly trends"
+      ],
       "approach": "",
-      "features": [],
+      "features": [
+        "Dashboard showing what’s left to spend this month",
+        "Income and expense tracking with recent activity",
+        "Monthly budgets by category with in-app alerts",
+        "Savings goals and monthly trends",
+        "Manual entry and CSV import",
+        "Personal categories",
+        "Light and dark themes"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -124,7 +631,7 @@
       "liveUrl": "https://fortdice.com/",
       "tone": "light",
       "featured": true,
-      "hidden": false,
+      "hidden": true,
       "images": {
         "desktop": {
           "src": "/projects/fortdice/desktop",
@@ -132,6 +639,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -159,17 +667,33 @@
           "src": "/projects/golden-one/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/golden-one/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "PHP",
+        "Font Awesome"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "An online store for Golden One’s Pakistani basmati rice (Sella, Super Kernel, brown and parboiled) with nationwide delivery.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Shop by rice variety and featured products",
+        "Customer accounts with sign-in and registration",
+        "Cart and online ordering",
+        "Customer reviews and newsletter sign-up",
+        "WhatsApp contact",
+        "Privacy, terms, cookies, shipping and returns pages"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -188,17 +712,33 @@
           "src": "/projects/dubai-derma/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/dubai-derma/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "PHP",
+        "Tailwind CSS",
+        "AOS"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "The website of a hair, skin and makeup aesthetic clinic in Karachi, presenting its treatments and taking appointment requests.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Treatment catalogue: skin therapy, hair botox, keratin, nanoplastia, micro-needling, carbon peel, laser hair removal and more",
+        "Appointment booking form",
+        "Clinic locations",
+        "WhatsApp contact",
+        "Scroll animations"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -217,17 +757,31 @@
           "src": "/projects/fortdice-marketplace/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/fortdice-marketplace/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
-      "year": "",
+      "gallery": [],
+      "year": "2026",
       "role": "",
-      "stack": [],
+      "stack": [
+        "Shopify"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A Shopify marketplace selling production-ready app UI kits and design systems.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Curated framework and category browsing",
+        "Catalogue of app UI kits and design systems",
+        "Product search",
+        "Cart and Shopify checkout",
+        "Recently viewed products"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -246,17 +800,32 @@
           "src": "/projects/kingdom-pentacostal-church/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/kingdom-pentacostal-church/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "Tailwind CSS"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A website for The Kingdom Pentecostal Church, inviting people to worship, community and growth in faith.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Vision and mission",
+        "Latest sermons",
+        "Feeding programme for hungry children",
+        "Get-connected forms",
+        "Church documentation",
+        "Online giving with impact options"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -277,6 +846,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -306,6 +876,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -335,6 +906,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -364,6 +936,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -393,6 +966,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -414,7 +988,7 @@
       "liveUrl": "http://edwardhomeclinic.com/",
       "tone": "light",
       "featured": false,
-      "hidden": false,
+      "hidden": true,
       "images": {
         "desktop": {
           "src": "/projects/edward-home-clinic/desktop",
@@ -422,6 +996,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -451,6 +1026,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -480,6 +1056,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -509,6 +1086,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -538,6 +1116,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -567,6 +1146,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -596,6 +1176,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -625,6 +1206,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -654,6 +1236,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -675,7 +1258,7 @@
       "liveUrl": "",
       "tone": "light",
       "featured": false,
-      "hidden": false,
+      "hidden": true,
       "images": {
         "desktop": {
           "src": "/projects/fortdice-ppc/desktop",
@@ -683,6 +1266,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -712,6 +1296,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -739,17 +1324,34 @@
           "src": "/projects/vertex-virus-systems/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/vertex-virus-systems/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "HTML",
+        "Bootstrap 5",
+        "Font Awesome"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "An information portal about viruses: their types, symptoms, precautions and cures.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Types of viruses and notable examples",
+        "Year-wise listing",
+        "Facts and figures",
+        "Prevention tips and FAQs",
+        "Gallery",
+        "Contact and feedback pages"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -770,6 +1372,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -799,6 +1402,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -828,6 +1432,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -857,6 +1462,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -886,6 +1492,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -915,6 +1522,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -944,6 +1552,7 @@
           "height": 900
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
@@ -971,46 +1580,28 @@
           "src": "/projects/social-media-downloader/desktop",
           "width": 1440,
           "height": 900
+        },
+        "mobile": {
+          "src": "/projects/social-media-downloader/mobile",
+          "width": 780,
+          "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
       "github": "",
-      "overview": "",
+      "overview": "A web app to download videos, audio, pictures, posts and reels from social platforms, free and online.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
-      "challenges": "",
-      "solution": "",
-      "outcome": ""
-    },
-    {
-      "slug": "fortdice-erp-mobile-app",
-      "name": "FortDice ERP Mobile App",
-      "type": "Mobile enterprise resource planning app",
-      "category": "Full-Stack",
-      "liveUrl": "",
-      "tone": "light",
-      "featured": false,
-      "hidden": false,
-      "images": {
-        "desktop": {
-          "src": "/projects/fortdice-erp-mobile-app/desktop",
-          "width": 1440,
-          "height": 900
-        }
-      },
-      "year": "",
-      "role": "",
-      "stack": [],
-      "github": "",
-      "overview": "",
-      "problem": "",
-      "objectives": [],
-      "approach": "",
-      "features": [],
+      "features": [
+        "Downloaders for Facebook, TikTok, Instagram, YouTube, Twitter/X, Reddit and Snapchat",
+        "Paste-a-link download flow",
+        "Step-by-step usage guide",
+        "FAQ and long-form guides"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -1036,15 +1627,25 @@
           "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "HTML",
+        "Bootstrap",
+        "Font Awesome"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A storefront for everyday cotton T-shirts.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Product listings and shop page",
+        "Shipping, returns and support highlights",
+        "Cart",
+        "Newsletter sign-up for new drops"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -1070,15 +1671,24 @@
           "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "PHP",
+        "jQuery",
+        "Fomantic UI"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A store system for Jenny Milktea, with a dashboard and the store’s history and foundation.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Store dashboard",
+        "Image slider",
+        "History and foundation pages"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -1099,15 +1709,22 @@
           "height": 743
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
       "stack": [],
       "github": "",
-      "overview": "",
+      "overview": "An electronics store for smartphones, laptops, gaming gear and accessories.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Categories for laptops, gaming laptops, mobiles, consoles and accessories",
+        "Featured product slider",
+        "Product search",
+        "Customer login and registration",
+        "Cart"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -1133,15 +1750,25 @@
           "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "HTML",
+        "Bootstrap 5"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A product showcase for a lighting brand, from chandeliers and wall lamps to outdoor, smart and LED lights.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Collections by category: indoor, outdoor, ceiling, wall, lamps, fans, smart and LED",
+        "Product imagery",
+        "Search",
+        "Customer sign-in",
+        "Newsletter sign-up"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -1167,15 +1794,25 @@
           "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "HTML",
+        "CSS",
+        "Font Awesome"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A portfolio for a thumbnail designer, with work samples, pricing packages and a contact form.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Work showcase",
+        "Basic, Standard and Premium packages",
+        "Contact form",
+        "Order call-to-action"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""
@@ -1201,15 +1838,27 @@
           "height": 1688
         }
       },
+      "gallery": [],
       "year": "",
       "role": "",
-      "stack": [],
+      "stack": [
+        "HTML",
+        "Bootstrap",
+        "jQuery",
+        "Owl Carousel"
+      ],
       "github": "",
-      "overview": "",
+      "overview": "A furniture storefront for sofas, chairs, dining tables and lighting.",
       "problem": "",
       "objectives": [],
       "approach": "",
-      "features": [],
+      "features": [
+        "Product carousels",
+        "New arrivals and featured products",
+        "Sofa and dining collections",
+        "Blog section",
+        "Cart"
+      ],
       "challenges": "",
       "solution": "",
       "outcome": ""

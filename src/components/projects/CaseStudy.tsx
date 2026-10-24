@@ -191,6 +191,8 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
             {project.solution ? <Block id="solution" title="Solution"><p>{project.solution}</p></Block> : null}
             {project.outcome ? <Block id="outcome" title="Outcome"><p>{project.outcome}</p></Block> : null}
 
+            {/* Photo-only projects (no live site) are covered by the hero and the gallery below. */}
+            {project.liveUrl || project.images.mobile || !project.gallery.length ? (
             <section aria-labelledby="screens-h" className="border-t border-[rgba(20,20,23,0.1)] py-12">
               <h2 id="screens-h" data-reveal className="label text-plum-700">
                 {project.images.mobile ? "UI screens & responsive views" : "UI screens"}
@@ -220,8 +222,49 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
                 ) : null}
               </div>
             </section>
+            ) : null}
           </div>
         </div>
+
+        {project.gallery.length ? (
+          <section aria-labelledby="gallery-h" className="container-x mt-10 border-t border-[rgba(20,20,23,0.1)] pt-12 lg:mt-16">
+            <div data-reveal className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="gallery-h" className="label text-plum-700">
+                Gallery
+              </h2>
+              <p className="text-sm text-muted-dark">
+                {project.gallery.length} image{project.gallery.length === 1 ? "" : "s"} · tap to open full size
+              </p>
+            </div>
+            <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
+              {project.gallery.map((g, i) => {
+                const alt = g.caption || `${project.name}, ${g.kind === "screen" ? "screen" : "photo"} ${i + 1}`;
+                const picture = (
+                  <ProjectPicture
+                    image={g}
+                    alt={alt}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                    className="h-auto w-full transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.03]"
+                  />
+                );
+                return (
+                  <figure key={g.src} data-reveal className="mb-5 break-inside-avoid">
+                    <a href={`${g.src}.webp`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${alt} full size`} className="group block">
+                      {g.kind === "screen" ? (
+                        <BrowserFrame url={project.liveUrl ? hostname(project.liveUrl) : undefined}>
+                          <div className="overflow-hidden">{picture}</div>
+                        </BrowserFrame>
+                      ) : (
+                        <div className="overflow-hidden rounded-[22px] border border-[rgba(20,20,23,0.1)] bg-ink shadow-[0_30px_60px_-44px_rgba(20,20,23,0.6)]">{picture}</div>
+                      )}
+                    </a>
+                    {g.caption ? <figcaption className="mt-2.5 text-sm text-muted-dark">{g.caption}</figcaption> : null}
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
       </div>
 
       {/* Next project */}

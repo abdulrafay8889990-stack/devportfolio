@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useContent } from "@/components/ContentProvider";
-import { Portrait } from "@/components/home/AboutSnapshot";
+import { Portrait, ProfileStats } from "@/components/home/AboutSnapshot";
 import { EducationCard } from "@/components/home/Education";
 import { SectionHeading, Eyebrow } from "@/components/ui/SectionHeading";
 import { TechMark } from "@/components/ui/Icons";
@@ -44,6 +44,7 @@ export function AboutContent() {
               {profile.location ? ` based in ${profile.location}` : ""}.
             </h2>
             <p data-reveal className="mt-8 text-lg leading-relaxed text-muted-dark">{profile.summary}</p>
+            <ProfileStats className="mt-10" />
           </div>
         </div>
       </section>

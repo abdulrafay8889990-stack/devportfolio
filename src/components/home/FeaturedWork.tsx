@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useContent } from "@/components/ContentProvider";
-import { featuredProjects, visibleProjects } from "@/lib/content-utils";
+import { featuredProjects, statValue, visibleProjects } from "@/lib/content-utils";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LinkButton } from "@/components/ui/Button";
@@ -10,7 +10,9 @@ import { ScrollBand } from "@/components/ui/ScrollBand";
 import { useProjectReveal, useReveal } from "@/lib/motion/hooks";
 
 export function FeaturedWork() {
-  const { projects } = useContent();
+  const { projects, profile } = useContent();
+  const projectStat = profile.stats.find((s) => /project/i.test(s.label));
+  const delivered = projectStat ? statValue(projectStat.value, projects) : "";
   const root = useRef<HTMLElement>(null);
   useReveal(root);
   useProjectReveal(root);
@@ -35,7 +37,9 @@ export function FeaturedWork() {
         </div>
         <div data-story-node="SHIP" data-reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-[rgba(20,20,23,0.1)] pt-10 sm:flex-row sm:items-center">
           <p className="text-lg text-muted-dark">
-            {visibleProjects(projects).length} projects in total — screenshots captured from the deployed sites.
+            {delivered
+              ? `${delivered} projects delivered — ${visibleProjects(projects).length} showcased here with real screenshots and device photos.`
+              : `${visibleProjects(projects).length} projects in total — screenshots captured from the deployed sites.`}
           </p>
           <LinkButton href="/projects" variant="ghost-light">
             View All Work

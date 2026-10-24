@@ -3,6 +3,9 @@ node_modules/
 out/
 *.tsbuildinfo
 
+# Deployment packages are build output — regenerate with `npm run package`.
+/deploy/
+
 # Local secrets stay outside deployment/source packages.
 .env*
 !.env.example

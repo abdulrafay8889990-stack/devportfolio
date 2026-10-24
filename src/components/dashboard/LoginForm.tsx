@@ -1,12 +1,11 @@
 "use client";
 
 import { ArrowRight, Loader2, Lock } from "lucide-react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { ARLogo } from "@/components/ui/ARMark";
 
 function Form({ configured }: { configured: boolean }) {
-  const router = useRouter();
   const params = useSearchParams();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -21,8 +20,8 @@ function Form({ configured }: { configured: boolean }) {
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && json.ok) {
         const next = params.get("next");
-        router.replace(next && next.startsWith("/dashboard") ? next : "/dashboard");
-        router.refresh();
+        // Full page load so the new session cookie is sent and no cached login redirect is reused.
+        window.location.replace(next && next.startsWith("/dashboard") ? next : "/dashboard");
         return;
       }
       setError(json.error || "Login failed");

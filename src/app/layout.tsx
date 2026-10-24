@@ -6,12 +6,14 @@ import "./globals.css";
 import { ContentProvider } from "@/components/ContentProvider";
 import { getContent } from "@/lib/content";
 import { getTheme, themeCss } from "@/lib/theme";
-import { SITE_URL } from "@/lib/seo";
+import { profileHighlights, SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { profile } = await getContent();
+  const content = await getContent();
+  const { profile } = content;
+  const { projects: delivered } = profileHighlights(content);
   const title = `${profile.name} | Rafay Dev — ${profile.role}`;
-  const description = `${profile.name} (Rafay Dev) is a ${profile.role}${profile.location ? ` in ${profile.location}` : ""} building React interfaces, Node.js and ASP.NET backends, REST APIs, databases and e-commerce products.`;
+  const description = `${profile.name} (Rafay Dev) is a ${profile.role}${profile.location ? ` in ${profile.location}` : ""}${delivered ? ` with ${delivered} projects delivered` : ""}: React and Node.js web apps, ERP systems, REST APIs, databases and e-commerce.`;
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
   return {
     metadataBase: new URL(SITE_URL),
@@ -83,7 +85,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Dashboard-driven theme: redefines the palette tokens, overriding globals.css defaults. */}
         <style id="ar-theme" dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
-      <body className="min-h-dvh">
+      {/* Extensions (ColorZilla, Grammarly…) add attributes to <body> before hydration. */}
+      <body className="min-h-dvh" suppressHydrationWarning>
         <ContentProvider value={content}>{children}</ContentProvider>
       </body>
     </html>

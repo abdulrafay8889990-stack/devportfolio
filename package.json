@@ -13,7 +13,8 @@
     "assets:project-placeholders": "node scripts/generate-project-placeholders.mjs",
     "smoke": "node scripts/smoke.mjs",
     "perf:nav": "node scripts/navtime.mjs",
-    "vercel:env": "node scripts/vercel-env.mjs"
+    "vercel:env": "node scripts/vercel-env.mjs",
+    "package": "node scripts/package-deploy.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

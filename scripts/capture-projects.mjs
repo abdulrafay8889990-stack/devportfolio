@@ -1,8 +1,10 @@
 // Captures real screenshots of each live project (desktop + mobile) and writes optimised WebP/AVIF.
 // If a site blocks headless capture, its existing screenshot in public/projects is kept.
+//   node scripts/capture-projects.mjs [slug…]            desktop (+ mobile where one is set)
+//   node scripts/capture-projects.mjs --mobile [slug…]   mobile only, and records it in data/projects.json
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -17,7 +19,9 @@ const projects = data.projects
     mobile: Boolean(project.images.mobile),
   }));
 
-const only = process.argv.slice(2);
+const mobileOnly = process.argv.includes("--mobile");
+const only = process.argv.slice(2).filter((a) => a !== "--mobile");
+const captured = [];
 
 async function write(buf, dir, name, width) {
   const img = sharp(buf).resize({ width, withoutEnlargement: true });
@@ -37,10 +41,9 @@ for (const p of projects) {
   await mkdir(dir, { recursive: true });
   let ok = false;
   try {
-    const captures = [
-      ["desktop", { width: 1440, height: 900 }, false, 1600],
-      ...(p.mobile ? [["mobile", { width: 390, height: 844 }, true, 780]] : []),
-    ];
+    const desktop = ["desktop", { width: 1440, height: 900 }, false, 1600];
+    const mobile = ["mobile", { width: 390, height: 844 }, true, 780];
+    const captures = mobileOnly ? [mobile] : [desktop, ...(p.mobile ? [mobile] : [])];
     for (const [name, viewport, isMobile, width] of captures) {
       const ctx = await browser.newContext({ viewport, deviceScaleFactor: isMobile ? 2 : 1, isMobile, hasTouch: isMobile });
       const page = await ctx.newPage();
@@ -55,6 +58,7 @@ for (const p of projects) {
       await ctx.close();
     }
     ok = true;
+    captured.push(p.slug);
     console.log(`✓ ${p.slug} captured live`);
   } catch (err) {
     console.warn(`! ${p.slug} live capture failed (${err.message}); skipped`);
@@ -62,3 +66,10 @@ for (const p of projects) {
   if (!ok) console.warn(`  keeping the existing screenshot for ${p.slug}`);
 }
 await browser.close();
+
+if (mobileOnly && captured.length) {
+  for (const project of data.projects)
+    if (captured.includes(project.slug)) project.images.mobile = { src: `/projects/${project.slug}/mobile`, width: 780, height: 1688 };
+  await writeFile(path.join(ROOT, "data", "projects.json"), JSON.stringify(data, null, 2) + "\n");
+  console.log(`Recorded mobile views for ${captured.length} project(s) in data/projects.json`);
+}

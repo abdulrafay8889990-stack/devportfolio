@@ -4,13 +4,17 @@ import { AboutContent } from "@/components/about/AboutContent";
 import { CTASection } from "@/components/home/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
-import { breadcrumbJsonLd, profilePageJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, profileHighlights, profilePageJsonLd } from "@/lib/seo";
 import { metaFor } from "@/lib/page-meta";
 
 export function generateMetadata() {
   return metaFor(
     "About Abdul Rafay",
-    "Meet Abdul Rafay, also known as Rafay Dev — a Full-Stack Web Developer in Karachi working across React, Node.js, ASP.NET, APIs, MongoDB and MySQL.",
+    (content) => {
+      const { projects, years } = profileHighlights(content);
+      const record = [projects && `${projects} projects delivered`, years && `${years} year of professional experience`].filter(Boolean).join(" and ");
+      return `Meet Abdul Rafay, also known as Rafay Dev — a Full-Stack Web Developer in Karachi${record ? ` with ${record}` : ""}, working across React, Node.js, ASP.NET, APIs, MongoDB and MySQL.`;
+    },
     "/about",
   );
 }

@@ -20,11 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { projects, profile } = await getContent();
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
+  const summary = (project.overview || project.type).replace(/\.\s*$/, "");
   return pageMetadata({
-    title: project.name,
-    description: `${project.name} — ${project.overview || project.type}. A ${project.category.toLowerCase()} project by ${profile.name}.`,
+    title: `${project.name} — ${project.type}`,
+    description: `${summary}. A ${project.category.toLowerCase()} project by ${profile.name} (Rafay Dev)${project.stack.length ? ` built with ${project.stack.slice(0, 4).join(", ")}` : ""}.`,
     path: `/projects/${project.slug}`,
     name: profile.name,
+    ownImage: true, // ./opengraph-image.tsx renders this project's share card
   });
 }
 
@@ -51,8 +53,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             description: project.overview || project.type,
             url: `${SITE_URL}/projects/${project.slug}`,
             ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
-            image: `${SITE_URL}${project.images.desktop.src}.webp`,
+            image: [project.images.desktop, project.images.mobile, ...project.gallery]
+              .filter((i): i is NonNullable<typeof i> => Boolean(i))
+              .slice(0, 8)
+              .map((i) => `${SITE_URL}${i.src}.webp`),
+            ...(project.year ? { dateCreated: project.year } : {}),
             creator: { "@id": `${SITE_URL}/#person` },
+            author: { "@id": `${SITE_URL}/#person` },
+            ...(project.features.length ? { abstract: project.features.join("; ") } : {}),
             mainEntityOfPage: `${SITE_URL}/projects/${project.slug}`,
             isPartOf: { "@id": `${SITE_URL}/#website` },
             inLanguage: "en-PK",

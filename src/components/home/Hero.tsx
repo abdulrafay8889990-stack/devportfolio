@@ -73,15 +73,16 @@ export function Hero() {
 
         <div data-hero-stage className="container-x relative z-10 flex min-h-[inherit] flex-col pt-28 sm:pt-32 lg:h-full lg:min-h-0 lg:pt-[7.5rem]">
           <div className="relative z-30 mx-auto flex w-full max-w-[1020px] flex-col items-center text-center">
-            <p data-hero-label data-intro className="flex items-center gap-2 text-[0.66rem] font-semibold tracking-[0.16em] text-lavender-300 uppercase sm:text-[0.78rem] sm:tracking-[0.2em]">
+            {/* The name line is the page's H1 (what search engines read as the topic); the large tagline is display copy. */}
+            <h1 id="hero-title" data-hero-label data-intro className="flex items-center gap-2 text-[0.66rem] font-semibold tracking-[0.16em] text-lavender-300 uppercase sm:text-[0.78rem] sm:tracking-[0.2em]">
               <span aria-hidden className="size-1.5 rounded-full bg-accent" style={{ boxShadow: "0 0 0 6px color-mix(in srgb, var(--color-accent) 16%, transparent)" }} />
-              Abdul Rafay · Rafay Dev · Full-Stack Developer
-            </p>
+              {profile.name} · Rafay Dev · {profile.role}
+            </h1>
 
-            <h1 id="hero-title" className="mt-4 max-w-[980px] font-serif text-[clamp(2.55rem,11.5vw,3.15rem)] leading-[0.86] tracking-[-0.062em] text-white [text-shadow:0_2px_40px_rgba(10,10,11,0.55)] sm:mt-5 sm:text-[clamp(3.15rem,7.3vw,7.1rem)] sm:leading-[0.84]">
+            <p className="mt-4 max-w-[980px] font-serif text-[clamp(2.55rem,11.5vw,3.15rem)] leading-[0.86] tracking-[-0.062em] text-white [text-shadow:0_2px_40px_rgba(10,10,11,0.55)] sm:mt-5 sm:text-[clamp(3.15rem,7.3vw,7.1rem)] sm:leading-[0.84]">
               <span className="block overflow-hidden pb-[0.08em]"><span data-hero-title-line className="block">Engineering ideas</span></span>
               <span className="mt-[0.08em] block overflow-hidden pb-[0.12em]"><span data-hero-title-line className="block italic text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.58)] sm:[-webkit-text-stroke:2px_rgba(255,255,255,0.58)]">into digital products.</span></span>
-            </h1>
+            </p>
 
             <p data-hero-copy data-intro className="relative z-30 mt-4 max-w-[38rem] text-[0.9rem] leading-6 text-white/80 [text-shadow:0_2px_24px_rgba(10,10,11,0.85)] sm:mt-5 sm:text-base sm:leading-7">
               I turn ideas into scalable digital experiences with thoughtful interfaces, dependable backends, and clean architecture.

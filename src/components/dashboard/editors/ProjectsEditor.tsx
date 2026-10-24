@@ -1,9 +1,9 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, Trash2 } from "lucide-react";
 import type { Project } from "@/lib/schema";
 import { projectCategories } from "@/lib/schema";
-import { Card, NumberInput, Repeater, Select, StringList, TextArea, TextInput, Toggle } from "../fields";
+import { Card, IconBtn, NumberInput, Repeater, Select, StringList, TextArea, TextInput, Toggle } from "../fields";
 import { ImageUpload } from "../ImageUpload";
 import { SaveBar, useSectionEditor } from "../useSectionEditor";
 
@@ -23,6 +23,7 @@ const blank = (): Project => ({
   featured: false,
   hidden: false,
   images: { desktop: { src: "/projects/new/desktop", width: 1440, height: 900 } },
+  gallery: [],
   year: "",
   role: "",
   stack: [],
@@ -36,6 +37,63 @@ const blank = (): Project => ({
   solution: "",
   outcome: "",
 });
+
+type GalleryImage = Project["gallery"][number];
+
+/** Case-study gallery: device photos or extra page screenshots, in display order. */
+function GalleryEditor({ project, onChange }: { project: Project; onChange: (g: GalleryImage[]) => void }) {
+  const items = project.gallery;
+  const set = (i: number, patch: Partial<GalleryImage>) => onChange(items.map((g, j) => (j === i ? { ...g, ...patch } : g)));
+  const move = (i: number, d: -1 | 1) => {
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    const next = [...items];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+
+  return (
+    <div className="space-y-3">
+      <ImageUpload
+        label={`Gallery (optional) · ${items.length} image${items.length === 1 ? "" : "s"}`}
+        kind="gallery"
+        slug={project.slug}
+        hint="Photos of the app on a laptop/phone, or extra pages. Each upload adds one image."
+        onUploaded={(r) => onChange([...items, { src: r.src, width: r.width ?? 1600, height: r.height ?? 1200, caption: "", kind: "photo" }])}
+      />
+      {items.length ? (
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {items.map((g, i) => (
+            <li key={g.src} className="flex gap-3 rounded-2xl border border-[rgba(20,20,23,0.1)] bg-white p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${g.src}.webp`} alt="" className="size-20 shrink-0 rounded-lg bg-mist object-cover object-top" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <TextInput label="Caption" value={g.caption} placeholder="Optional" onChange={(caption) => set(i, { caption })} />
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Select
+                    className="mr-auto"
+                    label="Frame"
+                    value={g.kind}
+                    options={[
+                      { value: "photo", label: "Photo" },
+                      { value: "screen", label: "Screenshot (browser frame)" },
+                    ]}
+                    onChange={(kind) => set(i, { kind })}
+                  />
+                  <div className="flex gap-1.5 self-end pb-1">
+                    <IconBtn label="Move up" onClick={() => move(i, -1)}><ArrowUp className="size-4" /></IconBtn>
+                    <IconBtn label="Move down" onClick={() => move(i, 1)}><ArrowDown className="size-4" /></IconBtn>
+                    <IconBtn label="Remove image" danger onClick={() => onChange(items.filter((_, j) => j !== i))}><Trash2 className="size-4" /></IconBtn>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
 
 export function ProjectsEditor({ initial }: { initial: { projects: Project[] } }) {
   const { data, setData, dirty, state, save, reset } = useSectionEditor("projects", initial);
@@ -115,6 +173,8 @@ export function ProjectsEditor({ initial }: { initial: { projects: Project[] } }
                   ) : null}
                 </div>
               </div>
+
+              <GalleryEditor project={p} onChange={(gallery) => update({ gallery })} />
 
               <details className="group rounded-2xl border border-[rgba(20,20,23,0.1)] bg-white p-4 open:pb-5">
                 <summary className="cursor-pointer text-sm font-semibold text-ink">Case study (optional — only filled fields are shown)</summary>

@@ -6,13 +6,16 @@ import { Skeleton } from "@/components/ui/States";
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
 import { visibleProjects } from "@/lib/content-utils";
-import {breadcrumbJsonLd, SITE_URL} from "@/lib/seo";
+import { breadcrumbJsonLd, profileHighlights, SITE_URL } from "@/lib/seo";
 import { metaFor } from "@/lib/page-meta";
 
 export function generateMetadata() {
   return metaFor(
     "Abdul Rafay Projects",
-    "Explore selected web development projects by Abdul Rafay (Rafay Dev), including e-commerce storefronts, business platforms, dashboards and portfolio websites.",
+    (content) => {
+      const { projects } = profileHighlights(content);
+      return `${projects ? `${projects} projects delivered — ` : ""}selected work by Abdul Rafay (Rafay Dev): an ERP portal and mobile app, an event platform, e-commerce storefronts, SaaS tools and business websites.`;
+    },
     "/projects",
   );
 }
@@ -46,7 +49,7 @@ export default async function ProjectsPage() {
       <PageHero
         eyebrow="Work"
         lines={["Work that moved", <span key="b" className="text-gradient">from idea to interface.</span>]}
-        intro={`${projects.length} projects — storefronts, dashboards and portfolio sites, with screenshots captured from the deployed builds.`}
+        intro={`${projects.length} projects — ERP and mobile apps, platforms, storefronts and business sites, shown with real screenshots and device photos.`}
       />
       <section aria-label="Projects" className="relative z-10 bg-offwhite py-16 lg:py-24">
         <div className="container-x">

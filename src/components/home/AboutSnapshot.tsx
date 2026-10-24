@@ -6,6 +6,7 @@ import { useContent } from "@/components/ContentProvider";
 import { LinkButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { MaskHeading } from "@/components/ui/MaskHeading";
+import { statValue } from "@/lib/content-utils";
 import { gsap } from "@/lib/motion/gsap";
 import { useGsapContext, useParallax, useReveal } from "@/lib/motion/hooks";
 
@@ -52,6 +53,22 @@ export function Portrait({ className = "", caption = true }: { className?: strin
   );
 }
 
+/** Headline numbers from the profile (projects delivered, years of experience…). */
+export function ProfileStats({ className = "" }: { className?: string }) {
+  const { profile, projects } = useContent();
+  if (!profile.stats.length) return null;
+  return (
+    <dl className={`grid max-w-xl grid-cols-2 gap-3 ${className}`}>
+      {profile.stats.map((s) => (
+        <div key={s.label} data-reveal className="flex flex-col gap-2 rounded-[22px] border border-[rgba(20,20,23,0.08)] bg-offwhite px-5 py-5 sm:px-6">
+          <dt className="text-sm leading-snug text-muted-dark">{s.label}</dt>
+          <dd className="order-first text-[clamp(2.2rem,3.6vw,3rem)] leading-none font-semibold tracking-[-0.045em] text-ink">{statValue(s.value, projects)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function AboutSnapshot() {
   const root = useRef<HTMLElement>(null);
   useReveal(root);
@@ -83,6 +100,7 @@ export function AboutSnapshot() {
               Day to day that means React and AngularJS on the client, Node.js, Express and ASP.NET on the server, and
               MongoDB or MySQL underneath — with a steady focus on clean, maintainable code and performance.
             </p>
+            <ProfileStats className="mt-10" />
             <ul data-story-node="DESIGN" className="mt-10 flex flex-wrap gap-2.5" aria-label="Focus areas">
               {chips.map((c) => (
                 <li key={c} data-reveal className="rounded-full border border-purple-500/20 bg-mist px-4 py-2 text-sm font-medium text-ink">

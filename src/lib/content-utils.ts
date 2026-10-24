@@ -25,6 +25,14 @@ export function visibleProjects(projects: Project[]) {
   return projects.filter((p) => !p.hidden);
 }
 
+/**
+ * A profile stat's display value. "auto" counts every project in the dashboard (hidden ones are
+ * still delivered work), so adding a project updates the number everywhere.
+ */
+export function statValue(value: string, projects: Project[]) {
+  return value.trim().toLowerCase() === "auto" ? `${projects.length}+` : value;
+}
+
 export function featuredProjects(projects: Project[]) {
   const visible = visibleProjects(projects);
   const featured = visible.filter((p) => p.featured);

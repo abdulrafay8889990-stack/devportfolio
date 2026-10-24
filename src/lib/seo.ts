@@ -1,11 +1,33 @@
 import type { Metadata } from "next";
 import type { SiteContent } from "./schema";
-import { activeSocials, SITE_URL } from "./content-utils";
+import { activeSocials, SITE_URL, statValue } from "./content-utils";
 
 export { SITE_URL };
 
-export function pageMetadata({ title, description, path, name }: { title: string; description: string; path: string; name: string }): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  name,
+  ownImage = false,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  name: string;
+  /** The route has its own opengraph-image/twitter-image files; don't set the site-wide ones over them. */
+  ownImage?: boolean;
+}): Metadata {
   const full = `${title} | ${name} · Rafay Dev`;
+  if (ownImage) {
+    return {
+      title,
+      description,
+      alternates: { canonical: path },
+      openGraph: { type: "website", url: path, title: full, description, siteName: "Rafay Dev", locale: "en_PK" },
+      twitter: { card: "summary_large_image", title: full, description },
+    };
+  }
   return {
     title,
     description,
@@ -21,6 +43,15 @@ export function pageMetadata({ title, description, path, name }: { title: string
     },
     twitter: { card: "summary_large_image", title: full, description, images: ["/twitter-image"] },
   };
+}
+
+/** Live headline numbers from the profile stats ("43+" projects, "1+" year), for descriptions. */
+export function profileHighlights({ profile, projects }: Pick<SiteContent, "profile" | "projects">) {
+  const value = (re: RegExp) => {
+    const stat = profile.stats.find((s) => re.test(s.label));
+    return stat ? statValue(stat.value, projects) : "";
+  };
+  return { projects: value(/project/i), years: value(/experience|year/i) };
 }
 
 export function personJsonLd({ profile, experience, education, skills }: SiteContent) {

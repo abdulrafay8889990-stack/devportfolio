@@ -11,6 +11,7 @@ const MAX_BYTES = 4 * 1024 * 1024;
 /**
  * Image / file uploads from the dashboard.
  *  kind=desktop|mobile (+ slug) → public/projects/<slug>/<kind>.{webp,avif}
+ *  kind=gallery (+ slug)        → public/projects/<slug>/gallery-<id>.{webp,avif}
  *  kind=profile               → public/images/profile.{avif,webp,jpg}
  *  kind=resume                → public/resume/<original-name>.pdf
  */
@@ -64,6 +65,17 @@ export async function POST(req: Request) {
       await writeFile(`public/projects/${slug}/${kind}.webp`, webp.data, `content: ${slug} ${kind} screenshot (webp)`);
       await writeFile(`public/projects/${slug}/${kind}.avif`, await base.clone().avif({ quality: 55 }).toBuffer(), `content: ${slug} ${kind} screenshot (avif)`);
       return NextResponse.json({ ok: true, src: `/projects/${slug}/${kind}`, width: webp.info.width, height: webp.info.height });
+    }
+
+    if (kind === "gallery") {
+      const slug = String(form.get("slug") || "");
+      if (!/^[a-z0-9-]+$/.test(slug)) return NextResponse.json({ ok: false, error: "Set a valid project slug first" }, { status: 400 });
+      const name = `gallery-${Date.now().toString(36)}`;
+      const base = img.resize({ width: 1600, height: 2400, fit: "inside", withoutEnlargement: true });
+      const webp = await base.clone().webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
+      await writeFile(`public/projects/${slug}/${name}.webp`, webp.data, `content: ${slug} gallery image (webp)`);
+      await writeFile(`public/projects/${slug}/${name}.avif`, await base.clone().avif({ quality: 55 }).toBuffer(), `content: ${slug} gallery image (avif)`);
+      return NextResponse.json({ ok: true, src: `/projects/${slug}/${name}`, width: webp.info.width, height: webp.info.height });
     }
 
     return NextResponse.json({ ok: false, error: "Unknown upload kind" }, { status: 400 });
