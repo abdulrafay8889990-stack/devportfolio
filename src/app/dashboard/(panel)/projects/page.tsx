@@ -1,8 +1,10 @@
 import { PageTitle } from "@/components/dashboard/DashboardShell";
 import { ProjectsEditor } from "@/components/dashboard/editors/ProjectsEditor";
 import { readSection } from "@/lib/content";
+import { requireAdmin } from "@/lib/credentials";
 
 export default async function Page() {
+  await requireAdmin();
   const data = await readSection("projects", { fresh: true });
   return (
     <>

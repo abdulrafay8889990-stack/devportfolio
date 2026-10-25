@@ -4,8 +4,10 @@ import { PageTitle } from "@/components/dashboard/DashboardShell";
 import { readSection } from "@/lib/content";
 import { storageMode } from "@/lib/storage";
 import { smtpConfigured } from "@/lib/mailer";
+import { requireAdmin } from "@/lib/credentials";
 
 export default async function Overview() {
+  await requireAdmin();
   const [profile, projects, experience, skills, education] = await Promise.all([
     readSection("profile", { fresh: true }),
     readSection("projects", { fresh: true }),

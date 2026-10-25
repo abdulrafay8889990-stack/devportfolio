@@ -2,9 +2,10 @@ import { PageTitle } from "@/components/dashboard/DashboardShell";
 import { SettingsPanel } from "@/components/dashboard/SettingsPanel";
 import { smtpConfigured } from "@/lib/mailer";
 import { storageMode } from "@/lib/storage";
-import { readCredentials } from "@/lib/credentials";
+import { readCredentials, requireAdmin } from "@/lib/credentials";
 
 export default async function Settings() {
+  await requireAdmin();
   const creds = await readCredentials();
   return (
     <>

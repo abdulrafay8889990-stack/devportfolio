@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { checkPassword, SESSION_COOKIE, verifySession } from "./auth";
 import { readFile, writeFile } from "./storage";
 
@@ -56,4 +57,15 @@ export async function hasFreshSession() {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const session = await verifySession(token);
   return Boolean(session && session.pv === (await passwordVersion()));
+}
+
+/**
+ * Page guard for the dashboard. Call it in every panel page (not only the layout): layouts are
+ * skipped on client-side navigations, so a layout-only check doesn't protect a page's RSC payload.
+ */
+export async function requireAdmin() {
+  if (await hasFreshSession()) return;
+  // A cookie that's present but rejected means the session expired or was revoked — say so on the login page.
+  const stale = (await cookies()).has(SESSION_COOKIE);
+  redirect(stale ? "/dashboard/login?expired=1" : "/dashboard/login");
 }

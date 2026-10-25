@@ -1,13 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, verifySession } from "@/lib/auth";
+import { SESSION_COOKIE } from "@/lib/auth";
 
-/** Guards the dashboard and the admin API behind the signed session cookie. */
-export async function middleware(req: NextRequest) {
+/**
+ * Optimistic gate only: bounces visitors without a session cookie straight to the login page.
+ * The real check (signature, expiry, password version) runs server-side in every dashboard page
+ * (requireAdmin) and admin API route (adminGuard). Verifying here too made the dashboard depend on
+ * the middleware function seeing the same secrets as the login route, which isn't guaranteed on
+ * Vercel — a mismatch silently sent every successful login back to /dashboard/login.
+ */
+export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (pathname === "/dashboard/login" || pathname === "/api/admin/login") return NextResponse.next();
-
-  const ok = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
-  if (ok) return NextResponse.next();
+  if (req.cookies.has(SESSION_COOKIE)) return NextResponse.next();
 
   if (pathname.startsWith("/api/")) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   const url = req.nextUrl.clone();
@@ -16,6 +20,4 @@ export async function middleware(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-// Node runtime: reads ADMIN_SECRET/ADMIN_PASSWORD from the same environment as the login route,
-// so a session signed there always verifies here (the Edge runtime could see different env values).
-export const config = { runtime: "nodejs", matcher: ["/dashboard/:path*", "/api/admin/:path*"] };
+export const config = { matcher: ["/dashboard/:path*", "/api/admin/:path*"] };

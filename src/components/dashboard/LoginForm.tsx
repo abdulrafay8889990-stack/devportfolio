@@ -60,6 +60,10 @@ function Form({ configured }: { configured: boolean }) {
         <p role="alert" className="mt-2 text-sm text-[#f3b3c8]">
           {error}
         </p>
+      ) : params.get("expired") ? (
+        <p role="status" className="mt-2 text-sm text-white/60">
+          Your session expired — please sign in again.
+        </p>
       ) : null}
       <button
         type="submit"
