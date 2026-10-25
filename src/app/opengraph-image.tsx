@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { AR_MARK_PATHS } from "@/components/ui/ARMark";
 
 export const alt = "Abdul Rafay — Full-Stack Web Developer";
 export const size = { width: 1200, height: 630 };
@@ -43,12 +44,11 @@ export default function OpenGraphImage() {
             border: "2px solid rgba(255,255,255,0.18)",
           }}
         >
-          <svg width="130" height="104" viewBox="0 0 40 32" fill="none">
-            <g stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 29 L13 3 L23 29" />
-              <path d="M7.6 19.5 H18.4" />
-              <path d="M23 29 V3 H30 a6.5 6.5 0 0 1 0 13 H23" />
-              <path d="M28.5 16 L36.5 29" />
+          <svg width="124" height="124" viewBox="0 0 40 40" fill="none">
+            <g stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+              {AR_MARK_PATHS.map((d) => (
+                <path key={d} d={d} />
+              ))}
             </g>
           </svg>
         </div>

@@ -4,14 +4,27 @@ import { activeSocials, SITE_URL, statValue } from "./content-utils";
 
 export { SITE_URL };
 
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 160;
+
+/** Shortens text to `max` characters on a word boundary, ending with an ellipsis. */
+export function clampText(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—–-]+$/, "")}…`;
+}
+
 export function pageMetadata({
   title,
   description,
   path,
   name,
+  shortTitle = title,
   ownImage = false,
 }: {
   title: string;
+  /** Used instead of `title` when even "title | name" is too long for search results. */
+  shortTitle?: string;
   description: string;
   path: string;
   name: string;
@@ -19,9 +32,13 @@ export function pageMetadata({
   ownImage?: boolean;
 }): Metadata {
   const full = `${title} | ${name} · Rafay Dev`;
+  // Search results cut titles at ~60 characters: use the most complete variant that fits.
+  const candidates = [full, `${title} | ${name}`, title, `${shortTitle} | ${name} · Rafay Dev`, `${shortTitle} | ${name}`];
+  const documentTitle = { absolute: candidates.find((t) => t.length <= TITLE_MAX) ?? shortTitle };
+  description = clampText(description, DESCRIPTION_MAX);
   if (ownImage) {
     return {
-      title,
+      title: documentTitle,
       description,
       alternates: { canonical: path },
       openGraph: { type: "website", url: path, title: full, description, siteName: "Rafay Dev", locale: "en_PK" },
@@ -29,7 +46,7 @@ export function pageMetadata({
     };
   }
   return {
-    title,
+    title: documentTitle,
     description,
     alternates: { canonical: path },
     openGraph: {

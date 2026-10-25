@@ -12,8 +12,8 @@ export function generateMetadata() {
     "About Abdul Rafay",
     (content) => {
       const { projects, years } = profileHighlights(content);
-      const record = [projects && `${projects} projects delivered`, years && `${years} year of professional experience`].filter(Boolean).join(" and ");
-      return `Meet Abdul Rafay, also known as Rafay Dev — a Full-Stack Web Developer in Karachi${record ? ` with ${record}` : ""}, working across React, Node.js, ASP.NET, APIs, MongoDB and MySQL.`;
+      const record = [projects && `${projects} projects`, years && `${years} year of experience`].filter(Boolean).join(", ");
+      return `Meet Abdul Rafay (Rafay Dev), a Full-Stack Web Developer in Karachi${record ? ` — ${record}` : ""}. React, Node.js, ASP.NET, APIs, MongoDB and MySQL.`;
     },
     "/about",
   );

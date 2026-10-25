@@ -13,7 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const { profile } = content;
   const { projects: delivered } = profileHighlights(content);
   const title = `${profile.name} | Rafay Dev — ${profile.role}`;
-  const description = `${profile.name} (Rafay Dev) is a ${profile.role}${profile.location ? ` in ${profile.location}` : ""}${delivered ? ` with ${delivered} projects delivered` : ""}: React and Node.js web apps, ERP systems, REST APIs, databases and e-commerce.`;
+  // Kept under ~160 characters so search results show it untruncated.
+  const description = `${profile.name} (Rafay Dev), ${profile.role}${profile.location ? ` in ${profile.location}` : ""}${delivered ? ` — ${delivered} projects delivered` : ""}. React, Node.js, ERP systems, REST APIs and e-commerce.`;
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
   return {
     metadataBase: new URL(SITE_URL),
@@ -44,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: profile.name,
     publisher: profile.name,
     category: "technology",
-    alternates: { canonical: "/", languages: { "en-PK": "/" } },
+    alternates: { canonical: "/" },
     openGraph: {
       type: "website",
       url: "/",

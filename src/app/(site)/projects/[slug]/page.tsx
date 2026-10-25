@@ -21,9 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   const summary = (project.overview || project.type).replace(/\.\s*$/, "");
+  const credit = ` — by ${profile.name} (Rafay Dev)${project.stack.length ? ` with ${project.stack.slice(0, 3).join(", ")}` : ""}.`;
   return pageMetadata({
     title: `${project.name} — ${project.type}`,
-    description: `${summary}. A ${project.category.toLowerCase()} project by ${profile.name} (Rafay Dev)${project.stack.length ? ` built with ${project.stack.slice(0, 4).join(", ")}` : ""}.`,
+    shortTitle: project.name,
+    // The project summary leads; the credit is added only when it fits in the snippet.
+    description: summary.length + credit.length <= 160 ? summary + credit : `${summary}.`,
     path: `/projects/${project.slug}`,
     name: profile.name,
     ownImage: true, // ./opengraph-image.tsx renders this project's share card
