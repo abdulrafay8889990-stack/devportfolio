@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from "reac
 import * as THREE from "three";
 import { enableFastUnmount } from "./webgl";
 
-export type CapabilityKind = "frontend" | "backend" | "fullstack" | "api" | "database" | "commerce" | "cms" | "responsive";
+export type CapabilityKind = "frontend" | "backend" | "fullstack" | "api" | "database" | "commerce" | "cms" | "responsive" | "ai";
 
 function useMaterials(onDark: boolean) {
   return useMemo(
@@ -105,6 +105,22 @@ function Shape({ kind, onDark }: { kind: CapabilityKind; onDark: boolean }) {
           })}
         </group>
       );
+    case "ai": // faceted model core with orbiting signal nodes
+      return (
+        <group rotation={[0.35, 0.45, 0]}>
+          <mesh material={m.primary}>
+            <icosahedronGeometry args={[0.62, 0]} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.4, 0, 0]} material={m.soft}>
+            <torusGeometry args={[1.05, 0.035, 12, 96]} />
+          </mesh>
+          {[0, (Math.PI * 2) / 3, (Math.PI * 4) / 3].map((a) => (
+            <mesh key={a} position={[Math.cos(a) * 1.05, Math.sin(a) * 1.05 * Math.cos(Math.PI / 2.4), Math.sin(a) * 1.05 * Math.sin(Math.PI / 2.4)]} material={m.accent}>
+              <sphereGeometry args={[0.15, 24, 24]} />
+            </mesh>
+          ))}
+        </group>
+      );
     case "database": // stacked discs
       return (
         <group rotation={[0.45, 0, 0]}>
@@ -164,22 +180,11 @@ function Spinner({ hovered, reduce, children }: { hovered: RefObject<boolean>; r
   return <group ref={g}>{children}</group>;
 }
 
-/** One object rendered into its card's tracked DOM rect (shared canvas via drei <View>). */
-export function CapabilityView({
-  kind,
-  onDark,
-  hovered,
-  reduce,
-  className,
-}: {
-  kind: CapabilityKind;
-  onDark: boolean;
-  hovered: RefObject<boolean>;
-  reduce: boolean;
-  className?: string;
-}) {
+type SceneProps = { kind: CapabilityKind; onDark: boolean; hovered: RefObject<boolean>; reduce: boolean };
+
+function Scene({ kind, onDark, hovered, reduce }: SceneProps) {
   return (
-    <View className={className}>
+    <>
       <PerspectiveCamera makeDefault position={[0, 0, 4.6]} fov={35} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[2, 3, 4]} intensity={1.4} />
@@ -188,7 +193,38 @@ export function CapabilityView({
       <Spinner hovered={hovered} reduce={reduce}>
         <Shape kind={kind} onDark={onDark} />
       </Spinner>
+    </>
+  );
+}
+
+/** One object rendered into its card's tracked DOM rect (shared canvas via drei <View>). */
+export function CapabilityView({ className, ...scene }: SceneProps & { className?: string }) {
+  return (
+    <View className={className}>
+      <Scene {...scene} />
     </View>
+  );
+}
+
+/**
+ * The same object in its own small canvas. Used on phones and on software-rendered devices: it
+ * only redraws on hover, never on scroll, so it stays cheap where the shared full-screen canvas isn't.
+ */
+export function CapabilityStandalone({ className, lowPower = false, ...scene }: SceneProps & { className?: string; lowPower?: boolean }) {
+  return (
+    <Canvas
+      className={className}
+      dpr={lowPower ? 1 : [1, 1.75]}
+      gl={{ antialias: !lowPower, alpha: true }}
+      frameloop="demand"
+      onCreated={({ gl }) => {
+        enableFastUnmount(gl);
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+      }}
+      aria-hidden
+    >
+      <Scene {...scene} />
+    </Canvas>
   );
 }
 

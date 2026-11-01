@@ -18,7 +18,7 @@ export function FeaturedWork() {
   useProjectReveal(root);
 
   return (
-    <section ref={root} id="work" aria-labelledby="work-title" className="relative z-10 overflow-hidden bg-offwhite pb-20 sm:pb-24 lg:pb-32">
+    <section ref={root} id="work" aria-labelledby="work-title" className="relative z-10 overflow-hidden bg-offwhite pb-20 sm:pb-24">
       <ScrollBand text="Selected work" className="pt-16 lg:pt-24" />
       <div className="container-x -mt-10 lg:-mt-20">
         <div data-story-node="DEVELOP">
@@ -30,12 +30,12 @@ export function FeaturedWork() {
             intro="A selection of applications, platforms and digital experiences."
           />
         </div>
-        <div className="mt-14 flex flex-col gap-7 lg:mt-20 lg:gap-10">
+        <div className="mt-12 flex flex-col gap-6 lg:mt-16 lg:gap-8">
           {featuredProjects(projects).map((p, i) => (
             <ProjectShowcase key={p.slug} project={p} index={i} />
           ))}
         </div>
-        <div data-story-node="SHIP" data-reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-[rgba(20,20,23,0.1)] pt-10 sm:flex-row sm:items-center">
+        <div data-story-node="SHIP" data-reveal className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[rgba(20,20,23,0.1)] pt-10 sm:flex-row sm:items-center">
           <p className="text-lg text-muted-dark">
             {delivered
               ? `${delivered} projects delivered — ${visibleProjects(projects).length} showcased here with real screenshots and device photos.`

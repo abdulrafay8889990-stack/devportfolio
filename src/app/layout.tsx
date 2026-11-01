@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { projects: delivered } = profileHighlights(content);
   const title = `${profile.name} | Rafay Dev — ${profile.role}`;
   // Kept under ~160 characters so search results show it untruncated.
-  const description = `${profile.name} (Rafay Dev), ${profile.role}${profile.location ? ` in ${profile.location}` : ""}${delivered ? ` — ${delivered} projects delivered` : ""}. React, Node.js, ERP systems, REST APIs and e-commerce.`;
+  const description = `${profile.name} (Rafay Dev), ${profile.role}${profile.location ? ` in ${profile.location}` : ""}${delivered ? ` — ${delivered} projects delivered` : ""}. MERN, Next.js, Nest.js, Python and the OpenAI API.`;
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
   return {
     metadataBase: new URL(SITE_URL),
@@ -30,8 +30,15 @@ export async function generateMetadata(): Promise<Metadata> {
       "abdulrafaydeveloper",
       "Abdul Rafay developer",
       "Abdul Rafay web developer",
-      "Full-Stack Web Developer",
+      "Full-Stack MERN & AI Developer",
+      "MERN Stack Developer",
+      "AI Developer",
+      "AI Developer Karachi",
       "Full-Stack Developer Karachi",
+      "Next.js Developer",
+      "Nest.js Developer",
+      "Python Developer",
+      "OpenAI Developer",
       "React Developer Karachi",
       "Node.js Developer",
       "ASP.NET Developer",
@@ -75,7 +82,8 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint: enables JS-only hidden states and skips the loader on repeat visits.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ar-loaded'))d.classList.add('ar-skip-loader')}catch(e){}})();`;
+// Also flags software-rendered browsers (no GPU) as html.lite, cached so the WebGL probe runs once.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ar-loaded'))d.classList.add('ar-skip-loader')}catch(e){}try{var l=localStorage.getItem('ar-lite');if(l===null){var g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});l=g?'0':'1';if(g){var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}localStorage.setItem('ar-lite',l)}if(l==='1')d.classList.add('lite')}catch(e){}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [content, theme] = await Promise.all([getContent(), getTheme()]);

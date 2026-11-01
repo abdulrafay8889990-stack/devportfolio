@@ -85,7 +85,7 @@ export const skillsSchema = z.object({
 
 const imageSchema = z.object({ src: text.min(1), width: z.number().int().positive(), height: z.number().int().positive() });
 
-export const projectCategories = ["E-Commerce", "Web App", "Portfolio", "Full-Stack", "Frontend", "Backend", "CMS"] as const;
+export const projectCategories = ["E-Commerce", "Web App", "Portfolio", "Full-Stack", "Frontend", "Backend", "CMS", "Automation"] as const;
 
 export const projectSchema = z.object({
   slug: text.min(1).regex(/^[a-z0-9-]+$/, "Lowercase letters, numbers and dashes only"),

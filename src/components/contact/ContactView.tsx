@@ -25,7 +25,7 @@ export function SocialLinks() {
             rel="me noopener noreferrer"
             className="group flex items-center gap-4 rounded-2xl border border-[rgba(20,20,23,0.08)] bg-white p-4 [--icon-bg:#fff] transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-plum-700/30 hover:shadow-[0_24px_50px_-30px_rgba(20,20,23,0.5)]"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-plum-700 transition-colors duration-300 group-hover:bg-plum-700 group-hover:text-white group-hover:[--icon-bg:#333338]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-plum-700 transition-colors duration-300 group-hover:bg-plum-700 group-hover:text-white group-hover:[--icon-bg:var(--color-plum-700)]">
               <SocialIcon platform={s.platform} className="size-[18px]" />
             </span>
             <span className="min-w-0 flex-1">

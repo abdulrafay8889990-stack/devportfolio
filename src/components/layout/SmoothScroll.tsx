@@ -10,7 +10,8 @@ export const useLenis = () => useContext(LenisContext);
 
 /**
  * One Lenis instance driven by GSAP's ticker so ScrollTrigger and smooth scroll share a clock.
- * Disabled entirely for prefers-reduced-motion (native scrolling, same ScrollTriggers).
+ * Disabled entirely for prefers-reduced-motion and lite mode (native scrolling, same ScrollTriggers):
+ * interpolating scroll on a slow, software-rendered device feels laggy rather than smooth.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
@@ -36,15 +37,44 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       setLenis(null);
     };
 
-    if (!reduce.matches) start();
-    const onChange = () => (reduce.matches ? stop() : start());
+    const html = document.documentElement;
+    if (!reduce.matches && !html.classList.contains("lite")) start();
+    const onChange = () => (reduce.matches || html.classList.contains("lite") ? stop() : start());
     reduce.addEventListener("change", onChange);
+
+    // Frame-rate probe: a device that can't hold ~30fps while idle switches to lite mode for good.
+    let probe = 0;
+    const probeTimer = window.setTimeout(() => {
+      if (html.classList.contains("lite") || reduce.matches) return;
+      const frames: number[] = [];
+      let last = performance.now();
+      const step = (t: number) => {
+        frames.push(t - last);
+        last = t;
+        if (frames.length < 60) {
+          probe = requestAnimationFrame(step);
+          return;
+        }
+        const median = frames.sort((a, b) => a - b)[30];
+        if (median > 34) {
+          html.classList.add("lite");
+          try {
+            localStorage.setItem("ar-lite", "1");
+          } catch {}
+          stop();
+          ScrollTrigger.refresh();
+        }
+      };
+      probe = requestAnimationFrame(step);
+    }, 2500);
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
     document.fonts?.ready.then(refresh).catch(() => {});
 
     return () => {
+      window.clearTimeout(probeTimer);
+      cancelAnimationFrame(probe);
       reduce.removeEventListener("change", onChange);
       window.removeEventListener("load", refresh);
       stop();

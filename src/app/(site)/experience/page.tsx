@@ -8,7 +8,7 @@ import { metaFor } from "@/lib/page-meta";
 export function generateMetadata() {
   return metaFor(
     "Abdul Rafay Experience",
-    "Professional experience of Abdul Rafay (Rafay Dev), a Full-Stack Web Developer in Karachi — roles, responsibilities and technical focus areas from his CV.",
+    "Professional experience of Abdul Rafay (Rafay Dev), a Full-Stack MERN & AI Developer in Karachi — roles, responsibilities and technical focus areas from his CV.",
     "/experience",
   );
 }

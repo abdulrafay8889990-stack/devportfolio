@@ -19,8 +19,8 @@ const sizes = {
 } as const;
 
 const variants: Record<Variant, string> = {
-  primary: "bg-gradient-primary text-white shadow-[0_14px_34px_-16px_rgba(20,20,23,0.68)] hover:shadow-[0_18px_38px_-16px_rgba(82,82,91,0.54)]",
-  plum: "bg-gradient-primary text-white shadow-[0_14px_34px_-16px_rgba(20,20,23,0.68)] hover:shadow-[0_18px_38px_-16px_rgba(82,82,91,0.54)]",
+  primary: "bg-gradient-primary text-white shadow-[0_14px_34px_-16px_rgba(20,20,23,0.68)] hover:shadow-[0_18px_38px_-16px_color-mix(in_srgb,var(--color-plum-700)_54%,transparent)]",
+  plum: "bg-gradient-primary text-white shadow-[0_14px_34px_-16px_rgba(20,20,23,0.68)] hover:shadow-[0_18px_38px_-16px_color-mix(in_srgb,var(--color-plum-700)_54%,transparent)]",
   light: "bg-white text-ink shadow-[0_10px_30px_-14px_rgba(0,0,0,0.5)] hover:bg-offwhite",
   "ghost-dark": "border border-white/15 text-white hover:border-white/30 hover:bg-white/[0.06]",
   "ghost-light": "border border-purple-500/45 bg-white text-ink hover:border-purple-500 hover:bg-mist",

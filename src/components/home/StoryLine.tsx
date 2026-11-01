@@ -84,12 +84,12 @@ export function StoryLine({ children }: { children: ReactNode }) {
       {geo ? (
         <div aria-hidden className="pointer-events-none absolute top-0 left-[max(8px,calc((100vw-1360px)/2-24px))] z-20 hidden w-12 min-[1440px]:block" style={{ height: geo.h }}>
           <svg width="48" height={geo.h} viewBox={`0 0 48 ${geo.h}`} fill="none" className="absolute inset-0 overflow-visible">
-            <path d={geo.d} stroke="#e4e4e7" strokeWidth="1.25" />
-            <path data-story-active d={geo.d} stroke="#52525b" strokeWidth="1.75" strokeLinecap="round" />
+            <path d={geo.d} className="stroke-haze" strokeWidth="1.25" />
+            <path data-story-active d={geo.d} className="stroke-plum-700" strokeWidth="1.75" strokeLinecap="round" />
           </svg>
           {geo.nodes.map((n) => (
             <div key={n.label} data-story-dot className="group/dot absolute left-6 -translate-x-1/2 -translate-y-1/2" style={{ top: n.y }}>
-              <span className="block size-3 rounded-full border border-[#dadade] bg-white transition-all duration-500 group-data-[on=true]/dot:scale-125 group-data-[on=true]/dot:border-purple-500 group-data-[on=true]/dot:bg-purple-500 group-data-[on=true]/dot:shadow-[0_0_0_6px_rgba(82,82,91,0.15)]" />
+              <span className="block size-3 rounded-full border border-haze bg-white transition-all duration-500 group-data-[on=true]/dot:scale-125 group-data-[on=true]/dot:border-purple-500 group-data-[on=true]/dot:bg-purple-500 group-data-[on=true]/dot:shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-plum-700)_15%,transparent)]" />
               <span className="label absolute top-[calc(100%+10px)] left-1/2 -translate-x-1/2 rotate-180 text-[10px] whitespace-nowrap [writing-mode:vertical-rl] text-muted transition-colors duration-500 group-data-[on=true]/dot:text-plum-700">
                 {n.label}
               </span>

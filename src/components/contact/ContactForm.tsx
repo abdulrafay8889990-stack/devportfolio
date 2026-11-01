@@ -23,7 +23,7 @@ function validate(v: Values): Errors {
 
 const fieldBase =
   "peer w-full rounded-2xl border bg-white px-4 pt-6 pb-2.5 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder-transparent " +
-  "focus:border-purple-500 focus:shadow-[0_0_0_4px_rgba(82,82,91,0.14)]";
+  "focus:border-purple-500 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-purple-500)_14%,transparent)]";
 
 function Field({
   id,
@@ -162,7 +162,7 @@ export function ContactForm({ onStatus }: { onStatus?: (s: FormStatus) => void }
             transition={{ duration: 0.5, ease }}
             className="flex min-h-[520px] flex-col items-start justify-center rounded-[28px] bg-white p-8 outline-none sm:p-12"
           >
-            <span className="grid size-14 place-items-center rounded-2xl bg-gradient-primary text-white shadow-[0_20px_40px_-15px_rgba(51,51,56,0.8)]">
+            <span className="grid size-14 place-items-center rounded-2xl bg-gradient-primary text-white shadow-[0_20px_40px_-15px_color-mix(in_srgb,var(--color-plum-700)_80%,transparent)]">
               <Check aria-hidden className="size-6" strokeWidth={2.5} />
             </span>
             <h2 className="mt-8 text-[clamp(2rem,4vw,3rem)] leading-none font-semibold tracking-[-0.04em] text-ink">Message received.</h2>

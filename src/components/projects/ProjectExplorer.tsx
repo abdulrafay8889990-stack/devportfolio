@@ -14,6 +14,9 @@ import { TransitionLink } from "@/components/layout/TransitionLink";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+const externalLink =
+  "inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-purple-500/35 bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-purple-500 hover:text-plum-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500";
+
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-purple-500/20 bg-white text-ink transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-purple-500/55 hover:shadow-[0_40px_80px_-50px_rgba(20,20,23,0.38)]">
@@ -42,19 +45,35 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               {project.name}
             </TransitionLink>
           </h2>
-          <p className="mt-1.5 text-muted-dark">{project.type}</p>
+          <p className="mt-1.5 text-sm font-medium text-plum-700">{project.type}</p>
+          {project.overview ? <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-muted-dark">{project.overview}</p> : null}
+          {project.stack.length ? (
+            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technology stack">
+              {project.stack.map((t) => (
+                <li key={t} className="rounded-full border border-[rgba(20,20,23,0.14)] px-2.5 py-0.5 text-xs text-ink">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
-        {project.liveUrl ? (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-purple-500/35 bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-purple-500 hover:text-plum-700"
-        >
-          Live Preview
-          <ArrowUpRight aria-hidden className="size-4" />
-          <span className="sr-only">(opens {project.name} in a new tab)</span>
-        </a>
+        {project.liveUrl || project.github ? (
+          <div className="flex flex-wrap gap-2">
+            {project.liveUrl ? (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={externalLink}>
+                Live Demo
+                <ArrowUpRight aria-hidden className="size-4" />
+                <span className="sr-only">(opens {project.name} in a new tab)</span>
+              </a>
+            ) : null}
+            {project.github ? (
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className={externalLink}>
+                GitHub
+                <ArrowUpRight aria-hidden className="size-4" />
+                <span className="sr-only">(opens the {project.name} repository in a new tab)</span>
+              </a>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </article>

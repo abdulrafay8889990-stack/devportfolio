@@ -94,7 +94,7 @@ export function ExperienceTimeline({ expanded = false }: { expanded?: boolean })
               data-tl-node
               aria-hidden
               className={`absolute top-8 left-0 grid size-[31px] place-items-center rounded-full border-4 border-offwhite lg:left-1/2 lg:-translate-x-1/2 ${
-                role.current ? "bg-purple-500 shadow-[0_0_0_6px_rgba(82,82,91,0.18),0_0_30px_rgba(82,82,91,0.6)]" : "bg-[#d6d6d9] text-white"
+                role.current ? "bg-purple-500 shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-plum-700)_18%,transparent),0_0_30px_color-mix(in_srgb,var(--color-plum-700)_60%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-lavender-300)_40%,white)] text-white"
               }`}
             >
               {role.current ? <span className="size-2 rounded-full bg-white" /> : <Check className="size-3.5" strokeWidth={3} />}

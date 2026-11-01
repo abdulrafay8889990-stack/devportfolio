@@ -85,15 +85,15 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="on-dark fixed inset-0 z-[60] flex min-h-[100svh] flex-col overflow-x-hidden overflow-y-auto bg-[#0a0a0b] text-white lg:hidden"
+          className="on-dark fixed inset-0 z-[60] flex min-h-[100svh] flex-col overflow-x-hidden overflow-y-auto bg-plum-900 text-white lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.25 } }}
           transition={{ duration: 0.35, ease }}
         >
           <div aria-hidden className="pointer-events-none absolute inset-0 grid-lines-dark opacity-60" />
-          <div aria-hidden className="pointer-events-none absolute -top-[30%] -right-[28%] size-[78vw] min-h-[520px] min-w-[520px] rounded-full bg-[#52525b]/25 blur-[120px]" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-[25%] -left-[35%] size-[72vw] min-h-[460px] min-w-[460px] rounded-full bg-[#26262b]/45 blur-[120px]" />
+          <div aria-hidden className="pointer-events-none absolute -top-[30%] -right-[28%] size-[78vw] min-h-[520px] min-w-[520px] rounded-full bg-[color-mix(in_srgb,var(--color-plum-700)_17%,var(--color-lavender-300)_8%)] blur-[120px]" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-[25%] -left-[35%] size-[72vw] min-h-[460px] min-w-[460px] rounded-full bg-plum-700/45 blur-[120px]" />
 
           <div className="relative flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-8">
             <span className="flex items-center gap-3">
@@ -147,7 +147,7 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white/75 [--icon-bg:#19191c] transition-colors hover:border-lavender-300/60 hover:text-lavender-300"
+                    className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white/75 [--icon-bg:var(--color-card-dark)] transition-colors hover:border-lavender-300/60 hover:text-lavender-300"
                   >
                     <SocialIcon platform={s.platform} className="size-[18px]" />
                     <span className="sr-only">{s.label}</span>

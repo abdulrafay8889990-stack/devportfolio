@@ -54,7 +54,7 @@ export function Navbar() {
             compact
               ? "max-w-[1120px] border-purple-500/20 bg-white/94 shadow-[0_18px_50px_-24px_rgba(20,20,23,0.24)]"
               : darkTop
-                ? "max-w-[1320px] border-white/12 bg-[#0a0a0b]/72 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.55)]"
+                ? "max-w-[1320px] border-white/12 bg-plum-900/72 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.55)]"
                 : "max-w-[1320px] border-purple-500/10 bg-white/78"
           } ${shrink ? "py-2 pr-2 pl-3" : compact ? "py-2.5 pr-2.5 pl-3.5" : "py-3 pr-3 pl-4 lg:py-3.5"}`}
           style={{ backdropFilter: "blur(12px) saturate(140%)", WebkitBackdropFilter: "blur(12px) saturate(140%)" }}
@@ -75,14 +75,14 @@ export function Navbar() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={`relative block rounded-full px-4 py-2 text-[14px] transition-colors duration-200 ${
-                      active ? "font-medium text-purple-500" : darkTop ? "text-white/65 hover:text-white" : "text-ink/65 hover:text-ink"
+                      active ? `font-medium ${darkTop ? "text-white" : "text-purple-500"}` : darkTop ? "text-white/65 hover:text-white" : "text-ink/65 hover:text-ink"
                     }`}
                   >
                     {item.label}
                     {active ? (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent"
+                        className={`absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full ${darkTop ? "bg-white" : "bg-accent"}`}
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     ) : null}

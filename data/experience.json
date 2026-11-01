@@ -57,6 +57,14 @@
       "body": "Database-driven application development using ASP.NET/.NET, SQL, MySQL, MongoDB, and API-connected services."
     },
     {
+      "title": "AI Integration",
+      "body": "AI-powered features and workflow automation using the OpenAI API, with Python services built in FastAPI and Flask."
+    },
+    {
+      "title": "Deployment & Hosting",
+      "body": "Shipping and maintaining live apps on Vercel, Railway, Render and DigitalOcean, plus cPanel hosting on Hostinger, Namecheap and GoDaddy."
+    },
+    {
       "title": "CMS and E-Commerce",
       "body": "Website development, customization, and maintenance using Shopify and WordPress."
     }

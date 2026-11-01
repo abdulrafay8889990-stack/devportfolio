@@ -44,7 +44,7 @@ export function PageHero({
       <div
         data-ph-glow
         aria-hidden
-        className="absolute -top-[20%] right-[-10%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(140,140,150,0.15),transparent_65%)]"
+        className="absolute -top-[20%] right-[-10%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-lavender-300)_13%,transparent),transparent_65%)]"
       />
       <div data-ph-inner className="container-x relative pt-40 pb-20 lg:pt-52 lg:pb-28">
         <div data-ph-fade data-intro className="mb-8">

@@ -10,7 +10,7 @@ import { useGsapContext } from "@/lib/motion/hooks";
 /** Final CTA — scattered purple light gathers into the AR mark as the panel scrolls in. */
 export function CTASection({
   title = ["Have an idea?", "Let’s build it."],
-  body = "Available for web applications, frontend experiences, backend systems and business-focused digital products.",
+  body = "Available for freelance projects and full-time remote roles — full-stack web apps, AI-powered features, SaaS products and MVPs.",
 }: {
   title?: string[];
   body?: string;
@@ -61,10 +61,10 @@ export function CTASection({
           </div>
           <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[220px] sm:max-w-[300px] lg:col-span-5 lg:max-w-[380px]">
             {[
-              { x: -220, y: -160, c: "rgba(82,82,91,0.68)" },
-              { x: 200, y: -140, c: "rgba(236,236,238,0.56)" },
-              { x: -160, y: 200, c: "rgba(90,90,96,0.78)" },
-              { x: 230, y: 180, c: "rgba(51,51,56,0.86)" },
+              { x: -220, y: -160, c: "color-mix(in srgb,var(--color-plum-700) 46%,var(--color-lavender-300) 22%)" },
+              { x: 200, y: -140, c: "color-mix(in srgb, var(--color-haze) 56%, transparent)" },
+              { x: -160, y: 200, c: "color-mix(in srgb, var(--color-plum-700) 48%, var(--color-lavender-300) 30%)" },
+              { x: 230, y: 180, c: "color-mix(in srgb, var(--color-plum-700) 86%, transparent)" },
             ].map((l, i) => (
               <span
                 key={i}
@@ -75,10 +75,10 @@ export function CTASection({
                 style={{ background: `radial-gradient(circle, ${l.c}, transparent 65%)` }}
               />
             ))}
-            <div data-cta-core className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgba(161,161,170,0.46),rgba(82,82,91,0.2)_60%,transparent_75%)]" />
+            <div data-cta-core className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-lavender-300)_46%,transparent),color-mix(in_srgb,var(--color-plum-700)_14%,var(--color-lavender-300)_6%)_60%,transparent_75%)]" />
             <div className="absolute inset-[22%] grid place-items-center rounded-[36%] border border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_40px_80px_-30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
               <span data-cta-mark className="block w-[58%] text-white">
-                <ARMark title="" className="h-auto w-full drop-shadow-[0_0_24px_rgba(82,82,91,0.72)]" />
+                <ARMark title="" className="h-auto w-full drop-shadow-[0_0_24px_color-mix(in_srgb,var(--color-plum-700)_49%,var(--color-lavender-300)_23%)]" />
               </span>
             </div>
           </div>

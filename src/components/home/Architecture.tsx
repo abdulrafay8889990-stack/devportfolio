@@ -37,7 +37,7 @@ export function Architecture() {
   });
 
   return (
-    <section ref={root} aria-labelledby="arch-title" className="relative z-10 overflow-hidden bg-white py-24 lg:py-36">
+    <section ref={root} aria-labelledby="arch-title" className="relative z-10 overflow-hidden bg-white py-20 lg:py-28">
       <div aria-hidden className="absolute inset-0 grid-lines-light [mask-image:radial-gradient(ellipse_at_70%_50%,black,transparent_70%)]" />
       <div className="container-x relative grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6">
@@ -74,10 +74,10 @@ export function Architecture() {
                   {i < layers.length - 1 ? (
                     <li aria-hidden className="relative flex h-14 items-center pl-10">
                       <svg width="2" height="56" viewBox="0 0 2 56" className="absolute top-0 left-[39px]">
-                        <line x1="1" y1="0" x2="1" y2="56" stroke="#e4e4e7" strokeWidth="2" />
-                        <line data-arch-link x1="1" y1="0" x2="1" y2="56" stroke="#52525b" strokeWidth="2" strokeLinecap="round" />
+                        <line x1="1" y1="0" x2="1" y2="56" className="stroke-haze" strokeWidth="2" />
+                        <line data-arch-link x1="1" y1="0" x2="1" y2="56" className="stroke-plum-700" strokeWidth="2" strokeLinecap="round" />
                       </svg>
-                      <span data-arch-pulse className="absolute top-0 left-[36px] size-2 rounded-full bg-purple-500 opacity-0 shadow-[0_0_12px_rgba(82,82,91,0.9)]" />
+                      <span data-arch-pulse className="absolute top-0 left-[36px] size-2 rounded-full bg-purple-500 opacity-0 shadow-[0_0_12px_color-mix(in_srgb,var(--color-plum-700)_90%,transparent)]" />
                       {l.note ? <span className="label ml-6 text-[10px] text-muted">{l.note}</span> : null}
                     </li>
                   ) : null}

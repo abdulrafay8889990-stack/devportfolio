@@ -56,7 +56,7 @@ export function pageMetadata({
       description,
       siteName: "Rafay Dev",
       locale: "en_PK",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} — Full-Stack Web Developer` }],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${name} — Full-Stack MERN & AI Developer` }],
     },
     twitter: { card: "summary_large_image", title: full, description, images: ["/twitter-image"] },
   };
@@ -106,7 +106,7 @@ export function personJsonLd({ profile, experience, education, skills }: SiteCon
     sameAs: identityProfiles,
     ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
     alumniOf: education.items.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
-    knowsAbout: skills.groups.flatMap((g) => g.skills.map((s) => s.name)).slice(0, 30),
+    knowsAbout: skills.groups.flatMap((g) => g.skills.map((s) => s.name)).slice(0, 50),
   };
 }
 
@@ -132,7 +132,7 @@ export function profilePageJsonLd(name: string) {
     "@id": `${SITE_URL}/about#profile`,
     url: `${SITE_URL}/about`,
     name: `About ${name} — Rafay Dev`,
-    description: `Professional profile of ${name}, also known as Rafay Dev, a Full-Stack Web Developer in Karachi, Pakistan.`,
+    description: `Professional profile of ${name}, also known as Rafay Dev, a Full-Stack MERN & AI Developer in Karachi, Pakistan.`,
     mainEntity: { "@id": `${SITE_URL}/#person` },
     isPartOf: { "@id": `${SITE_URL}/#website` },
     inLanguage: "en-PK",

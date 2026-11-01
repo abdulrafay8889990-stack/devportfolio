@@ -67,6 +67,12 @@
           "marquee": true
         },
         {
+          "name": "Next.js",
+          "mono": "NX",
+          "icon": "nextdotjs",
+          "marquee": true
+        },
+        {
           "name": "AngularJS",
           "mono": "Ng",
           "icon": "",
@@ -128,6 +134,24 @@
           "marquee": true
         },
         {
+          "name": "Nest.js",
+          "mono": "NS",
+          "icon": "nestjs",
+          "marquee": true
+        },
+        {
+          "name": "FastAPI",
+          "mono": "FA",
+          "icon": "fastapi",
+          "marquee": true
+        },
+        {
+          "name": "Flask",
+          "mono": "FL",
+          "icon": "flask",
+          "marquee": true
+        },
+        {
           "name": "PHP",
           "mono": "PHP",
           "icon": "php",
@@ -150,6 +174,49 @@
           "mono": "API",
           "icon": "",
           "marquee": false
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI & Python",
+      "blurb": "Python services, AI APIs and the AI coding tools I build with.",
+      "skills": [
+        {
+          "name": "Python",
+          "mono": "PY",
+          "icon": "python",
+          "marquee": true
+        },
+        {
+          "name": "OpenAI",
+          "mono": "AI",
+          "icon": "",
+          "marquee": true
+        },
+        {
+          "name": "Cursor",
+          "mono": "CU",
+          "icon": "cursor",
+          "marquee": true
+        },
+        {
+          "name": "Codex",
+          "mono": "CX",
+          "icon": "",
+          "marquee": true
+        },
+        {
+          "name": "Claude",
+          "mono": "CL",
+          "icon": "claude",
+          "marquee": true
+        },
+        {
+          "name": "Antigravity",
+          "mono": "AG",
+          "icon": "",
+          "marquee": true
         }
       ]
     },
@@ -181,6 +248,12 @@
           "mono": "Fb",
           "icon": "firebase",
           "marquee": true
+        },
+        {
+          "name": "Prisma",
+          "mono": "PR",
+          "icon": "prisma",
+          "marquee": true
         }
       ]
     },
@@ -200,6 +273,61 @@
           "mono": "WP",
           "icon": "wordpress",
           "marquee": true
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "title": "Deployment & Hosting",
+      "blurb": "Where the apps go live — cloud platforms and managed hosting.",
+      "skills": [
+        {
+          "name": "Vercel",
+          "mono": "VC",
+          "icon": "vercel",
+          "marquee": true
+        },
+        {
+          "name": "Railway",
+          "mono": "RW",
+          "icon": "railway",
+          "marquee": true
+        },
+        {
+          "name": "Render",
+          "mono": "RN",
+          "icon": "render",
+          "marquee": true
+        },
+        {
+          "name": "DigitalOcean",
+          "mono": "DO",
+          "icon": "digitalocean",
+          "marquee": true
+        },
+        {
+          "name": "Hostinger",
+          "mono": "HS",
+          "icon": "hostinger",
+          "marquee": false
+        },
+        {
+          "name": "Namecheap",
+          "mono": "NC",
+          "icon": "namecheap",
+          "marquee": false
+        },
+        {
+          "name": "GoDaddy",
+          "mono": "GD",
+          "icon": "godaddy",
+          "marquee": false
+        },
+        {
+          "name": "cPanel",
+          "mono": "CP",
+          "icon": "cpanel",
+          "marquee": false
         }
       ]
     },

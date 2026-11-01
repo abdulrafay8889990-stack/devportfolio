@@ -12,6 +12,7 @@
     "assets:projects": "node scripts/capture-projects.mjs",
     "assets:project-placeholders": "node scripts/generate-project-placeholders.mjs",
     "assets:icons": "node scripts/generate-icons.mjs",
+    "assets:resume": "node scripts/generate-resume.mjs",
     "smoke": "node scripts/smoke.mjs",
     "perf:nav": "node scripts/navtime.mjs",
     "vercel:env": "node scripts/vercel-env.mjs",

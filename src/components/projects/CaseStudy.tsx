@@ -88,7 +88,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
 
       {/* Hero */}
       <section className="on-dark relative z-10 bg-ink pb-0 text-white">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(82,82,91,0.3),transparent_34%),linear-gradient(155deg,#0a0a0b_0%,#161619_58%,#0a0a0b_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,color-mix(in_srgb,var(--color-plum-700)_20%,var(--color-lavender-300)_10%),transparent_34%),linear-gradient(155deg,var(--color-plum-900)_0%,var(--color-card-dark)_58%,var(--color-plum-900)_100%)]" />
         <div aria-hidden className="absolute inset-0 grid-lines-dark opacity-40 [mask-image:linear-gradient(180deg,black,transparent_90%)]" />
         <div className="container-x relative pt-36 lg:pt-44">
           <div data-cs-fade data-intro>
@@ -275,7 +275,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       >
         <div aria-hidden className="absolute inset-0 opacity-30 transition-opacity duration-500 group-hover:opacity-45">
           <ProjectPicture image={next.images.desktop} alt="" sizes="100vw" className="h-full w-full object-cover object-top blur-[2px] grayscale" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0a0a0b_20%,rgba(20,20,23,0.76))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-plum-900)_20%,color-mix(in_srgb,var(--color-plum-900)_76%,transparent))]" />
         </div>
         <div className="container-x relative flex flex-col gap-6 py-24 sm:flex-row sm:items-end sm:justify-between lg:py-32">
           <div>

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { AR_MARK_PATHS } from "@/components/ui/ARMark";
 
-export const alt = "Abdul Rafay — Full-Stack Web Developer";
+export const alt = "Abdul Rafay — Full-Stack MERN & AI Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
             PORTFOLIO
           </div>
           <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -5, lineHeight: 1, marginTop: 28 }}>Abdul Rafay</div>
-          <div style={{ fontSize: 40, color: "rgba(255,255,255,0.7)", marginTop: 18 }}>Full-Stack Web Developer</div>
+          <div style={{ fontSize: 40, color: "rgba(255,255,255,0.7)", marginTop: 18 }}>Full-Stack MERN & AI Developer</div>
         </div>
         <div
           style={{

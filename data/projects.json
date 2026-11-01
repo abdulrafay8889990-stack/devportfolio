@@ -1,6 +1,113 @@
 {
   "projects": [
     {
+      "slug": "lead-scraper-bulk-email-sender",
+      "name": "Lead Scraper & Bulk Email Sender",
+      "type": "Desktop lead generation and email outreach tool",
+      "category": "Automation",
+      "liveUrl": "",
+      "tone": "dark",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/lead-scraper-bulk-email-sender/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "gallery": [
+        {
+          "src": "/projects/lead-scraper-bulk-email-sender/gallery-01",
+          "width": 1600,
+          "height": 850,
+          "caption": "Lead Scraper — source, filters, enrichment and live results",
+          "kind": "screen"
+        },
+        {
+          "src": "/projects/lead-scraper-bulk-email-sender/gallery-02",
+          "width": 1600,
+          "height": 850,
+          "caption": "Email Campaign — recipients, personalised message and batch sender",
+          "kind": "screen"
+        }
+      ],
+      "year": "2026",
+      "role": "",
+      "stack": [
+        "Python",
+        "Browser automation",
+        "SMTP",
+        "CSV / Excel export"
+      ],
+      "github": "",
+      "overview": "A desktop app that finds business leads on Google Maps and Google Search, enriches them with emails from their websites, and sends personalised bulk email campaigns from the same workspace.",
+      "problem": "Finding local businesses to pitch — and then emailing them one by one — is slow, repetitive work spread across several tools. This app turns it into one guided workflow: scrape, filter, enrich, export and send.",
+      "objectives": [
+        "Collect local business leads by keyword and area without manual copy-paste",
+        "Keep only useful leads — no real website, with a phone number, not already contacted",
+        "Enrich leads with emails and export them in a format a sales team can use",
+        "Send personalised outreach in safe batches from the same tool"
+      ],
+      "approach": "A Python desktop app built as a visual pipeline: Source → Filters → Enrich & Output → Results. Browser automation drives Google Maps or Google Search for every keyword × location pair, each lead passes the filters, business websites are visited to find emails, and results stream into a live table with a running log. A second workspace turns those leads into an email campaign sent through the user's own SMTP server.",
+      "features": [
+        "Scrapes Google Maps and Google Search by keyword and location, with many areas per run",
+        "Filters for businesses with no real website, leads with a phone number, and skips leads from earlier runs",
+        "Finds emails on business websites and can keep only leads with an email",
+        "Exports results to CSV and XLSX, splitting Excel files every N leads (up to 50,000 leads)",
+        "Bulk email campaigns with personalisation tags, rich-text editor, unsubscribe footer, preview and test email",
+        "Batch sending engine with per-batch size, batch pause and per-email delay, plus pause and stop",
+        "Attachments, SMTP settings, campaign history and live progress — sent, failed, remaining and time left",
+        "Scraped leads go straight into an email campaign; live log and optional headless browser mode"
+      ],
+      "challenges": "One Google Maps search only returns about 120 places, search engines can show CAPTCHAs during long runs, the same businesses keep reappearing across runs, and sending hundreds of emails at once risks being throttled by the mail server.",
+      "solution": "Runs are split into many keyword × area searches so lead volume scales past the 120-place limit. The browser can stay visible so a CAPTCHA can be solved by hand, and a lead memory skips businesses already collected in earlier runs. The batch sender controls emails per batch, the pause between batches and the delay between emails, and every message carries an unsubscribe note.",
+      "outcome": "One tool now covers the whole outreach loop — finding businesses, filtering and enriching them, exporting the list and sending the first personalised email — instead of several separate scripts and spreadsheets."
+    },
+    {
+      "slug": "yelp-lead-scraper",
+      "name": "Yelp Lead Scraper",
+      "type": "Business lead scraper for Yelp",
+      "category": "Automation",
+      "liveUrl": "",
+      "tone": "dark",
+      "featured": false,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/yelp-lead-scraper/desktop",
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "gallery": [],
+      "year": "2026",
+      "role": "",
+      "stack": [
+        "Python",
+        "Browser automation"
+      ],
+      "github": "",
+      "overview": "A Python lead scraper that turns Yelp business listings into a clean lead list — searching by business category and location, collecting each business's details and exporting them for outreach.",
+      "problem": "Yelp lists thousands of local businesses with ratings, phone numbers and websites, but copying them by hand into a spreadsheet is slow and error-prone.",
+      "objectives": [
+        "Search listings by business category and location",
+        "Collect each business's key contact and listing details automatically",
+        "Remove duplicates and export a ready-to-use lead list"
+      ],
+      "approach": "Browser automation walks through the search result pages for a category and location, opens each listing and reads its public details, then cleans and de-duplicates the results before export.",
+      "features": [
+        "Search by business category and location across multiple result pages",
+        "Collects business name, rating, review count, phone, website, category and address",
+        "Filters for leads with a phone number and businesses without a website",
+        "Skips duplicates and leads collected in earlier runs",
+        "Exports the lead list to CSV and Excel"
+      ],
+      "challenges": "",
+      "solution": "",
+      "outcome": "Turns a long manual research task into a repeatable run that produces an outreach-ready lead list."
+    },
+    {
       "slug": "rainbow-flora-uae",
       "name": "Rainbow Flora UAE",
       "type": "Floral e-commerce website",

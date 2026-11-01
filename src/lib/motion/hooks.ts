@@ -13,6 +13,9 @@ function subscribeMQ(query: string, cb: (matches: boolean) => void) {
   return () => mql.removeEventListener("change", handler);
 }
 
+/** True when the device paints in software or runs slowly (html.lite, set by the boot script / SmoothScroll). */
+export const isLite = () => typeof document !== "undefined" && document.documentElement.classList.contains("lite");
+
 /** True when the user asked the OS for reduced motion. SSR-safe (false on the server). */
 export function useReducedMotion() {
   const [reduce, setReduce] = useState(false);
@@ -152,6 +155,9 @@ export function useProjectReveal(scope: RefObject<HTMLElement | null>, deps: Dep
     ({ motion, mobile }) => {
       const root = scope.current;
       if (!root || !motion) return;
+      // Scroll-scrubbed tilt/zoom re-paints large panels every frame — skipped on slow devices.
+      // Phones get a flatter version (scale only, no perspective tilt).
+      const scrubbed = !isLite();
       gsap.utils.toArray<HTMLElement>("[data-project]", root).forEach((card) => {
         const media = card.querySelector<HTMLElement>("[data-project-media]");
         const image = card.querySelector<HTMLElement>("[data-project-img]");
@@ -159,14 +165,14 @@ export function useProjectReveal(scope: RefObject<HTMLElement | null>, deps: Dep
         const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: "top 82%", once: true } });
         if (media) tl.fromTo(media, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.95 });
         if (text.length) tl.fromTo(text, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.6 }, "-=0.45");
-        if (!mobile) {
+        if (scrubbed) {
           gsap.fromTo(
             card,
-            { scale: 0.93, rotateX: 6, transformPerspective: 1200, transformOrigin: "50% 100%" },
-            { scale: 1, rotateX: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top 55%", scrub: 0.5 } },
+            mobile ? { scale: 0.94, transformOrigin: "50% 100%" } : { scale: 0.93, rotateX: 6, transformPerspective: 1200, transformOrigin: "50% 100%" },
+            { scale: 1, rotateX: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: mobile ? "top 70%" : "top 55%", scrub: 0.5 } },
           );
         }
-        if (image && !mobile) {
+        if (image && scrubbed) {
           gsap.fromTo(
             image,
             { scale: 1.06 },

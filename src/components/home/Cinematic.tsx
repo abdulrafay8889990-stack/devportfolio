@@ -23,6 +23,7 @@ function NetworkCanvas({ reveal }: { reveal: React.RefObject<number> }) {
     const small = window.innerWidth < 768;
     const count = small ? 16 : 42;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const tint = getComputedStyle(c).getPropertyValue("--color-lavender-300").trim() || "#a1a1aa";
     let w = 0;
     let h = 0;
     let pts: P[] = [];
@@ -55,6 +56,8 @@ function NetworkCanvas({ reveal }: { reveal: React.RefObject<number> }) {
         }
       }
       ctx.lineWidth = 1;
+      ctx.strokeStyle = tint;
+      ctx.fillStyle = tint;
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const a = pts[i];
@@ -63,7 +66,7 @@ function NetworkCanvas({ reveal }: { reveal: React.RefObject<number> }) {
           if (d > maxDist) continue;
           const alpha = (1 - d / maxDist) * 0.5 * k;
           if (alpha < 0.01) continue;
-          ctx.strokeStyle = `rgba(161,161,170,${alpha})`;
+          ctx.globalAlpha = alpha;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -71,11 +74,12 @@ function NetworkCanvas({ reveal }: { reveal: React.RefObject<number> }) {
         }
       }
       for (const p of pts) {
-        ctx.fillStyle = `rgba(161,161,170,${0.35 + 0.5 * k})`;
+        ctx.globalAlpha = 0.35 + 0.5 * k;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
       if (running) raf = requestAnimationFrame(draw);
     };
 
@@ -125,9 +129,9 @@ export function Cinematic() {
 
   return (
     <section ref={root} aria-labelledby="cine-title" className="on-dark relative z-10 overflow-hidden bg-ink text-white">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(51,51,56,0.45),transparent_60%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,color-mix(in_srgb,var(--color-plum-700)_45%,transparent),transparent_60%)]" />
       <NetworkCanvas reveal={reveal} />
-      <div className="container-x relative flex min-h-[90svh] flex-col items-center justify-center py-32 text-center">
+      <div className="container-x relative flex min-h-[70svh] flex-col items-center justify-center py-24 text-center">
         <p className="label mb-10 text-lavender-300">A note on the work</p>
         <MaskHeading
           id="cine-title"

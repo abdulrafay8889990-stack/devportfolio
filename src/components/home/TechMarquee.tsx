@@ -58,7 +58,7 @@ export function TechMarquee() {
               className="group/chip flex shrink-0 items-center gap-3 rounded-full border border-[rgba(20,20,23,0.08)] bg-offwhite px-5 py-3 text-muted-dark transition-colors duration-300 hover:bg-white"
               style={brandHex(s) ? { ["--brand" as string]: brandHex(s) } : undefined}
             >
-              <span className="transition-colors duration-300 group-hover/chip:text-[var(--brand,#333338)]">
+              <span className="transition-colors duration-300 group-hover/chip:text-[var(--brand,var(--color-plum-700))]">
                 <TechMark skill={s} className="size-[18px]" />
               </span>
               <span className="text-[15px] font-medium text-ink">{s.name}</span>

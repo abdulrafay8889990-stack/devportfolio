@@ -57,7 +57,7 @@ export function StackMerge() {
             <div
               data-merge-glow
               aria-hidden
-              className="absolute top-1/2 left-1/2 h-[60%] w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(82,82,91,0.55),transparent_70%)]"
+              className="absolute top-1/2 left-1/2 h-[60%] w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,color-mix(in_srgb,var(--color-plum-700)_55%,transparent),transparent_70%)]"
             />
           </div>
           <div data-merge-right>
@@ -72,9 +72,9 @@ export function StackMerge() {
           </div>
         </div>
         <div data-merge-result className="mt-14 text-center">
-          <p className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-[clamp(1.1rem,2vw,1.5rem)] font-semibold tracking-[-0.02em] text-white shadow-[0_20px_60px_-20px_rgba(51,51,56,0.9)]">
-            <span aria-hidden className="size-2 rounded-full bg-purple-500 shadow-[0_0_12px_rgba(82,82,91,1)]" />
-            Full-Stack Development
+          <p className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-[clamp(1.1rem,2vw,1.5rem)] font-semibold tracking-[-0.02em] text-white shadow-[0_20px_60px_-20px_color-mix(in_srgb,var(--color-plum-700)_90%,transparent)]">
+            <span aria-hidden className="size-2 rounded-full bg-purple-500 shadow-[0_0_12px_color-mix(in_srgb,var(--color-plum-700)_68%,var(--color-lavender-300))]" />
+            Full-Stack MERN &amp; AI Development
           </p>
         </div>
       </div>

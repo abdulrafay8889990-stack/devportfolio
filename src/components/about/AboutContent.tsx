@@ -1,9 +1,9 @@
 "use client";
 
+import { Briefcase, GraduationCap } from "lucide-react";
 import { useRef } from "react";
 import { useContent } from "@/components/ContentProvider";
 import { Portrait, ProfileStats } from "@/components/home/AboutSnapshot";
-import { EducationCard } from "@/components/home/Education";
 import { SectionHeading, Eyebrow } from "@/components/ui/SectionHeading";
 import { TechMark } from "@/components/ui/Icons";
 import { LinkButton } from "@/components/ui/Button";
@@ -67,7 +67,7 @@ export function AboutContent() {
 
       {/* Frontend + Backend */}
       <section aria-labelledby="fb-title" className="on-dark relative z-10 overflow-hidden bg-ink py-24 text-white lg:py-36">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(51,51,56,0.5),transparent_60%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--color-plum-700)_50%,transparent),transparent_60%)]" />
         <div className="container-x relative">
           <SectionHeading id="fb-title" tone="dark" eyebrow="Frontend + Backend" lines={["Two halves,", "one product."]} align="split" intro="The tools I use on each side of the request." />
           <div className="mt-16 grid gap-4 lg:grid-cols-3">
@@ -125,9 +125,12 @@ export function AboutContent() {
             ) : null}
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <ol className="divide-y divide-[rgba(20,20,23,0.1)] border-y border-[rgba(20,20,23,0.1)]">
+            <p data-reveal className="label flex items-center gap-2 text-muted-dark">
+              <Briefcase aria-hidden className="size-3.5" /> Experience
+            </p>
+            <ol className="mt-4 divide-y divide-[rgba(20,20,23,0.1)] border-y border-[rgba(20,20,23,0.1)]">
               {experience.roles.map((r) => (
-                <li key={r.company} data-reveal className="flex flex-wrap items-baseline justify-between gap-3 py-7">
+                <li key={r.company} data-reveal className="flex flex-wrap items-baseline justify-between gap-3 py-6">
                   <div>
                     <p className="text-2xl font-semibold tracking-[-0.025em] text-ink">{r.company}</p>
                     <p className="text-muted-dark">
@@ -140,9 +143,21 @@ export function AboutContent() {
                 </li>
               ))}
             </ol>
-            <ol className="mt-14 grid gap-6 sm:grid-cols-2">
-              {education.items.map((e, i) => (
-                <EducationCard key={e.school} item={e} index={i} />
+
+            <p data-reveal className="label mt-14 flex items-center gap-2 text-muted-dark">
+              <GraduationCap aria-hidden className="size-3.5" /> Education
+            </p>
+            <ol className="mt-4 divide-y divide-[rgba(20,20,23,0.1)] border-y border-[rgba(20,20,23,0.1)]">
+              {education.items.map((e) => (
+                <li key={e.school} data-reveal className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-6">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xl font-semibold tracking-[-0.02em] text-ink">{e.school}</p>
+                    <p className="mt-1 text-muted-dark">{e.credential}</p>
+                  </div>
+                  <p className="font-mono text-sm whitespace-nowrap text-muted-dark">
+                    {e.start} — {e.end}
+                  </p>
+                </li>
               ))}
             </ol>
           </div>

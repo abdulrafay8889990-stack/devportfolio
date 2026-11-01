@@ -18,7 +18,7 @@ export function ContactNode({ status }: { status: FormStatus }) {
   ];
   return (
     <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[340px] [perspective:900px]">
-      <div className={`absolute inset-0 rounded-full transition-opacity duration-1000 bg-[radial-gradient(circle,rgba(82,82,91,0.6),transparent_65%)] ${done ? "opacity-100" : "opacity-60"}`} />
+      <div className={`absolute inset-0 rounded-full transition-opacity duration-1000 bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-plum-700)_41%,var(--color-lavender-300)_19%),transparent_65%)] ${done ? "opacity-100" : "opacity-60"}`} />
       <div
         className="relative h-full w-full transition-transform duration-[1200ms] ease-[var(--ease-premium)] [transform-style:preserve-3d] motion-safe:animate-[node-float_9s_ease-in-out_infinite]"
         style={{ transform: done ? "rotateX(8deg) rotateY(-8deg)" : "rotateX(18deg) rotateY(-28deg)" }}
@@ -36,7 +36,7 @@ export function ContactNode({ status }: { status: FormStatus }) {
         <div className="absolute inset-0 grid place-items-center" style={{ transform: "translateZ(80px)" }}>
           <span
             className={`grid size-16 place-items-center rounded-full border border-white/40 transition-all duration-700 ${
-              done ? "scale-110 bg-white text-plum-700 shadow-[0_0_60px_rgba(161,161,170,0.9)]" : "bg-white/15 text-white"
+              done ? "scale-110 bg-white text-plum-700 shadow-[0_0_60px_color-mix(in_srgb,var(--color-lavender-300)_90%,transparent)]" : "bg-white/15 text-white"
             } ${busy ? "motion-safe:animate-pulse" : ""}`}
           >
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

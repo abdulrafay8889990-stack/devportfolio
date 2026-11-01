@@ -6,7 +6,7 @@ import { metaFor } from "@/lib/page-meta";
 export function generateMetadata() {
   return metaFor(
     "Contact Abdul Rafay",
-    "Contact Abdul Rafay (Rafay Dev), a Full-Stack Web Developer in Karachi, for web applications, frontend interfaces, backend systems, APIs and digital products.",
+    "Contact Abdul Rafay (Rafay Dev), a Full-Stack MERN & AI Developer in Karachi, for full-stack web apps, AI-powered features, SaaS products and MVPs — freelance or full-time remote.",
     "/contact",
   );
 }
