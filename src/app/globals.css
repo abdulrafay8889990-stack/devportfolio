@@ -50,24 +50,10 @@
 
   --animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;
   --animate-spin-slow: spin 40s linear infinite;
-  --animate-orb-spin: orb-spin 3.2s linear infinite;
-  --animate-orb-breathe: orb-breathe 2.4s ease-in-out infinite;
-  --animate-text-shimmer: text-shimmer 1.8s linear infinite;
 
   @keyframes marquee {
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(-50%, 0, 0); }
-  }
-  @keyframes orb-spin {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes orb-breathe {
-    0%, 100% { transform: scale(0.94); opacity: 0.75; }
-    50% { transform: scale(1.06); opacity: 1; }
-  }
-  @keyframes text-shimmer {
-    from { background-position: 100% 0; }
-    to { background-position: -50% 0; }
   }
 }
 
