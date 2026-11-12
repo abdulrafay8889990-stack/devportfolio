@@ -1,8 +1,6 @@
-import { Suspense } from "react";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
 import { CTASection } from "@/components/home/CTASection";
-import { Skeleton } from "@/components/ui/States";
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
 import { visibleProjects } from "@/lib/content-utils";
@@ -17,17 +15,6 @@ export function generateMetadata() {
       return `${projects ? `${projects} projects delivered. ` : ""}Work by Abdul Rafay (Rafay Dev): ERP portal, desktop apps like Lead Scraper and FlipMyFile, e-commerce stores, SaaS tools and websites.`;
     },
     "/projects",
-  );
-}
-
-function GridSkeleton() {
-  return (
-    <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-6" aria-hidden>
-      <Skeleton className="h-[460px] lg:col-span-4" />
-      <Skeleton className="h-[460px] lg:col-span-2" />
-      <Skeleton className="h-[460px] lg:col-span-2" />
-      <Skeleton className="h-[460px] lg:col-span-4" />
-    </div>
   );
 }
 
@@ -53,9 +40,7 @@ export default async function ProjectsPage() {
       />
       <section aria-label="Projects" className="relative z-10 bg-offwhite py-16 lg:py-24">
         <div className="container-x">
-          <Suspense fallback={<GridSkeleton />}>
-            <ProjectExplorer />
-          </Suspense>
+          <ProjectExplorer />
         </div>
       </section>
       <CTASection title={["Need something", "like this built?"]} />

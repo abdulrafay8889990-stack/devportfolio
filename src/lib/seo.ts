@@ -14,15 +14,24 @@ export function clampText(text: string, max: number) {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—–-]+$/, "")}…`;
 }
 
+/** True when a word appears twice (case-insensitive), e.g. "Abdul Rafay | Rafay Dev". */
+export function hasRepeatedWord(text: string) {
+  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return new Set(words).size !== words.length;
+}
+
 export function pageMetadata({
   title,
   description,
   path,
   name,
+  role,
   shortTitle = title,
   ownImage = false,
 }: {
   title: string;
+  /** Owner's role ("Full-Stack MERN & AI Developer"), a suffix for titles that already name them. */
+  role?: string;
   /** Used instead of `title` when even "title | name" is too long for search results. */
   shortTitle?: string;
   description: string;
@@ -31,10 +40,14 @@ export function pageMetadata({
   /** The route has its own opengraph-image/twitter-image files; don't set the site-wide ones over them. */
   ownImage?: boolean;
 }): Metadata {
-  const full = `${title} | ${name} · Rafay Dev`;
-  // Search results cut titles at ~60 characters: use the most complete variant that fits.
-  const candidates = [full, `${title} | ${name}`, title, `${shortTitle} | ${name} · Rafay Dev`, `${shortTitle} | ${name}`];
-  const documentTitle = { absolute: candidates.find((t) => t.length <= TITLE_MAX) ?? shortTitle };
+  // Search results cut titles at ~60 characters, and SEO checkers flag a word used twice ("About
+  // Abdul Rafay | Abdul Rafay"): use the most complete variant that fits without repeating itself.
+  const suffixes = [` | ${name} · Rafay Dev`, ` | ${name}`, ` | ${role ?? ""}`, " | Rafay Dev", ""].filter((s) => s !== " | ");
+  const candidates = [title, shortTitle].flatMap((t) => suffixes.map((s) => `${t}${s}`));
+  const fits = (t: string) => t.length <= TITLE_MAX;
+  const best = candidates.find((t) => fits(t) && !hasRepeatedWord(t)) ?? candidates.find(fits) ?? shortTitle;
+  const documentTitle = { absolute: best };
+  const full = best;
   description = clampText(description, DESCRIPTION_MAX);
   if (ownImage) {
     return {

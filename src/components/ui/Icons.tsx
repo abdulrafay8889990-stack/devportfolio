@@ -3,10 +3,14 @@ import { Globe, Link2 } from "lucide-react";
 import type { Skill, Social } from "@/lib/schema";
 import { techIcons } from "@/lib/icons";
 
-function SimpleIcon({ path, className = "size-5" }: { path: string; className?: string }) {
+/** Served by src/app/tech-icons.svg/route.ts; bump `v` when glyphs change so browsers refetch. */
+const SPRITE_URL = "/tech-icons.svg?v=1";
+
+/** References a glyph in the shared sprite, so each icon's path ships once instead of on every use. */
+function SpriteIcon({ id, className = "size-5" }: { id: string; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d={path} />
+      <use href={`${SPRITE_URL}#${id}`} />
     </svg>
   );
 }
@@ -39,14 +43,26 @@ const paths: Partial<Record<Social["platform"], string>> = {
 export function SocialIcon({ platform, className }: { platform: Social["platform"]; className?: string }) {
   if (platform === "linkedin") return <LinkedInMark className={className} />;
   if (platform === "website") return <Globe aria-hidden className={className} strokeWidth={1.75} />;
-  const p = paths[platform];
-  return p ? <SimpleIcon path={p} className={className} /> : <Link2 aria-hidden className={className} strokeWidth={1.75} />;
+  return paths[platform] ? (
+    <SpriteIcon id={`s-${platform}`} className={className} />
+  ) : (
+    <Link2 aria-hidden className={className} strokeWidth={1.75} />
+  );
+}
+
+/** The sprite document: every technology glyph (t-<slug>) and social glyph (s-<platform>). */
+export function iconSprite() {
+  const symbol = (id: string, path: string) => `<symbol id="${id}" viewBox="0 0 24 24"><path d="${path}"/></symbol>`;
+  const symbols = [
+    ...Object.entries(techIcons).map(([slug, icon]) => symbol(`t-${slug}`, icon.path)),
+    ...Object.entries(paths).map(([platform, path]) => symbol(`s-${platform}`, path!)),
+  ];
+  return `<svg xmlns="http://www.w3.org/2000/svg">${symbols.join("")}</svg>`;
 }
 
 /** Monochrome technology mark: the official glyph where available, a typographic monogram otherwise. */
 export function TechMark({ skill, className = "size-5" }: { skill: Skill; className?: string }) {
-  const icon = skill.icon ? techIcons[skill.icon] : undefined;
-  if (icon) return <SimpleIcon path={icon.path} className={className} />;
+  if (skill.icon && techIcons[skill.icon]) return <SpriteIcon id={`t-${skill.icon}`} className={className} />;
   return (
     <span
       aria-hidden

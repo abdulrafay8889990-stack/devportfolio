@@ -67,7 +67,10 @@ export function Footer() {
           </div>
 
           <div className="border-t border-white/10 pt-6 text-xs text-white/40">
-            <p>© {year} {profile.name}. All rights reserved.</p>
+            <p>
+              © {year} {profile.name}
+              {profile.role ? ` — ${profile.role}` : ""}. All rights reserved.
+            </p>
           </div>
 
           {/* Signature: the name across the full width. The soft glow behind it is a blurred copy on

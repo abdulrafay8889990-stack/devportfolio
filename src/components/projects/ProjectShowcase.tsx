@@ -52,7 +52,7 @@ function Meta({ project, index, tone }: { project: Project; index: number; tone:
       ) : null}
       <div data-project-text className="mt-9 flex flex-wrap items-center gap-3">
         <LinkButton href={`/projects/${project.slug}`} variant={dark ? "light" : "primary"} size="md">
-          View Project
+          View Project<span className="sr-only">: {project.name}</span>
         </LinkButton>
         {project.liveUrl ? (
           <LinkButton href={project.liveUrl} external variant={dark ? "ghost-dark" : "ghost-light"} size="md">
@@ -155,7 +155,7 @@ export function ProjectShowcase({ project, index }: { project: Project; index: n
             </div>
             <div data-project-text className="flex flex-wrap gap-3">
               <LinkButton href={`/projects/${project.slug}`} size="md">
-                View Project
+                View Project<span className="sr-only">: {project.name}</span>
               </LinkButton>
               {project.liveUrl ? (
                 <LinkButton href={project.liveUrl} external variant="ghost-light" size="md">

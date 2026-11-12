@@ -10,5 +10,5 @@ import { pageMetadata } from "./seo";
 export async function metaFor(title: string, description: string | ((content: SiteContent) => string), path: string) {
   const content = await getContent();
   const text = typeof description === "function" ? description(content) : description;
-  return pageMetadata({ title, description: text, path, name: content.profile.name });
+  return pageMetadata({ title, description: text, path, name: content.profile.name, role: content.profile.role });
 }

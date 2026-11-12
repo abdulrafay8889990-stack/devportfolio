@@ -6,13 +6,19 @@ import "./globals.css";
 import { ContentProvider } from "@/components/ContentProvider";
 import { getContent } from "@/lib/content";
 import { getTheme, themeCss } from "@/lib/theme";
-import { profileHighlights, SITE_URL } from "@/lib/seo";
+import { hasRepeatedWord, profileHighlights, SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getContent();
   const { profile } = content;
   const { projects: delivered } = profileHighlights(content);
-  const title = `${profile.name} | Rafay Dev — ${profile.role}`;
+  // No repeated words ("Abdul Rafay | Rafay Dev" was flagged as repetition); "Rafay Dev" stays in the
+  // description, site name and Person schema alternateName.
+  const city = profile.location?.split(",")[0]?.trim();
+  const title =
+    [city && `${profile.name} — ${profile.role} in ${city}`, `${profile.name} — ${profile.role}`].find(
+      (t): t is string => !!t && t.length <= 60 && !hasRepeatedWord(t),
+    ) ?? `${profile.name} — ${profile.role}`;
   // Kept under ~160 characters so search results show it untruncated: use the richest variant that fits.
   const where = profile.location ? ` in ${profile.location}` : "";
   const topAward = content.awards.awards[0];
@@ -27,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: `%s | ${profile.name} · Rafay Dev` },
+    title: { default: title, template: `%s | ${profile.name}` },
     description,
     // Name and role variants people actually search for. (Google ranks on page content, titles and
     // links rather than this tag, but Bing and other engines still read it.)

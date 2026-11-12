@@ -1,9 +1,8 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import type { Project } from "@/lib/schema";
 import { hostname, projectCategoriesIn, visibleProjects, screenshotAlt } from "@/lib/content-utils";
 import { useContent } from "@/components/ContentProvider";
@@ -80,25 +79,37 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   );
 }
 
+// `?filter=` is read from window.location rather than useSearchParams(): that hook makes a statically
+// generated page bail out to client rendering, which left crawlers (no JS) with an empty project grid.
+const filterListeners = new Set<() => void>();
+function subscribeFilter(cb: () => void) {
+  filterListeners.add(cb);
+  window.addEventListener("popstate", cb);
+  return () => {
+    filterListeners.delete(cb);
+    window.removeEventListener("popstate", cb);
+  };
+}
+const readFilter = () => new URLSearchParams(window.location.search).get("filter");
+const serverFilter = () => null;
+
 /** Filterable editorial grid. The active filter lives in `?filter=` so it survives reloads/sharing. */
 export function ProjectExplorer() {
   const { projects: allProjects } = useContent();
   const projects = useMemo(() => visibleProjects(allProjects), [allProjects]);
   const projectCategories = useMemo(() => projectCategoriesIn(projects), [projects]);
-  const router = useRouter();
-  const pathname = usePathname();
-  const params = useSearchParams();
   const showFilters = projectCategories.length >= 2;
-  const raw = params.get("filter");
+  const raw = useSyncExternalStore(subscribeFilter, readFilter, serverFilter);
   const active = raw && (projectCategories as string[]).includes(raw) ? raw : "All";
   const list = useMemo(() => (active === "All" ? projects : projects.filter((p) => p.category === active)), [active, projects]);
 
   const setFilter = (f: string) => {
-    const q = new URLSearchParams(params.toString());
-    if (f === "All") q.delete("filter");
-    else q.set("filter", f);
-    const qs = q.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    const url = new URL(window.location.href);
+    if (f === "All") url.searchParams.delete("filter");
+    else url.searchParams.set("filter", f);
+    // Next.js syncs history.replaceState with its router; no scroll, no refetch.
+    window.history.replaceState(null, "",`${url.pathname}${url.search}${url.hash}`);
+    filterListeners.forEach((cb) => cb());
   };
 
   const filters = ["All", ...projectCategories];
