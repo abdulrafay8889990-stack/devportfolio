@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { useContent } from "@/components/ContentProvider";
 import { marqueeSkills } from "@/lib/content-utils";
 import { brandHex, TechMark } from "@/components/ui/Icons";
-import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
-import { useGsapContext } from "@/lib/motion/hooks";
+import { gsap, MQ, ScrollTrigger } from "@/lib/motion/gsap";
+import { isLite, useGsapContext } from "@/lib/motion/hooks";
 
 /**
  * Monochrome technology strip. Drifts slowly, speeds up with scroll velocity and follows the
@@ -21,6 +21,9 @@ export function TechMarquee() {
       const track = root.current?.querySelector<HTMLElement>("[data-marquee]");
       if (!motion || !track) return;
       const loop = gsap.to(track, { xPercent: -50, duration: 60, ease: "none", repeat: -1 });
+      // Touch devices / slow devices: plain constant drift. The scroll-velocity boost below starts two
+      // tweens on every scroll update, which is wasted work on a phone.
+      if (isLite() || !window.matchMedia(MQ.finePointer).matches) return;
       let direction = 1;
       const st = ScrollTrigger.create({
         trigger: root.current,

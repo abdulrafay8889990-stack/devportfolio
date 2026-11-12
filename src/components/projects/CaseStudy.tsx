@@ -133,7 +133,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
               <div className="aspect-[16/10] overflow-hidden">
                 <ProjectPicture
                   image={project.images.desktop}
-                  alt={`${project.name} homepage, desktop view`}
+                  alt={project.category === "Desktop App" ? `${project.name} desktop app, main screen` : `${project.name} homepage, desktop view`}
                   priority
                   sizes="(min-width: 1360px) 1280px, 100vw"
                   className="h-full w-full object-cover object-top"

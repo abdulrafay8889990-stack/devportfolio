@@ -33,6 +33,11 @@ export function statValue(value: string, projects: Project[]) {
   return value.trim().toLowerCase() === "auto" ? `${projects.length}+` : value;
 }
 
+/** Image alt text for a project's main screenshot ("…website" vs "…desktop app"). */
+export function screenshotAlt(project: Pick<Project, "name" | "category">) {
+  return `Screenshot of the ${project.name} ${project.category === "Desktop App" ? "desktop app" : "website"}`;
+}
+
 export function featuredProjects(projects: Project[]) {
   const visible = visibleProjects(projects);
   const featured = visible.filter((p) => p.featured);

@@ -17,7 +17,7 @@ export function ImageUpload({
   hint,
 }: {
   label: string;
-  kind: "desktop" | "mobile" | "gallery" | "profile" | "hero" | "about" | "resume";
+  kind: "desktop" | "mobile" | "gallery" | "profile" | "hero" | "about" | "resume" | "award";
   slug?: string;
   /** Used to name uploaded resume files ("<name>-Resume.pdf"). */
   name?: string;

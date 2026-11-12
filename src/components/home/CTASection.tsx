@@ -5,7 +5,7 @@ import { ARMark } from "@/components/ui/ARMark";
 import { LinkButton } from "@/components/ui/Button";
 import { MaskHeading } from "@/components/ui/MaskHeading";
 import { gsap } from "@/lib/motion/gsap";
-import { useGsapContext } from "@/lib/motion/hooks";
+import { isLite, useGsapContext } from "@/lib/motion/hooks";
 
 /** Final CTA — scattered purple light gathers into the AR mark as the panel scrolls in. */
 export function CTASection({
@@ -17,15 +17,19 @@ export function CTASection({
 }) {
   const root = useRef<HTMLElement>(null);
 
-  useGsapContext(root, ({ motion, mobile }) => {
+  useGsapContext(root, ({ motion, desktop }) => {
     const q = gsap.utils.selector(root.current);
     if (!motion) {
       gsap.set(q("[data-cta-mark] path"), { drawSVG: "100%" });
       return;
     }
+    // Desktop: the lights gather as you scroll (scrubbed). Phones / slow devices: the same sequence
+    // plays once when the panel enters, so four 300px gradients aren't repainted on every scroll frame.
+    const scrubbed = desktop && !isLite();
+    const panel = q("[data-cta-panel]")[0];
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: q("[data-cta-panel]")[0], start: "top 85%", end: mobile ? "top 35%" : "center 55%", scrub: 0.6 },
-      defaults: { ease: "none" },
+      scrollTrigger: scrubbed ? { trigger: panel, start: "top 85%", end: "center 55%", scrub: 0.6 } : { trigger: panel, start: "top 75%", once: true },
+      defaults: { ease: scrubbed ? "none" : "power2.out", duration: scrubbed ? 0.5 : 1.1 },
     });
     q("[data-cta-light]").forEach((l) => {
       tl.fromTo(l, { x: Number(l.dataset.x), y: Number(l.dataset.y), scale: 1.4, opacity: 0.25 }, { x: 0, y: 0, scale: 0.7, opacity: 0.95 }, 0);
@@ -45,12 +49,12 @@ export function CTASection({
         className="on-dark relative mx-auto max-w-[1440px] overflow-hidden rounded-[32px] bg-gradient-4 text-white lg:rounded-[48px]"
       >
         <div aria-hidden className="absolute inset-0 grid-lines opacity-60" />
-        <div className="relative grid grid-cols-1 gap-12 px-6 py-20 sm:px-12 lg:grid-cols-12 lg:items-center lg:px-20 lg:py-28">
+        <div className="relative grid grid-cols-1 gap-10 px-6 py-16 sm:gap-12 sm:px-12 sm:py-20 lg:grid-cols-12 lg:items-center lg:px-20 lg:py-28">
           <div className="lg:col-span-7">
-            <p className="label mb-8 text-lavender-300">Contact</p>
-            <MaskHeading id="cta-title" lines={title} className="text-[clamp(2.6rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em]" />
-            <p className="mt-8 max-w-lg text-lg leading-relaxed text-white/70">{body}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <p className="label mb-6 text-lavender-300 sm:mb-8">Contact</p>
+            <MaskHeading id="cta-title" lines={title} className="text-[clamp(2.3rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em]" />
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:mt-8 sm:text-lg">{body}</p>
+            <div className="mt-8 flex flex-col gap-3 min-[430px]:flex-row min-[430px]:flex-wrap sm:mt-10">
               <LinkButton href="/contact" variant="light" size="lg">
                 Start a Conversation
               </LinkButton>
@@ -76,9 +80,9 @@ export function CTASection({
               />
             ))}
             <div data-cta-core className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-lavender-300)_46%,transparent),color-mix(in_srgb,var(--color-plum-700)_14%,var(--color-lavender-300)_6%)_60%,transparent_75%)]" />
-            <div className="absolute inset-[22%] grid place-items-center rounded-[36%] border border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_40px_80px_-30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+            <div className="absolute inset-[22%] grid place-items-center rounded-[36%] border border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_40px_80px_-30px_rgba(0,0,0,0.6)]">
               <span data-cta-mark className="block w-[58%] text-white">
-                <ARMark title="" className="h-auto w-full drop-shadow-[0_0_24px_color-mix(in_srgb,var(--color-plum-700)_49%,var(--color-lavender-300)_23%)]" />
+                <ARMark title="" className="h-auto w-full lg:drop-shadow-[0_0_24px_color-mix(in_srgb,var(--color-plum-700)_49%,var(--color-lavender-300)_23%)]" />
               </span>
             </div>
           </div>

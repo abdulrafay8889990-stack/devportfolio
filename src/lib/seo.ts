@@ -71,8 +71,15 @@ export function profileHighlights({ profile, projects }: Pick<SiteContent, "prof
   return { projects: value(/project/i), years: value(/experience|year/i) };
 }
 
-export function personJsonLd({ profile, experience, education, skills }: SiteContent) {
+/** "TechWiz 7 — 1st Place (Aptech Scheme 33)" style labels for schema.org `award`. */
+export function awardLabels(awards: SiteContent["awards"]["awards"]) {
+  return awards.map((a) => `${a.title}${a.position ? ` — ${a.position}` : ""}${a.organizer ? ` (${a.organizer})` : ""}${a.year ? `, ${a.year}` : ""}`);
+}
+
+export function personJsonLd({ profile, experience, education, skills, awards }: SiteContent) {
   const current = experience.roles.find((r) => r.current);
+  const [givenName, ...rest] = profile.name.split(/\s+/);
+  const skillNames = skills.groups.flatMap((g) => g.skills.map((s) => s.name));
   const identityProfiles = activeSocials(profile)
     .filter((social) => ["linkedin", "instagram", "github", "website"].includes(social.platform))
     .map((social) => social.url);
@@ -81,10 +88,21 @@ export function personJsonLd({ profile, experience, education, skills }: SiteCon
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: profile.name,
-    alternateName: ["Rafay Dev", "Rafay", "Rafy", "rafaydev", "Abdul Rafay Developer", "abdulrafaydeveloper"],
+    givenName,
+    ...(rest.length ? { familyName: rest.join(" ") } : {}),
+    alternateName: ["Rafay Dev", "Rafay", "Rafy", "rafaydev", "Abdul Rafay Developer", "Abdul Rafay Web Developer", "abdulrafaydeveloper"],
     identifier: "abdul-rafay",
     description: profile.summary,
     jobTitle: profile.role,
+    hasOccupation: {
+      "@type": "Occupation",
+      name: profile.role,
+      occupationLocation: { "@type": "City", name: "Karachi" },
+      skills: skillNames.slice(0, 30).join(", "),
+    },
+    ...(awards.awards.length ? { award: awardLabels(awards.awards) } : {}),
+    knowsLanguage: ["English", "Urdu"],
+    nationality: { "@type": "Country", name: "Pakistan" },
     url: SITE_URL,
     email: `mailto:${profile.email}`,
     ...(profile.phone ? { telephone: profile.phone } : {}),
@@ -106,7 +124,7 @@ export function personJsonLd({ profile, experience, education, skills }: SiteCon
     sameAs: identityProfiles,
     ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
     alumniOf: education.items.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
-    knowsAbout: skills.groups.flatMap((g) => g.skills.map((s) => s.name)).slice(0, 50),
+    knowsAbout: skillNames.slice(0, 50),
   };
 }
 

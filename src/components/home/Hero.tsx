@@ -9,7 +9,7 @@ import { LOADER_HOLD_MS } from "@/components/layout/Chrome";
 import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
 import { isLite, useGsapContext } from "@/lib/motion/hooks";
 
-const heroTech = ["React.js", "Next.js", "Node.js", "Nest.js", "Python", "FastAPI", "OpenAI"];
+const heroTech = ["React.js", "Next.js", "Node.js", "Express.js", "Python", "FastAPI", "OpenAI"];
 
 export function Hero() {
   const { profile } = useContent();
@@ -39,8 +39,8 @@ export function Hero() {
       .fromTo(q("[data-hero-orbit]"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.9 }, 0.8);
 
     const lite = isLite();
-    // Ambient: the halo behind the portrait breathes slowly (skipped on software-rendered devices).
-    if (!lite) gsap.to(q("[data-hero-glow]"), { scale: 1.07, opacity: 0.82, duration: 4.5, ease: "sine.inOut", repeat: -1, yoyo: true });
+    // Ambient: the halo behind the portrait breathes slowly (desktop with a real GPU only).
+    if (!lite && desktop) gsap.to(q("[data-hero-glow]"), { scale: 1.07, opacity: 0.82, duration: 4.5, ease: "sine.inOut", repeat: -1, yoyo: true });
 
     if (desktop) {
       // The sticky hero sits under the whole page; stop painting it once the next section covers it.
@@ -108,7 +108,7 @@ export function Hero() {
             </p>
 
             <p data-hero-copy data-intro className="relative z-30 mt-4 max-w-[38rem] text-[0.9rem] leading-6 text-white/80 [text-shadow:0_2px_24px_color-mix(in_srgb,var(--color-plum-900)_85%,transparent)] sm:mt-5 sm:text-base sm:leading-7">
-              Fast, secure, production-ready products — from React and Nest.js to Python services and AI features built on the OpenAI API.
+              Fast, secure, production-ready products — from React and Next.js to Python services and AI features built on the OpenAI API.
             </p>
 
             <ul aria-label="Core technologies" className="relative z-30 mt-4 flex max-w-[40rem] flex-wrap justify-center gap-1.5 sm:mt-5 sm:gap-2">
@@ -129,8 +129,10 @@ export function Hero() {
             <div
               data-hero-glow
               aria-hidden
-              className="absolute inset-x-[18%] bottom-0 mx-auto h-[92%] rounded-[50%] blur-2xl"
-              style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-lavender-300) 36%, transparent), color-mix(in srgb, var(--color-plum-700) 13%, transparent) 48%, transparent 72%)" }}
+              className="absolute inset-x-[14%] bottom-0 mx-auto h-[96%] rounded-[50%]"
+              // Same soft halo as before, but drawn as a gradient that fades to nothing at the edge
+              // instead of a blur filter — no GPU-heavy filter repaint while scrolling.
+              style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--color-lavender-300) 34%, transparent), color-mix(in srgb, var(--color-plum-700) 13%, transparent) 55%, transparent)" }}
             />
             <div data-hero-orbit aria-hidden className="absolute bottom-[-10%] left-1/2 h-[112%] w-[min(82vw,670px)] -translate-x-1/2 rounded-[50%] border border-lavender-300/16" />
             <div data-hero-orbit aria-hidden className="absolute bottom-[-22%] left-1/2 h-[116%] w-[min(96vw,820px)] -translate-x-1/2 rounded-[50%] border border-dashed border-accent/13" />
@@ -141,7 +143,7 @@ export function Hero() {
             </div>
             <div data-hero-card="right" className="absolute top-[5%] right-[2%] z-20 hidden rotate-2 items-center gap-3 rounded-[18px] border border-white/70 bg-white px-4 py-3 text-ink shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] lg:flex xl:right-[5%]">
               <span className="grid size-10 place-items-center rounded-xl bg-haze text-plum-700"><Server aria-hidden className="size-5" /></span>
-              <span><strong className="block text-sm font-semibold">Backend</strong><small className="mt-0.5 block text-xs text-muted-dark">Node.js + Nest.js</small></span>
+              <span><strong className="block text-sm font-semibold">Backend</strong><small className="mt-0.5 block text-xs text-muted-dark">Node.js + Express.js</small></span>
             </div>
             <div data-hero-card="left" className="absolute bottom-[12%] left-[7%] z-20 hidden rotate-1 items-center gap-3 rounded-[18px] border border-white/70 bg-white px-4 py-3 text-ink shadow-[0_22px_55px_-26px_rgba(0,0,0,0.72)] lg:flex xl:left-[12%]">
               <span className="grid size-10 place-items-center rounded-xl bg-haze text-plum-700"><Sparkles aria-hidden className="size-5" /></span>
@@ -153,7 +155,7 @@ export function Hero() {
             </div>
 
             <div data-hero-portrait className="absolute bottom-0 left-1/2 z-10 h-full w-full max-w-[430px] -translate-x-1/2 sm:h-[112%] sm:w-[780px] sm:max-w-[680px] lg:h-[min(76svh,820px)] lg:w-[980px] lg:max-w-none">
-              <Image src="/images/profile-hero-cutout-v2.png" alt={`${profile.name}, ${profile.role}`} width={1145} height={1374} priority className="h-full w-full object-contain object-bottom drop-shadow-[0_34px_46px_rgba(0,0,0,0.58)]" sizes="(min-width: 1024px) 980px, (min-width: 640px) 680px, (min-width: 430px) 430px, 100vw" />
+              <Image src="/images/profile-hero-cutout-v2.png" alt={`${profile.name}, ${profile.role}`} width={1145} height={1374} priority className="h-full w-full object-contain object-bottom lg:drop-shadow-[0_34px_46px_rgba(0,0,0,0.58)]" sizes="(min-width: 1024px) 980px, (min-width: 640px) 680px, (min-width: 430px) 430px, 100vw" />
             </div>
 
           </div>

@@ -2,14 +2,15 @@
 
 import { useRef } from "react";
 import { gsap } from "@/lib/motion/gsap";
-import { useGsapContext } from "@/lib/motion/hooks";
+import { isLite, useGsapContext } from "@/lib/motion/hooks";
 
 /** Oversized outlined text that slides horizontally with scroll — a decorative section opener. */
 export function ScrollBand({ text, tone = "light", reverse = false, className = "" }: { text: string; tone?: "light" | "dark"; reverse?: boolean; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
 
-  useGsapContext(root, ({ motion }) => {
-    if (!motion || !root.current) return;
+  useGsapContext(root, ({ motion, mobile }) => {
+    // Huge stroked text re-rasterises on every scrubbed frame — keep it static on phones and slow devices.
+    if (!motion || mobile || isLite() || !root.current) return;
     const track = root.current.querySelector("[data-band]");
     gsap.fromTo(
       track,

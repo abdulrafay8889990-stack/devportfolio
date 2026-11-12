@@ -31,9 +31,16 @@ export function Strengths() {
     body: experience.technical.find((t) => firstWord(t.title) === firstWord(title))?.body ?? "",
   }));
 
-  useGsapContext(root, ({ motion, reduce }) => {
+  useGsapContext(root, ({ motion, reduce, desktop }) => {
     if (!motion || reduce) return;
     const q = gsap.utils.selector(root.current);
+    if (!desktop) {
+      // Phones/tablets: a single fade per row when it enters — nothing tied to every scroll frame.
+      q("[data-strength]").forEach((row) =>
+        gsap.fromTo(row.querySelectorAll("[data-strength-dim]"), { opacity: 0.22 }, { opacity: 1, duration: 0.6, scrollTrigger: { trigger: row, start: "top 85%", once: true } }),
+      );
+      return;
+    }
     // Each row brightens as it scrolls through the reading line.
     q("[data-strength]").forEach((row) => {
       gsap.fromTo(

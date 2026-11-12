@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useMemo } from "react";
 import type { Project } from "@/lib/schema";
-import { hostname, projectCategoriesIn, visibleProjects } from "@/lib/content-utils";
+import { hostname, projectCategoriesIn, visibleProjects, screenshotAlt } from "@/lib/content-utils";
 import { useContent } from "@/components/ContentProvider";
 import { BrowserFrame, ProjectPicture } from "@/components/ui/Frames";
 import { EmptyState } from "@/components/ui/States";
@@ -27,7 +27,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             <div className="aspect-[16/9] overflow-hidden">
               <ProjectPicture
                 image={project.images.desktop}
-                alt={`Screenshot of the ${project.name} website`}
+                alt={screenshotAlt(project)}
                 sizes="(min-width: 1280px) 31vw, (min-width: 768px) 48vw, 100vw"
                 className="h-full w-full object-cover object-top"
               />

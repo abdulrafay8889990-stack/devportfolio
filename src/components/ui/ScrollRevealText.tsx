@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap } from "@/lib/motion/gsap";
-import { useGsapContext } from "@/lib/motion/hooks";
+import { isLite, useGsapContext } from "@/lib/motion/hooks";
 
 type Props = {
   text: string;
@@ -18,8 +18,13 @@ export function ScrollRevealText({ text, as: Tag = "p", className = "" }: Props)
   const ref = useRef<HTMLHeadingElement>(null);
   const words = text.split(/\s+/).filter(Boolean);
 
-  useGsapContext(ref, ({ motion, reduce }) => {
+  useGsapContext(ref, ({ motion, reduce, desktop }) => {
     if (!motion || reduce || !ref.current) return;
+    if (!desktop || isLite()) {
+      // Phones / slow devices: one fade instead of a per-word scrub tied to every scroll frame.
+      gsap.fromTo(ref.current, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6, scrollTrigger: { trigger: ref.current, start: "top 88%", once: true } });
+      return;
+    }
     gsap.fromTo(
       ref.current.querySelectorAll("[data-word]"),
       { opacity: 0.18 },

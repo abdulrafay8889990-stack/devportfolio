@@ -373,7 +373,7 @@ const steps: Step[] = [
   {
     title: "Plan",
     lead: "Turn requirements into a clear technical blueprint.",
-    points: [["Model", "data, API routes and AI flows"], ["Break", "features into milestones and tasks"], ["Choose", "the right stack — MERN, Next.js, Nest.js or Python"]],
+    points: [["Model", "data, API routes and AI flows"], ["Break", "features into milestones and tasks"], ["Choose", "the right stack — MERN, Next.js or Python"]],
     tags: ["Architecture", "Milestones"],
     file: "sprint.board",
     scene: Plan,
@@ -391,7 +391,7 @@ const steps: Step[] = [
   {
     title: "Develop",
     lead: "Build frontend, backend and AI features as one product.",
-    points: [["Build", "interfaces in React and Next.js"], ["Ship", "APIs with Node.js, Nest.js or FastAPI"], ["Integrate", "the OpenAI API where AI adds value"]],
+    points: [["Build", "interfaces in React and Next.js"], ["Ship", "APIs with Node.js, Express or FastAPI"], ["Integrate", "the OpenAI API where AI adds value"]],
     tags: ["MERN", "AI integration"],
     file: "api/chat/route.ts",
     scene: Develop,
@@ -482,6 +482,7 @@ function ProcessStage() {
         start: "top top",
         end: `+=${(n - 1) * 34}%`,
         pin: true,
+        anticipatePin: 1,
         scrub: 0.6,
         snap: { snapTo: 1 / (n - 1), inertia: false, duration: { min: 0.2, max: 0.5 }, ease: "power1.inOut" },
         onUpdate: (self) => setActive(Math.round(self.progress * (n - 1))),
@@ -491,8 +492,9 @@ function ProcessStage() {
       const at = i - 1 + 0.3;
       tl.to(copy[i - 1], { autoAlpha: 0, y: -28 }, at)
         .fromTo(copy[i], { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0 }, at + 0.15)
-        .to(views[i - 1], { autoAlpha: 0, scale: 0.97 }, at)
-        .fromTo(views[i], { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1 }, at + 0.15);
+        // Phones cross-fade the preview without scaling it, so the big panel isn't re-rasterised each frame.
+        .to(views[i - 1], desktop ? { autoAlpha: 0, scale: 0.97 } : { autoAlpha: 0 }, at)
+        .fromTo(views[i], desktop ? { autoAlpha: 0, scale: 1.03 } : { autoAlpha: 0 }, desktop ? { autoAlpha: 1, scale: 1 } : { autoAlpha: 1 }, at + 0.15);
       if (desktop) tl.to(q("[data-dial]"), { "--dial": `${-i * GAP_DEG}deg` }, at);
     }
     tl.to({}, { duration: 0.3 }, n - 1);

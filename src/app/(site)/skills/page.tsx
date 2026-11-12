@@ -8,7 +8,7 @@ import { metaFor } from "@/lib/page-meta";
 export function generateMetadata() {
   return metaFor(
     "Abdul Rafay Skills & Tech Stack",
-    "Abdul Rafay's tech stack: JavaScript, TypeScript, React, Tailwind CSS, Node.js, Express, PHP, ASP.NET, C#, MongoDB, MySQL, Firebase, Shopify and WordPress.",
+    "Abdul Rafay's tech stack: React, Next.js, TypeScript, Node.js, Express, Python, FastAPI, OpenAI, MongoDB, MySQL, Tailwind CSS, ASP.NET, Shopify and WordPress.",
     "/skills",
   );
 }

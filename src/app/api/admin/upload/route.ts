@@ -7,6 +7,15 @@ export const runtime = "nodejs";
 
 // Serverless platforms cap request bodies (Vercel: 4.5 MB), so keep uploads under that.
 const MAX_BYTES = 4 * 1024 * 1024;
+// Phones get "<name>-800.{webp,avif}" through the srcset in ProjectPicture.
+const SMALL_WIDTH = 800;
+
+async function writeSmallVariant(img: ReturnType<typeof sharp>, width: number, path: string, label: string) {
+  if (width <= SMALL_WIDTH) return;
+  const small = img.clone().resize({ width: SMALL_WIDTH });
+  await writeFile(`${path}-${SMALL_WIDTH}.webp`, await small.clone().webp({ quality: 80 }).toBuffer(), `${label} (800w webp)`);
+  await writeFile(`${path}-${SMALL_WIDTH}.avif`, await small.clone().avif({ quality: 55 }).toBuffer(), `${label} (800w avif)`);
+}
 
 /**
  * Image / file uploads from the dashboard.
@@ -64,7 +73,17 @@ export async function POST(req: Request) {
       const webp = await base.clone().webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
       await writeFile(`public/projects/${slug}/${kind}.webp`, webp.data, `content: ${slug} ${kind} screenshot (webp)`);
       await writeFile(`public/projects/${slug}/${kind}.avif`, await base.clone().avif({ quality: 55 }).toBuffer(), `content: ${slug} ${kind} screenshot (avif)`);
+      await writeSmallVariant(base, webp.info.width, `public/projects/${slug}/${kind}`, `content: ${slug} ${kind} screenshot`);
       return NextResponse.json({ ok: true, src: `/projects/${slug}/${kind}`, width: webp.info.width, height: webp.info.height });
+    }
+
+    if (kind === "award") {
+      const name = `award-${Date.now().toString(36)}`;
+      const base = img.resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true });
+      const webp = await base.clone().webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
+      await writeFile(`public/awards/${name}.webp`, webp.data, "content: award image (webp)");
+      await writeFile(`public/awards/${name}.avif`, await base.clone().avif({ quality: 55 }).toBuffer(), "content: award image (avif)");
+      return NextResponse.json({ ok: true, src: `/awards/${name}`, width: webp.info.width, height: webp.info.height });
     }
 
     if (kind === "gallery") {
@@ -75,6 +94,7 @@ export async function POST(req: Request) {
       const webp = await base.clone().webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
       await writeFile(`public/projects/${slug}/${name}.webp`, webp.data, `content: ${slug} gallery image (webp)`);
       await writeFile(`public/projects/${slug}/${name}.avif`, await base.clone().avif({ quality: 55 }).toBuffer(), `content: ${slug} gallery image (avif)`);
+      await writeSmallVariant(base, webp.info.width, `public/projects/${slug}/${name}`, `content: ${slug} gallery image`);
       return NextResponse.json({ ok: true, src: `/projects/${slug}/${name}`, width: webp.info.width, height: webp.info.height });
     }
 

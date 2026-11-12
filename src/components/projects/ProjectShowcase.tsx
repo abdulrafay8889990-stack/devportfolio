@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Project } from "@/lib/schema";
-import { hostname } from "@/lib/content-utils";
+import { hostname, screenshotAlt } from "@/lib/content-utils";
 import { BrowserFrame, ProjectPicture } from "@/components/ui/Frames";
 import { LinkButton } from "@/components/ui/Button";
 import { TransitionLink } from "@/components/layout/TransitionLink";
@@ -82,7 +82,7 @@ function Media({ project, tone, priority = false }: { project: Project; tone: "l
           <div className="aspect-[16/10] overflow-hidden">
             <ProjectPicture
               image={project.images.desktop}
-              alt={`Screenshot of the ${project.name} website`}
+              alt={screenshotAlt(project)}
               priority={priority}
               className="h-full w-full object-cover object-top"
               data-project-img=""
@@ -123,14 +123,14 @@ export function ProjectShowcase({ project, index }: { project: Project; index: n
                 <div className="aspect-[16/10] overflow-hidden sm:aspect-[21/10]">
                   <ProjectPicture
                     image={project.images.desktop}
-                    alt={`Screenshot of the ${project.name} website`}
+                    alt={screenshotAlt(project)}
                     sizes="100vw"
                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-premium)] group-hover/media:-translate-y-2.5"
                     data-project-img=""
                   />
                 </div>
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,color-mix(in_srgb,var(--color-plum-900)_75%,transparent))]" />
-                <span className="absolute top-5 right-5 grid size-12 place-items-center rounded-full bg-white/90 text-ink backdrop-blur transition-transform duration-300 group-hover/media:rotate-45">
+                <span className="absolute top-5 right-5 grid size-12 place-items-center rounded-full bg-white/90 text-ink sm:backdrop-blur transition-transform duration-300 group-hover/media:rotate-45">
                   <ArrowUpRight aria-hidden className="size-5" />
                 </span>
                 <div className="absolute inset-x-6 bottom-6 sm:inset-x-10 sm:bottom-10">

@@ -1,6 +1,106 @@
 {
   "projects": [
     {
+      "slug": "lead-scraper",
+      "name": "Lead Scraper",
+      "type": "Windows desktop app that finds Google Maps businesses that need a website",
+      "category": "Desktop App",
+      "liveUrl": "",
+      "tone": "dark",
+      "featured": true,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/lead-scraper/desktop",
+          "width": 1600,
+          "height": 1000
+        }
+      },
+      "gallery": [],
+      "year": "2026",
+      "role": "Design & development",
+      "stack": [
+        "Python",
+        "Browser automation",
+        "Google Maps",
+        "CSV / Excel export"
+      ],
+      "github": "",
+      "overview": "A Windows desktop app that pulls live business leads from Google Maps and shows which ones need a website: no website, a social media page only, or a business email you can reach. Outreach starts with the right list instead of hours of manual research.",
+      "problem": "Finding local businesses without a proper website means searching Google Maps area by area, opening every listing, checking the website and copying details into a sheet by hand. It is slow, repetitive and easy to get wrong, and it doesn't scale to many keywords or cities.",
+      "objectives": [
+        "Search many keywords across many cities in one run",
+        "Tell apart businesses with a website, a social media page only, or no website at all",
+        "Collect phone, email, address, rating and review count for each lead",
+        "Export clean, de-duplicated files that are ready for outreach"
+      ],
+      "approach": "A Python desktop app with a dashboard-style interface. Browser automation runs every keyword × location search on Google Maps, opens each listing, reads its public details and visits the business website to find emails. Leads stream into a live table with stat cards, filters and a running log. They are saved in batches to CSV or Excel in the user's Documents folder.",
+      "features": [
+        "Keywords and locations one per line, with a built-in city picker",
+        "Live stat cards: total leads, with email, no website, social only, skipped and run time",
+        "Website status for each lead: has website, social only or no website",
+        "Results table with business name, phone, email, city, country, website, address, rating and reviews",
+        "Search and filter results (All, With email, No website, Social only), and copy every email in one click",
+        "Choose how many leads to collect and save a new CSV or Excel file every N leads",
+        "Skips duplicates and leads collected in earlier runs",
+        "Live log with a clean stop that saves everything collected so far"
+      ],
+      "challenges": "",
+      "solution": "One run replaces the manual loop of search, open, check and copy. The website-status filter puts businesses with no website, or only a social page, first, because they are the best prospects for a web developer.",
+      "outcome": "Turns hours of manual Google Maps research into a single run that produces an outreach-ready list of businesses that need a website."
+    },
+    {
+      "slug": "flipmyfile-desktop",
+      "name": "FlipMyFile Desktop",
+      "type": "Offline desktop app with 59 PDF, image and media tools",
+      "category": "Desktop App",
+      "liveUrl": "",
+      "tone": "light",
+      "featured": true,
+      "hidden": false,
+      "images": {
+        "desktop": {
+          "src": "/projects/flipmyfile-desktop/desktop",
+          "width": 1600,
+          "height": 1000
+        }
+      },
+      "gallery": [],
+      "year": "2026",
+      "role": "Design & development",
+      "stack": [
+        "Python",
+        "Desktop app",
+        "Offline processing engine",
+        "PDF, image & video processing"
+      ],
+      "github": "",
+      "overview": "The desktop edition of FlipMyFile: 59 PDF, image and media tools in one Windows app. You drop in a file, the app suggests the right tool, and everything is processed on your own computer. Nothing is uploaded and no internet connection is needed.",
+      "problem": "Online file converters make people upload private documents, photos and videos to someone else's server. They also have file-size limits and stop working without a connection. Businesses that handle contracts, IDs or client files need the same tools without any data leaving the PC.",
+      "objectives": [
+        "Bring the full FlipMyFile toolset to the desktop",
+        "Process every file locally, with no upload and no internet needed",
+        "Keep it simple: drop a file and get the right tool suggested",
+        "Cover PDFs, images and media in one app instead of several"
+      ],
+      "approach": "A Python desktop app built around an offline processing engine. Tools are grouped into PDF, Image and Media sections, and a search bar (Ctrl K) finds any of the 59 tools. Dropping a file detects its type and suggests matching tools. Finished jobs are listed in Processing History, preferences live in Settings, and a 14-day free trial is built in.",
+      "features": [
+        "59 tools across PDF, Image and Media",
+        "Drop any file and the app suggests the right tool",
+        "Merge, split, rearrange and compress PDFs",
+        "PDF to Word and Word to PDF that keep the layout and fonts",
+        "Compress JPG, PNG and WebP photos in batches and get them back as a ZIP",
+        "Video converter for MP4, WebM, MOV and MKV, with optional size reduction",
+        "Opens PDF, JPG, PNG, WebP and HEIC files",
+        "Fully offline: files never leave the computer",
+        "Tool search (Ctrl K), processing history and settings",
+        "Built-in 14-day free trial"
+      ],
+      "challenges": "",
+      "solution": "All conversion runs on the user's own machine through the offline engine. That removes upload limits and waiting, and keeps private files private.",
+      "outcome": "A private, offline alternative to online converters. The tools people use every day, like merge, compress and convert, work in one app with no account, upload or connection."
+    },
+    {
       "slug": "lead-scraper-bulk-email-sender",
       "name": "Lead Scraper & Bulk Email Sender",
       "type": "Desktop lead generation and email outreach tool",
@@ -662,7 +762,7 @@
     {
       "slug": "campus-coin",
       "name": "Campus Coin",
-      "type": "Student money & budgeting web app",
+      "type": "Student money & budgeting web app — TechWiz 7 winner",
       "category": "Web App",
       "liveUrl": "",
       "tone": "dark",
@@ -709,7 +809,7 @@
       "role": "",
       "stack": [],
       "github": "",
-      "overview": "A money workspace for students: log income and spending, plan monthly budgets and track savings goals.",
+      "overview": "A money workspace for students that won 1st place at TechWiz 7: log income and spending, plan monthly budgets and track savings goals.",
       "problem": "Student money moves fast (late-night snacks, transport, books, subscriptions and a monthly allowance) and it is easy to lose track of what is left.",
       "objectives": [
         "Know what’s left after every entry",
@@ -728,7 +828,7 @@
       ],
       "challenges": "",
       "solution": "",
-      "outcome": ""
+      "outcome": "Built for Aptech's TechWiz 7 competition, representing Aptech Scheme 33, where it won 1st place."
     },
     {
       "slug": "fortdice",

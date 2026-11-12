@@ -6,7 +6,7 @@ import { StoryLine } from "@/components/home/StoryLine";
 import { Capabilities } from "@/components/home/Capabilities";
 import { Process } from "@/components/home/Process";
 import { Architecture } from "@/components/home/Architecture";
-import { Cinematic } from "@/components/home/Cinematic";
+import { Awards } from "@/components/home/Awards";
 import { Strengths } from "@/components/home/Strengths";
 import { WhyWorkWithMe } from "@/components/home/WhyWorkWithMe";
 import { CTASection } from "@/components/home/CTASection";
@@ -24,7 +24,7 @@ export default function HomePage() {
         <Capabilities />
         <Process />
         <Architecture />
-        <Cinematic />
+        <Awards />
         <Strengths />
         <WhyWorkWithMe />
         <CTASection />

@@ -4,7 +4,7 @@ import { CaseStudy } from "@/components/projects/CaseStudy";
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
 import { nextProject, visibleProjects } from "@/lib/content-utils";
-import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
+import { awardLabels, breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -35,10 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const { projects } = await getContent();
+  const { projects, awards } = await getContent();
   const project = projects.find((p) => p.slug === slug);
   if (!project || project.hidden) notFound();
   const next = nextProject(projects, slug);
+  // Awards that link to this case study (e.g. TechWiz 7 → Campus Coin) are attached to the project.
+  const won = awardLabels(awards.awards.filter((a) => a.link === `/projects/${project.slug}`));
+  const desktopApp = project.category === "Desktop App";
 
   return (
     <>
@@ -50,8 +53,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           ]),
           {
             "@context": "https://schema.org",
-            "@type": "CreativeWork",
+            "@type": desktopApp ? "SoftwareApplication" : "CreativeWork",
             "@id": `${SITE_URL}/projects/${project.slug}#project`,
+            ...(desktopApp ? { applicationCategory: "BusinessApplication", operatingSystem: "Windows" } : {}),
+            ...(won.length ? { award: won } : {}),
             name: project.name,
             description: project.overview || project.type,
             url: `${SITE_URL}/projects/${project.slug}`,

@@ -1,0 +1,26 @@
+{
+  "eyebrow": "Awards",
+  "title": "Recognition",
+  "titleAccent": "earned in competition.",
+  "intro": "Wins from development and web design competitions — real products, built and shipped under pressure.",
+  "awards": [
+    {
+      "title": "TechWiz 7",
+      "position": "1st Place",
+      "organizer": "Aptech Scheme 33",
+      "year": "",
+      "description": "Won 1st place at Aptech's TechWiz 7, representing Aptech Scheme 33, by building Campus Coin, a student money and budgeting web app, from idea to working product within the competition deadline.",
+      "link": "/projects/campus-coin",
+      "hidden": false
+    },
+    {
+      "title": "Interbatch 4.0",
+      "position": "Winner",
+      "organizer": "Aptech Scheme 33",
+      "year": "",
+      "description": "Won the Interbatch 4.0 web design competition at Aptech Scheme 33, against teams from other batches.",
+      "link": "",
+      "hidden": false
+    }
+  ]
+}

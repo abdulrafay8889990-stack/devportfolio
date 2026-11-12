@@ -50,14 +50,13 @@ export function Navbar() {
         <nav
           id="site-nav"
           aria-label="Primary"
-          className={`pointer-events-auto mx-auto flex items-center justify-between gap-4 rounded-[20px] border transition-[max-width,padding,background-color,box-shadow,border-color] duration-500 ease-[var(--ease-premium)] ${
+          className={`pointer-events-auto mx-auto flex items-center justify-between gap-4 rounded-[20px] border lg:[-webkit-backdrop-filter:blur(12px)_saturate(140%)] lg:[backdrop-filter:blur(12px)_saturate(140%)] transition-[max-width,padding,background-color,box-shadow,border-color] duration-500 ease-[var(--ease-premium)] ${
             compact
               ? "max-w-[1120px] border-purple-500/20 bg-white/94 shadow-[0_18px_50px_-24px_rgba(20,20,23,0.24)]"
               : darkTop
-                ? "max-w-[1320px] border-white/12 bg-plum-900/72 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.55)]"
-                : "max-w-[1320px] border-purple-500/10 bg-white/78"
+                ? "max-w-[1320px] border-white/12 bg-plum-900/72 max-lg:bg-plum-900/90 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.55)]"
+                : "max-w-[1320px] border-purple-500/10 bg-white/78 max-lg:bg-white/95"
           } ${shrink ? "py-2 pr-2 pl-3" : compact ? "py-2.5 pr-2.5 pl-3.5" : "py-3 pr-3 pl-4 lg:py-3.5"}`}
-          style={{ backdropFilter: "blur(12px) saturate(140%)", WebkitBackdropFilter: "blur(12px) saturate(140%)" }}
         >
           <TransitionLink href="/" className={`flex items-center gap-3 rounded-xl ${darkTop ? "text-white" : "text-ink"}`} aria-label={`${profile.name} — home`}>
             <ARLogo className={`transition-transform duration-500 ${shrink ? "scale-90" : ""}`} />

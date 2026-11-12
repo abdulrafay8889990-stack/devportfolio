@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AtSign, Briefcase, ExternalLink, FileText, FolderKanban, GraduationCap, LayoutDashboard, LogOut, Palette, Settings, Sparkles, UserRound } from "lucide-react";
+import { AtSign, Briefcase, ExternalLink, Trophy, FileText, FolderKanban, GraduationCap, LayoutDashboard, LogOut, Palette, Settings, Sparkles, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { ARLogo } from "@/components/ui/ARMark";
 
@@ -15,6 +15,7 @@ const nav = [
   { href: "/dashboard/experience", label: "Experience", icon: Briefcase },
   { href: "/dashboard/skills", label: "Skills", icon: Sparkles },
   { href: "/dashboard/education", label: "Education", icon: GraduationCap },
+  { href: "/dashboard/awards", label: "Awards", icon: Trophy },
   { href: "/dashboard/appearance", label: "Appearance", icon: Palette },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];

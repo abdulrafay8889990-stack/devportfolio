@@ -11,10 +11,10 @@ import { statValue } from "@/lib/content-utils";
 import { gsap } from "@/lib/motion/gsap";
 import { useGsapContext, useParallax, useReveal } from "@/lib/motion/hooks";
 
-const chips = ["MERN stack", "Next.js & Nest.js", "AI integrations", "Python APIs", "Cloud deployment", "Maintainable software"];
+const chips = ["MERN stack", "React & Next.js", "AI integrations", "Python APIs", "Cloud deployment", "Maintainable software"];
 
 const intro =
-  "I am Abdul Rafay, a Full-Stack MERN & AI Developer building scalable and intelligent web applications. I work across React.js, Next.js, Node.js, Nest.js and Python, with hands-on AI integration using the OpenAI API. I have delivered products at FortDice and TriTechTitan — including FortFiler, the FortDice ERP Portal and the FortDice Marketplace — with a focus on fast, secure, production-ready apps deployed on Vercel, Railway, Render and DigitalOcean.";
+  "I am Abdul Rafay, a Full-Stack MERN & AI Developer building scalable and intelligent web applications. I work across React.js, Next.js, Node.js, Express.js and Python, with hands-on AI integration using the OpenAI API. I have delivered products at FortDice and TriTechTitan — including FortFiler, the FortDice ERP Portal and the FortDice Marketplace — with a focus on fast, secure, production-ready apps deployed on Vercel, Railway, Render and DigitalOcean.";
 
 export function Portrait({ className = "", caption = true }: { className?: string; caption?: boolean }) {
   const { profile, experience } = useContent();
@@ -33,14 +33,14 @@ export function Portrait({ className = "", caption = true }: { className?: strin
             sizes="(min-width: 1024px) 440px, 90vw"
           />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_12%_30%,color-mix(in_srgb,var(--color-plum-700)_26%,var(--color-lavender-300)_12%),transparent_42%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-plum-900)_12%,transparent)_30%,color-mix(in_srgb,var(--color-plum-900)_94%,transparent)_100%)]" />
-          <div className="absolute top-4 right-4 rounded-2xl border border-lavender-300/20 bg-plum-900/82 px-4 py-3 text-right shadow-[0_16px_35px_-22px_rgba(0,0,0,0.75)] backdrop-blur-md">
+          <div className="absolute top-4 right-4 rounded-2xl border border-lavender-300/20 bg-plum-900/82 px-4 py-3 text-right shadow-[0_16px_35px_-22px_rgba(0,0,0,0.75)] sm:backdrop-blur-md">
             <span className="block text-[0.66rem] font-semibold tracking-[0.14em] text-lavender-300 uppercase">MERN + AI</span>
             <span className="mt-1 block text-sm font-semibold text-white">Web / AI / Cloud</span>
           </div>
         </div>
       </div>
       {caption ? (
-        <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-plum-900/88 px-5 py-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.72)] backdrop-blur-md">
+        <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-plum-900/88 px-5 py-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.72)] sm:backdrop-blur-md">
           <span>
             <span className="block font-semibold text-white">{profile.name}</span>
             <span className="block text-sm text-white/68">{profile.role}</span>

@@ -134,12 +134,6 @@
           "marquee": true
         },
         {
-          "name": "Nest.js",
-          "mono": "NS",
-          "icon": "nestjs",
-          "marquee": true
-        },
-        {
           "name": "FastAPI",
           "mono": "FA",
           "icon": "fastapi",

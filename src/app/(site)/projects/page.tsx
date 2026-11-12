@@ -14,7 +14,7 @@ export function generateMetadata() {
     "Abdul Rafay Projects",
     (content) => {
       const { projects } = profileHighlights(content);
-      return `${projects ? `${projects} projects delivered. ` : ""}Work by Abdul Rafay (Rafay Dev): ERP portal and mobile app, event platform, e-commerce stores, SaaS tools and websites.`;
+      return `${projects ? `${projects} projects delivered. ` : ""}Work by Abdul Rafay (Rafay Dev): ERP portal, desktop apps like Lead Scraper and FlipMyFile, e-commerce stores, SaaS tools and websites.`;
     },
     "/projects",
   );

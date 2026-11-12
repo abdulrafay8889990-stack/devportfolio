@@ -66,13 +66,14 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <div className="border-t border-white/10 pt-6 text-xs text-white/40">
             <p>© {year} {profile.name}. All rights reserved.</p>
-            <p>{profile.role} · {profile.location}</p>
           </div>
 
+          {/* Signature: the name across the full width. The soft glow behind it is a blurred copy on
+              desktop only — a 34px blur over huge type is too heavy for phones and lite devices. */}
           <div className="relative flex translate-y-[9%] items-end justify-center select-none" aria-hidden>
-            <span className="absolute inset-0 flex items-end justify-center whitespace-nowrap text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-lavender-300 opacity-45 blur-[34px]">
+            <span className="absolute inset-0 hidden items-end justify-center whitespace-nowrap text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-lavender-300 opacity-45 blur-[34px] lg:flex [.lite_&]:hidden">
               {profile.name}
             </span>
             <span className="relative whitespace-nowrap bg-[radial-gradient(80%_135%_at_50%_118%,color-mix(in_srgb,var(--color-haze)_70%,white)_0%,color-mix(in_srgb,var(--color-haze)_75%,var(--color-lavender-300))_20%,var(--color-lavender-300)_40%,color-mix(in_srgb,var(--color-lavender-300)_60%,var(--color-plum-700))_64%,var(--color-plum-700)_84%)] bg-clip-text text-center text-[clamp(2.9rem,15.3vw,14rem)] leading-[0.82] font-semibold tracking-[-0.045em] text-transparent">

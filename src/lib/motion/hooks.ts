@@ -155,9 +155,9 @@ export function useProjectReveal(scope: RefObject<HTMLElement | null>, deps: Dep
     ({ motion, mobile }) => {
       const root = scope.current;
       if (!root || !motion) return;
-      // Scroll-scrubbed tilt/zoom re-paints large panels every frame — skipped on slow devices.
-      // Phones get a flatter version (scale only, no perspective tilt).
-      const scrubbed = !isLite();
+      // Scroll-scrubbed tilt/zoom re-paints large panels every frame — skipped on phones and slow
+      // devices, which keep only the one-shot wipe + text rise.
+      const scrubbed = !isLite() && !mobile;
       gsap.utils.toArray<HTMLElement>("[data-project]", root).forEach((card) => {
         const media = card.querySelector<HTMLElement>("[data-project-media]");
         const image = card.querySelector<HTMLElement>("[data-project-img]");
@@ -168,8 +168,8 @@ export function useProjectReveal(scope: RefObject<HTMLElement | null>, deps: Dep
         if (scrubbed) {
           gsap.fromTo(
             card,
-            mobile ? { scale: 0.94, transformOrigin: "50% 100%" } : { scale: 0.93, rotateX: 6, transformPerspective: 1200, transformOrigin: "50% 100%" },
-            { scale: 1, rotateX: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: mobile ? "top 70%" : "top 55%", scrub: 0.5 } },
+            { scale: 0.93, rotateX: 6, transformPerspective: 1200, transformOrigin: "50% 100%" },
+            { scale: 1, rotateX: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top 55%", scrub: 0.5 } },
           );
         }
         if (image && scrubbed) {

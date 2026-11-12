@@ -8,7 +8,7 @@ const browsersArg = args.find((a) => a.startsWith("--browsers="))?.split("=")[1]
 const quick = args.includes("--quick");
 const engines = { chromium, firefox, webkit };
 
-const ROUTES = ["/", "/about", "/projects", "/projects/threadwear", "/projects/anmol-tech", "/experience", "/skills", "/contact", "/resume"];
+const ROUTES = ["/", "/about", "/projects", "/projects/threadwear", "/projects/anmol-tech", "/projects/lead-scraper", "/experience", "/skills", "/contact", "/resume"];
 const WIDTHS = quick ? [390, 1440] : [375, 390, 430, 768, 1024, 1280, 1440, 1920];
 const IGNORED_CONSOLE = [/Download the React DevTools/, /\[Fast Refresh\]/, /\[HMR\]/, /GPU stall/, /WebGL/i, /THREE\.WebGLRenderer/];
 

@@ -85,7 +85,7 @@ export const skillsSchema = z.object({
 
 const imageSchema = z.object({ src: text.min(1), width: z.number().int().positive(), height: z.number().int().positive() });
 
-export const projectCategories = ["E-Commerce", "Web App", "Portfolio", "Full-Stack", "Frontend", "Backend", "CMS", "Automation"] as const;
+export const projectCategories = ["E-Commerce", "Web App", "Portfolio", "Full-Stack", "Frontend", "Backend", "CMS", "Automation", "Desktop App"] as const;
 
 export const projectSchema = z.object({
   slug: text.min(1).regex(/^[a-z0-9-]+$/, "Lowercase letters, numbers and dashes only"),
@@ -121,12 +121,35 @@ export const projectsSchema = z
   .object({ projects: z.array(projectSchema) })
   .refine((d) => new Set(d.projects.map((p) => p.slug)).size === d.projects.length, "Project slugs must be unique");
 
+export const awardSchema = z.object({
+  title: text.min(1),
+  // e.g. "Winner", "1st Place", "Runner-up"
+  position: optionalText,
+  organizer: optionalText,
+  year: optionalText,
+  description: optionalText,
+  // Photos: trophy, certificate, stage shots. The first one is the card cover.
+  images: z.array(imageSchema).default([]),
+  link: urlOrEmpty,
+  hidden: z.boolean().default(false),
+});
+
+export const awardsSchema = z.object({
+  // Section heading on the home/About pages — editable in Dashboard → Awards.
+  eyebrow: z.string().trim().default("Awards"),
+  title: z.string().trim().default("Recognition"),
+  titleAccent: z.string().trim().default("earned in competition."),
+  intro: z.string().trim().default("Wins from development and web design competitions — real products, built and shipped under pressure."),
+  awards: z.array(awardSchema).default([]),
+});
+
 export const sectionSchemas = {
   profile: profileSchema,
   experience: experienceSchema,
   education: educationSchema,
   skills: skillsSchema,
   projects: projectsSchema,
+  awards: awardsSchema,
 } as const;
 
 export type SectionName = keyof typeof sectionSchemas;
@@ -143,6 +166,8 @@ export type Skills = z.infer<typeof skillsSchema>;
 export type SkillGroup = Skills["groups"][number];
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectCategory = Project["category"];
+export type Award = z.infer<typeof awardSchema>;
+export type Awards = z.infer<typeof awardsSchema>;
 
 export type SiteContent = {
   profile: Profile;
@@ -150,6 +175,8 @@ export type SiteContent = {
   education: Education;
   skills: Skills;
   projects: Project[];
+  /** Awards section: heading texts plus the visible (non-hidden) awards. */
+  awards: Awards;
 };
 
 /** Contact form payload (validated again on the server). */

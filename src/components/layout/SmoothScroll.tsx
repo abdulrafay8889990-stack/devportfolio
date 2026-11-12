@@ -59,7 +59,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         if (median > 34) {
           html.classList.add("lite");
           try {
-            localStorage.setItem("ar-lite", "1");
+            localStorage.setItem("ar-lite-v2", "1");
           } catch {}
           stop();
           ScrollTrigger.refresh();

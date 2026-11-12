@@ -92,8 +92,8 @@ export function MobileNav({ open, onClose, returnFocusTo }: { open: boolean; onC
           transition={{ duration: 0.35, ease }}
         >
           <div aria-hidden className="pointer-events-none absolute inset-0 grid-lines-dark opacity-60" />
-          <div aria-hidden className="pointer-events-none absolute -top-[30%] -right-[28%] size-[78vw] min-h-[520px] min-w-[520px] rounded-full bg-[color-mix(in_srgb,var(--color-plum-700)_17%,var(--color-lavender-300)_8%)] blur-[120px]" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-[25%] -left-[35%] size-[72vw] min-h-[460px] min-w-[460px] rounded-full bg-plum-700/45 blur-[120px]" />
+          <div aria-hidden className="pointer-events-none absolute -top-[30%] -right-[28%] size-[78vw] min-h-[520px] min-w-[520px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-plum-700)_17%,var(--color-lavender-300)_8%),transparent)]" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-[25%] -left-[35%] size-[72vw] min-h-[460px] min-w-[460px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-plum-700)_45%,transparent),transparent)]" />
 
           <div className="relative flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-8">
             <span className="flex items-center gap-3">

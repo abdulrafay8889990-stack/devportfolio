@@ -1,5 +1,5 @@
 // Builds public/resume/Abdul-Rafay-Resume.pdf from data/*.json so the download matches the site.
-// usage: npm run assets:resume   (re-run after editing the profile, skills, experience or education)
+// usage: npm run assets:resume   (re-run after editing the profile, skills, experience, education or awards)
 import { chromium } from "playwright";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = new URL("../", import.meta.url);
 const read = async (name) => JSON.parse(await readFile(new URL(`data/${name}.json`, root), "utf8"));
 const [profile, skills, experience, education] = await Promise.all(["profile", "skills", "experience", "education"].map(read));
+const awards = (await read("awards").catch(() => ({ awards: [] }))).awards.filter((a) => !a.hidden);
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://abdulrafay.runs-on.dev").replace(/\/$/, "");
 const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -28,16 +29,16 @@ const links = [
 const section = (title, body) => `<section><h2>${esc(title)}</h2>${body}</section>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(profile.name)} — Resume</title><style>
-  @page { size: Letter; margin: 0.4in 0.5in; }
+  @page { size: Letter; margin: 0.3in 0.5in; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 9pt/1.3 "Cambria", "Georgia", "Times New Roman", serif; color: #111; }
+  body { font: 9pt/1.24 "Cambria", "Georgia", "Times New Roman", serif; color: #111; }
   a { color: inherit; text-decoration: none; }
   header { text-align: center; }
   h1 { font-size: 19pt; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
   .role { font-size: 11pt; margin-top: 2pt; }
   .meta { font-size: 9pt; margin-top: 3pt; color: #333; }
   .meta span + span::before { content: " | "; color: #888; }
-  section { margin-top: 7pt; }
+  section { margin-top: 6pt; }
   h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 0.8pt solid #111; padding-bottom: 1pt; margin-bottom: 3pt; }
   .row { display: flex; justify-content: space-between; gap: 12pt; }
   .row b { font-weight: 700; }
@@ -89,6 +90,19 @@ ${section(
     )
     .join(""),
 )}
+${awards.length
+  ? section(
+      "Achievements",
+      awards
+        .map(
+          (a) => `<div class="entry">
+  <div class="row"><span><b>${esc(a.title)}${a.position ? ` — ${esc(a.position)}` : ""}</b>${a.organizer ? ` <span class="sub">· ${esc(a.organizer)}</span>` : ""}</span><span>${esc(a.year)}</span></div>
+  ${a.description ? `<div>${esc(a.description)}</div>` : ""}
+</div>`,
+        )
+        .join(""),
+    )
+  : ""}
 </body></html>`;
 
 const out = fileURLToPath(new URL(`public${profile.resumePdf || "/resume/Abdul-Rafay-Resume.pdf"}`, root));

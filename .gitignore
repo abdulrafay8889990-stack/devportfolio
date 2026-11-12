@@ -4,3 +4,7 @@ node_modules/
 .next-*/
 out/
 *.tsbuildinfo
+
+# Local secrets — set these in Vercel → Settings → Environment Variables instead
+.env
+.env*.local

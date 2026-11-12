@@ -2,6 +2,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { StackMerge } from "@/components/about/StackMerge";
 import { AboutContent } from "@/components/about/AboutContent";
 import { CTASection } from "@/components/home/CTASection";
+import { Awards } from "@/components/home/Awards";
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
 import { breadcrumbJsonLd, profileHighlights, profilePageJsonLd } from "@/lib/seo";
@@ -13,7 +14,9 @@ export function generateMetadata() {
     (content) => {
       const { projects, years } = profileHighlights(content);
       const record = [projects && `${projects} projects`, years && `${years} year of experience`].filter(Boolean).join(", ");
-      return `Meet Abdul Rafay (Rafay Dev), a Full-Stack MERN & AI Developer in Karachi${record ? ` — ${record}` : ""}. React, Next.js, Node.js, Nest.js, Python and the OpenAI API.`;
+      const top = content.awards.awards[0];
+      const award = top ? ` ${top.title} winner.` : "";
+      return `Meet Abdul Rafay (Rafay Dev), a Full-Stack MERN & AI Developer in Karachi${record ? ` — ${record}` : ""}.${award} React, Next.js, Node.js, Python and OpenAI.`;
     },
     "/about",
   );
@@ -31,6 +34,7 @@ export default async function AboutPage() {
       />
       <AboutContent />
       <StackMerge />
+      <Awards />
       <CTASection title={["Let’s work", "on something real."]} />
     </>
   );

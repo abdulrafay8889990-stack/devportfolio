@@ -23,7 +23,8 @@ function Row({ title, children }: { title: string; children: React.ReactNode }) 
 }
 
 export default async function ResumePage() {
-  const { profile, experience, education, skills } = await getContent();
+  const { profile, experience, education, skills, awards: awardsSection } = await getContent();
+  const awards = awardsSection.awards;
   const linkedin = profile.socials.find((s) => s.platform === "linkedin" && s.url);
   const website = profile.socials.find((s) => s.platform === "website" && s.url);
   return (
@@ -152,6 +153,26 @@ export default async function ResumePage() {
                 ))}
               </div>
             </Row>
+
+            {awards.length ? (
+              <Row title="Achievements">
+                <ul className="space-y-3">
+                  {awards.map((a) => (
+                    <li key={a.title}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="text-ink/85">
+                          <strong className="font-semibold text-ink">{a.title}</strong>
+                          {a.position ? ` — ${a.position}` : ""}
+                          {a.organizer ? `, ${a.organizer}` : ""}
+                        </p>
+                        {a.year ? <p className="font-mono text-sm text-muted-dark">{a.year}</p> : null}
+                      </div>
+                      {a.description ? <p className="mt-1 leading-relaxed text-ink/75">{a.description}</p> : null}
+                    </li>
+                  ))}
+                </ul>
+              </Row>
+            ) : null}
 
             <Row title="Core strengths">
               <ul className="flex flex-wrap gap-2">

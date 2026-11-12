@@ -292,6 +292,12 @@ html.lite *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+/* Decorative looping pulses/floats are pure overhead on a slow device. */
+html.lite .animate-pulse,
+html.lite .animate-ping,
+html.lite [class*="node-float"] {
+  animation: none !important;
+}
 html.lite #site-nav[class*="bg-white"] {
   background-color: rgb(255 255 255 / 0.97);
 }
